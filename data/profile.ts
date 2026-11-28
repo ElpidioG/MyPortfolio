@@ -7,13 +7,13 @@ export const CONTACT = {
   linkedin: 'https://www.linkedin.com/in/elpidio-guillermo-marquez-166bb3241/',
   github: 'https://github.com/ElpidioG',
   resume: '/Elpidio-Marquez-Resume.pdf',
-  location: { en: 'Miami, FL · available for entry-level roles and internships', es: 'Miami, FL · disponible para roles junior y pasantías' } as L,
+  location: { en: 'Miami, FL · authorized to work in the US, no sponsorship required', es: 'Miami, FL · autorizado para trabajar en EE. UU., sin patrocinio' } as L,
 };
 
 export const SUMMARY: { title: L; points: L[] } = {
   title: { en: 'The 30-second version', es: 'La versión de 30 segundos' },
   points: [
-    { en: 'Software Engineering graduate: B.S. from Universidad APEC, April 2026, GPA 3.90. Looking for entry-level Software Engineer, Junior Developer or Full-Stack roles, or internships, in the US. Based in Miami.', es: 'Graduado en Ingeniería de Software: Universidad APEC, abril 2026, GPA 3.90. Busco roles junior de Software Engineer, Developer o Full-Stack, o pasantías, en EE. UU. Vivo en Miami.' },
+    { en: 'Software Engineering graduate: B.S. from Universidad APEC, April 2026, GPA 3.90. Looking for entry-level Software Engineer, Junior Developer or Full-Stack roles, or internships, in the US. Based in Miami; authorized to work in the US, no sponsorship required.', es: 'Graduado en Ingeniería de Software: Universidad APEC, abril 2026, GPA 3.90. Busco roles junior de Software Engineer, Developer o Full-Stack, o pasantías, en EE. UU. Vivo en Miami; autorizado para trabajar en EE. UU., sin patrocinio.' },
     { en: 'Hands-on with full-stack development through academic and personal projects: React front ends, REST APIs in C# / ASP.NET Core and Node.js / Express, relational schemas on SQL Server and MySQL, JWT auth, and CI with GitHub Actions.', es: 'Experiencia práctica en desarrollo full-stack con proyectos académicos y personales: frontends en React, APIs REST en C# / ASP.NET Core y Node.js / Express, esquemas relacionales en SQL Server y MySQL, autenticación con JWT y CI con GitHub Actions.' },
     { en: 'Industry experience at Banco Popular Dominicano, working in Agile teams with developers and tech leads on enterprise web and mobile products. Starting a Master’s in Bioinformatics in February 2027.', es: 'Experiencia en la industria en Banco Popular Dominicano, trabajando en equipos Agile con desarrolladores y tech leads en productos web y móviles empresariales. Empiezo una Maestría en Bioinformática en febrero de 2027.' },
   ],
@@ -62,7 +62,7 @@ export const FORM = {
 export const START = {
   kicker: { en: 'A portfolio in four characters', es: 'Un portafolio en cuatro personajes' },
   sub: { en: 'Software Engineering Graduate · B.S. 2026 · GPA 3.90', es: 'Graduado en Ingeniería de Software · 2026 · GPA 3.90' },
-  sub2: { en: 'Full-stack projects in React, C# and Node.js · Miami, FL · open to entry-level roles and internships', es: 'Proyectos full-stack en React, C# y Node.js · Miami, FL · abierto a roles junior y pasantías' },
+  sub2: { en: 'Full-stack projects in React, C# and Node.js · Miami, FL · US work authorized · open to entry-level roles and internships', es: 'Proyectos full-stack en React, C# y Node.js · Miami, FL · autorizado para trabajar en EE. UU. · abierto a roles junior y pasantías' },
   howto: { en: 'Pick a character to explore one side of my work, or open recruiter mode for the 30-second version.', es: 'Escoge un personaje para explorar una parte de mi trabajo, o abre el modo reclutador para la versión de 30 segundos.' },
   newGame: { en: 'New game', es: 'Nueva partida' },
   cont: { en: 'Continue', es: 'Continuar' },

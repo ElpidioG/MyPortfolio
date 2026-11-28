@@ -393,6 +393,13 @@ Authorization: Bearer <user token>
       { en: 'Detect an order’s existing entries by its order id (with a unique constraint), not by matching the description text.', es: 'Detectar los asientos existentes de una orden por su id (con una restricción única), no comparando el texto de la descripción.' },
       { en: 'Retry failed posts to the accounting service (an outbox table), and replace console output with structured logging.', es: 'Reintentar los envíos fallidos al servicio de contabilidad (una tabla outbox) y cambiar la salida por consola por logging estructurado.' },
     ],
+    shots: [
+      { src: '/work/buygo-orders.webp', w: 1400, h: 700, alt: { en: 'Purchase orders list with filters and actions', es: 'Lista de órdenes de compra con filtros y acciones' } },
+      { src: '/work/buygo-order-detail.webp', w: 1400, h: 700, alt: { en: 'Order detail: items, quantities, unit and total cost', es: 'Detalle de la orden: artículos, cantidades, costo unitario y total' } },
+      { src: '/work/buygo-entries.webp', w: 1400, h: 700, alt: { en: 'Accounting entries created from orders, pending or sent', es: 'Asientos contables creados desde órdenes, pendientes o enviados' } },
+      { src: '/work/buygo-items.webp', w: 1400, h: 700, alt: { en: 'Item catalog with stock, unit cost and unit of measure', es: 'Catálogo de artículos con existencia, costo unitario y unidad de medida' } },
+    ],
+    note: { en: 'Screenshots: the real React frontend, run locally against sample data, because the hosted Azure backend is no longer running.', es: 'Capturas: el frontend real en React, corrido localmente con datos de ejemplo, porque el backend en Azure ya no está activo.' },
   },
   /* ---------------- CrudCXC ---------------- */
   {
@@ -521,6 +528,12 @@ Authorization: Bearer <user token>
       { en: 'Verify the JWT and role on the server for every route; today the role mainly shapes the UI.', es: 'Verificar el JWT y el rol en el servidor en cada ruta; hoy el rol sobre todo da forma a la interfaz.' },
       { en: 'Store each document type’s effect (+/−) in a column instead of reading it from the description, and enforce the credit limit when posting an invoice.', es: 'Guardar el efecto (+/−) de cada tipo de documento en una columna en vez de leerlo de la descripción, y aplicar el límite de crédito al registrar una factura.' },
     ],
+    shots: [
+      { src: '/work/crudcxc-transactions.webp', w: 1400, h: 760, alt: { en: 'Transactions: invoices (DB) and payment receipts (CR)', es: 'Transacciones: facturas (DB) y recibos de pago (CR)' } },
+      { src: '/work/crudcxc-balances.webp', w: 1400, h: 760, alt: { en: 'Customer balances after the transactions were posted', es: 'Balances de clientes después de registrar las transacciones' } },
+      { src: '/work/crudcxc-clients.webp', w: 1400, h: 760, alt: { en: 'Clients with credit limits, filters and PDF/Excel export', es: 'Clientes con límite de crédito, filtros y exportación a PDF/Excel' } },
+    ],
+    note: { en: 'Screenshots: the app running locally on MariaDB with the repo’s sample data, plus five transactions posted through the API.', es: 'Capturas: la app corriendo localmente en MariaDB con los datos de ejemplo del repo, más cinco transacciones registradas por la API.' },
   },
 
   /* ---------------- BIOINFORMATICS LAB ---------------- */
