@@ -885,3 +885,11 @@ html[data-motion="reduced"] .rv { opacity: 1; transform: none; }
 .gm-ts-card, .gm-card, .qv > section, .qv-stack > section, .cs-sec, .cs-hero { box-shadow: 0 0 0 2px rgba(13, 5, 32, .7), inset 0 0 0 2px rgba(13, 5, 32, .5), 4px 4px 0 2px rgba(0,0,0,.35); }
 .gm-presse { color: var(--hi); font-weight: 400; animation: gm-blink 1.2s steps(1) infinite; }
 .gm-scene canvas { cursor: inherit; }
+
+/* project notes: nothing spills out of a card */
+.gm-notes { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); padding: 8px 10px 12px; overflow-x: clip; }
+.gm-note, .gm-detail { min-width: 0; }
+.gm-dh { flex-wrap: wrap; row-gap: 2px; }
+.gm-dh h3 { min-width: 0; overflow-wrap: anywhere; }
+.gm-dh span { white-space: normal; overflow-wrap: anywhere; }
+.gm-detail p, .gm-tags li { overflow-wrap: anywhere; }
