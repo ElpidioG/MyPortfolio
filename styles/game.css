@@ -647,3 +647,70 @@ h1[tabindex="-1"]:focus { outline: none; }
   .gm-ts-actions .gm-ts-go { flex: 1 1 100%; justify-content: center; }
   .gm .gm-ts-go { width: 100%; }
 }
+
+/* ---------- title screen: pixel backdrop, big-screen scale, role tags ---------- */
+.gm[data-room="start"] {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 24' shape-rendering='crispEdges' preserveAspectRatio='none'%3E%3Cpath fill='%230c1035' d='M0 24V22H9V16H12V19H15V14H18V18H24V20H33V21H42V18H51V20H54V19H60V21H69V21H78V22H87V19H93V14H96V24Z'/%3E%3C/svg%3E") left bottom / 480px 96px repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 24' shape-rendering='crispEdges' preserveAspectRatio='none'%3E%3Cpath fill='%23121a4d' d='M0 24V13H4V12H16V18H20V10H24V13H36V18H48V15H52V17H60V12H64V15H68V10H76V18H88V17H92V8H96V24Z'/%3E%3C/svg%3E") left bottom / 720px 180px repeat-x,
+    radial-gradient(circle, rgba(255,255,255,.4) 0 1px, transparent 1.5px) 13px 29px / 173px 157px,
+    radial-gradient(circle, rgba(255,255,255,.3) 0 1px, transparent 1.5px) 88px 120px / 211px 263px,
+    radial-gradient(circle, rgba(255,255,255,.35) 0 1px, transparent 1.5px) 140px 70px / 307px 239px,
+    radial-gradient(circle, rgba(159,176,255,.45) 0 1px, transparent 1.5px) 61px 7px / 151px 131px,
+    radial-gradient(circle, rgba(255,228,92,.5) 0 1.2px, transparent 1.8px) 101px 53px / 233px 197px,
+    linear-gradient(180deg, #04040c 0%, #080b26 70%, #0c1238 100%);
+}
+.gm-foot { justify-content: center; text-align: center; }
+.gm-ts-cast li { max-width: 9.5em; text-align: center; }
+.gm-ts-cast .nm { font-family: var(--px); font-size: 12px; color: #fff; text-transform: uppercase; }
+.gm-ts-cast .tg { font-family: var(--px); font-size: 11px; line-height: 1.25; color: #fff; text-transform: uppercase; padding: 3px 6px 2px; border-radius: 3px; background: color-mix(in srgb, var(--c) 70%, #000); text-shadow: none; }
+.gm-ts-cast li { cursor: help; }
+@media (min-width: 1400px) and (min-height: 1100px) {
+  .gm-ts { width: min(1480px, 90vw); gap: clamp(28px, 4.5vh, 64px); }
+  .gm-ts h1 { font-size: clamp(96px, 12.5vh, 168px); }
+  .gm-ts-k { font-size: 16px; }
+  .gm-ts-sub { font-size: 21px; }
+  .gm-ts-cast { gap: clamp(28px, 3vw, 56px); margin-top: 14px; }
+  .gm-ts-cast canvas { width: clamp(80px, 9vh, 120px); }
+  .gm-ts-cast .nm { font-size: 15px; }
+  .gm-ts-cast .tg { font-size: 13px; }
+  .gm-ts-card { padding: 30px 36px 32px; gap: 14px; }
+  .gm-ts-card h2 { font-size: 30px; }
+  .gm-ts-card label { font-size: 14px; }
+  .gm-ts-rec p, .gm-ts-rec li, .gm-ts-hint { font-size: 18px; }
+  .gm-name-row input { font-size: 36px; padding: 16px 18px; }
+  .gm-name-row span { font-size: 17px; padding: 0 16px; }
+  .gm .gm-ts-go { min-height: 58px; font-size: 19px; padding: 0 24px; }
+  .gm .gm-ts-guest { font-size: 15px; }
+  .gm-ts-foot { font-size: 14px; }
+}
+
+/* medium-tall desktops (about 1920x1080): a bit bigger than default, still fits */
+@media (min-width: 1400px) and (min-height: 900px) and (max-height: 1099px) {
+  .gm-ts { width: min(1320px, 90vw); gap: 26px; }
+  .gm-ts h1 { font-size: clamp(80px, 10vh, 112px); }
+  .gm-ts-sub { font-size: 19px; }
+  .gm-ts-cast canvas { width: clamp(64px, 7vh, 84px); }
+  .gm-ts-card { padding: 22px 28px 24px; }
+  .gm-ts-card h2 { font-size: 26px; }
+  .gm-ts-rec p, .gm-ts-rec li { font-size: 17px; }
+  .gm-name-row input { font-size: 32px; }
+  .gm .gm-ts-go { min-height: 52px; font-size: 17px; }
+}
+/* roster tags: drop them when the buttons are too narrow (phones); the card below names the role */
+@container (max-width: 520px) { .gm-roster .num { display: none; } }
+/* short laptop screens: keep the whole title screen in view */
+@media (min-width: 761px) and (max-height: 899px) {
+  .gm-ts { min-height: calc(100vh - 110px); padding-top: 4px; padding-bottom: 8px; gap: 14px; }
+  .gm-ts-title { gap: 4px; }
+  .gm-ts h1 { font-size: clamp(40px, 8.5vh, 76px); text-shadow: 3px 3px 0 #1a2380, 6px 6px 0 #000; }
+  .gm-ts-sub { font-size: 15px; }
+  .gm-ts-cast { margin-top: 2px; }
+  .gm-ts-cast canvas { width: clamp(40px, 6vh, 56px); }
+  .gm-ts-card { padding: 14px 20px 16px; gap: 8px; }
+  .gm-ts-card h2 { font-size: 18px; }
+  .gm-ts-rec p, .gm-ts-rec li { font-size: 14.5px; }
+  .gm-name-row input { padding: 9px 12px; font-size: 24px; }
+  .gm .gm-ts-go { min-height: 42px; }
+  .gm-ts-foot { font-size: 11px; }
+}

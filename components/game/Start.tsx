@@ -25,8 +25,14 @@ export default function Start({ lang, saved, onPlay, onQuick, sfx }: {
         <p className="gm-ts-k mono">{tr(START.kicker, lang)}</p>
         <h1 id="gm-ts-t">Elpidio<br />Márquez</h1>
         <p className="gm-ts-sub">{tr(START.sub, lang)}</p>
-        <ul className="gm-ts-cast" aria-hidden>
-          {EGOS.map(e => <li key={e.id} style={{ ['--c' as string]: e.color }}><Bust id={e.id} /><span>{e.name}</span></li>)}
+        <ul className="gm-ts-cast" aria-label={tr(START.cast, lang)}>
+          {EGOS.map(e => (
+            <li key={e.id} style={{ ['--c' as string]: e.color }} title={tr(e.dimension, lang)}>
+              <Bust id={e.id} />
+              <span className="nm">{e.name}</span>
+              <span className="tg">{tr(e.tag, lang)}</span>
+            </li>
+          ))}
         </ul>
       </div>
 
