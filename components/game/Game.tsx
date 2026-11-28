@@ -148,8 +148,10 @@ export default function Game() {
   }, [cur]);
 
   const everything = (): Item => {
-    const seen = new Set<Proj>(), all: Proj[] = [];
-    ego.items.forEach(it => it.projects?.forEach(p => { if (!seen.has(p)) { seen.add(p); all.push(p); } }));
+    // the same project can appear under two objects (sometimes as two entries): list it once, by title
+    const key = (p: Proj) => tr(p.t, 'en').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const seen = new Set<string>(), all: Proj[] = [];
+    ego.items.forEach(it => it.projects?.forEach(p => { const k = key(p); if (!seen.has(k)) { seen.add(k); all.push(p); } }));
     return { id: 'log', label: { en: 'Everything', es: 'Todo' }, sub: UI.log, cap: UI.log, skin: 'board', x: 0, y: 0, w: 0, h: 0, projects: all };
   };
   const contact = (): Item => ({ id: 'contact', label: { en: 'Contact', es: 'Contacto' }, sub: UI.contact, cap: UI.contact, skin: 'postcard', x: 0, y: 0, w: 0, h: 0 });
