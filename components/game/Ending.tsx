@@ -4,25 +4,27 @@
 import React, { useState } from 'react';
 import { tr, type Lang } from '@/data/game';
 import { CONTACT, END } from '@/data/profile';
+import ContactForm from './ContactForm';
 
 export default function Ending({ lang, compact }: { lang: Lang; compact?: boolean }) {
   const [copied, setCopied] = useState(false);
-  const [showContact, setShowContact] = useState(false);
+  const [open, setOpen] = useState<'form' | 'contact' | null>(null);
+  const toggle = (k: 'form' | 'contact') => setOpen(v => (v === k ? null : k));
   const copy = async () => {
     try { await navigator.clipboard.writeText(CONTACT.email); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard blocked: the address is visible anyway */ }
   };
-  const subject = encodeURIComponent(tr(END.subject, lang));
   return (
     <section className={'gm-end' + (compact ? ' compact' : '')} aria-labelledby="gm-end-t">
       <p className="gm-end-k">{tr(END.kicker, lang)}</p>
       <h2 id="gm-end-t">{tr(END.title, lang)}</h2>
       <p className="gm-end-q">{tr(END.question, lang)}</p>
       <ol className="gm-end-menu">
-        <li><a href={`mailto:${CONTACT.email}?subject=${subject}`}><b>{tr(END.work, lang)}</b><span>{tr(END.workSub, lang)}</span></a></li>
+        <li><button aria-expanded={open === 'form'} onClick={() => toggle('form')}><b>{tr(END.work, lang)}</b><span>{tr(END.workSub, lang)}</span></button></li>
         <li><a href={CONTACT.resume} target="_blank" rel="noopener"><b>{tr(END.resume, lang)}</b><span>{tr(END.resumeSub, lang)}</span></a></li>
-        <li><button aria-expanded={showContact} onClick={() => setShowContact(v => !v)}><b>{tr(END.contact, lang)}</b><span>{tr(END.contactSub, lang)}</span></button></li>
+        <li><button aria-expanded={open === 'contact'} onClick={() => toggle('contact')}><b>{tr(END.contact, lang)}</b><span>{tr(END.contactSub, lang)}</span></button></li>
       </ol>
-      {showContact && (
+      {open === 'form' && <ContactForm lang={lang} />}
+      {open === 'contact' && (
         <div className="gm-end-contact">
           <div className="row"><span className="k">Email</span><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><button onClick={copy}>{copied ? tr(END.copied, lang) : tr(END.copy, lang)}</button></div>
           <div className="row"><span className="k">LinkedIn</span><a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">linkedin.com/in/elpidio-guillermo-marquez</a></div>

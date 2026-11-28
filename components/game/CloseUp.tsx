@@ -113,7 +113,7 @@ function IdCard({ ego, lang }: P) {
             <p className="mono">{tr(ego.dimension, lang)}</p>
             <dl>
               <div><dt>{tr(UI.born, lang)}</dt><dd>República Dominicana</dd></div>
-              <div><dt>{tr(UI.lives, lang)}</dt><dd>Florida, USA</dd></div>
+              <div><dt>{tr(UI.lives, lang)}</dt><dd>Miami, FL</dd></div>
             </dl>
             <div className="gm-stats" aria-label={tr(UI.stats, lang)}>
               {ego.stats.map(([k, v], n) => (

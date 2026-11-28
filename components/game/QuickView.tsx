@@ -65,18 +65,20 @@ export default function QuickView({ lang, onCase }: { lang: Lang; onCase: (id: s
           <h2 id="qv-exp-h">{tr(QUICK.exp, lang)}</h2>
           {QUICK.jobs.map((j, i) => (
             <div key={i} className="qv-row">
-              <div className="qv-rh"><b>{tr(j.t, lang)}</b><span>{j.when}</span></div>
+              <div className="qv-rh"><b>{tr(j.t, lang)}</b><span>{tr(j.when, lang)}</span></div>
               <span className="qv-sub">{tr(j.where, lang)}</span>
-              <p>{tr(j.d, lang)}</p>
+              <ul className="qv-bul">{j.d.map((d, n) => <li key={n}>{tr(d, lang)}</li>)}</ul>
             </div>
           ))}
           <h2>{tr(QUICK.edu, lang)}</h2>
           {QUICK.school.map((s, i) => (
             <div key={i} className="qv-row">
               <div className="qv-rh"><b>{tr(s.t, lang)}</b><span>{tr(s.when, lang)}</span></div>
-              <span className="qv-sub">{s.where}</span>
+              <span className="qv-sub">{tr(s.where, lang)}</span>
             </div>
           ))}
+          <h2>{tr(QUICK.certs, lang)}</h2>
+          <ul className="qv-bul qv-certs">{QUICK.certList.map(c => <li key={c}>{c}</li>)}</ul>
         </section>
         <section id="qv-skills" aria-labelledby="qv-skills-h">
           <h2 id="qv-skills-h">{tr(QUICK.skills, lang)}</h2>
