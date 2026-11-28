@@ -372,7 +372,7 @@ const EGOS_RAW: Ego[] = [
     enter: { en: "Welcome to my room. Florida sun outside, Dominican music inside. Ponte cómodo.", es: 'Bienvenido a mi cuarto. Sol de Florida afuera, música dominicana adentro. Ponte cómodo.' },
     stats: [[{ en: 'Curiosity', es: 'Curiosidad' }, 10], [{ en: 'Stamina', es: 'Aguante' }, 8], [{ en: 'Sazón', es: 'Sazón' }, 9], [{ en: 'Loyalty', es: 'Lealtad' }, 10]],
     lore: { en: "22, Dominican, living in Florida. I play soccer and watch every match I can (Barça forever), I hit the gym to clear my head, I learn something new every day, and I cook for my people. Every other character runs on this one.", es: '22 años, dominicano, viviendo en Florida. Juego fútbol y veo todos los partidos que puedo (Barça siempre), voy al gym para despejar la mente, aprendo algo nuevo cada día y cocino para mi gente. Todos los demás personajes funcionan gracias a este.' },
-    skills: ['Soccer', 'Gym', 'Cooking', 'Learning', 'Quality time', 'English', 'Español'],
+    skills: ['Soccer', 'Gym', 'Cooking', 'Learning', 'Quality time', 'English', 'Español', 'Português'],
     special: [{ en: 'Sunday sancocho', es: 'Sancocho de domingo' }, { en: 'Restores 100% HP to the whole party.', es: 'Restaura 100% de vida a todo el grupo.' }],
     dimension: { en: 'Beyond the screen · who I am off the clock', es: 'Más allá de la pantalla · quién soy fuera del trabajo' },
     tag: { en: 'Human being', es: 'Ser humano' },
@@ -519,7 +519,7 @@ export const QUICK = {
     { k: { en: 'Bioinformatics', es: 'Bioinformática' }, v: ['Sequence algorithms', 'GC content', 'Learning next: Biopython, pandas, NCBI / UniProt / Ensembl APIs'] },
     { k: { en: 'Product & UX', es: 'Producto y UX' }, v: ['User research', 'Interviews', 'Surveys', 'Figma', 'UML', 'Wireflows'] },
     { k: { en: 'Systems & security', es: 'Sistemas y seguridad' }, v: ['Linux', 'Server & hosting administration', 'Incident troubleshooting', 'Network security fundamentals', 'NIST CSF', 'NIST SP 800-30'] },
-    { k: { en: 'Spoken', es: 'Idiomas' }, v: ['English', 'Español'] },
+    { k: { en: 'Spoken', es: 'Idiomas' }, v: ['English', 'Español', 'Português'] },
   ],
   trackOf: { ux: { en: 'UX', es: 'UX' }, build: { en: 'Full-stack', es: 'Full-stack' }, bio: { en: 'Bio', es: 'Bio' }, sec: { en: 'Security', es: 'Seguridad' }, early: { en: 'Early', es: 'Inicios' } } as Record<Track, L>,
 };

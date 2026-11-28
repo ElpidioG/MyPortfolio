@@ -26,7 +26,7 @@ export const BEYOND: { title: L; intro: L; items: { k: L; v: L }[] } = {
     { k: { en: 'Off the clock', es: 'Fuera del trabajo' }, v: { en: 'Soccer: I play, and I watch every match I can (FC Barcelona, always). The gym is how I clear my head. Cooking is how I bring my people together.', es: 'Fútbol: lo juego y veo todos los partidos que puedo (FC Barcelona, siempre). El gym es cómo despejo la mente. Cocinar es cómo junto a mi gente.' } },
     { k: { en: 'Curious about', es: 'Me da curiosidad' }, v: { en: 'How software and AI can help people stay healthy, and what biology looks like when you read it as data. I learn something new every day.', es: 'Cómo el software y la IA pueden ayudar a la gente a estar sana, y cómo se ve la biología cuando la lees como datos. Aprendo algo nuevo cada día.' } },
     { k: { en: 'How I solve problems', es: 'Cómo resuelvo problemas' }, v: { en: 'Talk to the people who have the problem first. Break it into small pieces I can test. Ship something real, then improve it.', es: 'Primero hablo con la gente que tiene el problema. Lo divido en piezas pequeñas que pueda probar. Lanzo algo real, y después lo mejoro.' } },
-    { k: { en: 'Where I’m from', es: 'De dónde soy' }, v: { en: 'Dominican, living in Miami. Bilingual, and I write and work in English and Spanish.', es: 'Dominicano, viviendo en Miami. Bilingüe: escribo y trabajo en inglés y español.' } },
+    { k: { en: 'Where I’m from', es: 'De dónde soy' }, v: { en: 'Dominican, living in Miami. I write and work in English and Spanish, and I also speak Portuguese.', es: 'Dominicano, viviendo en Miami. Escribo y trabajo en inglés y español, y también hablo portugués.' } },
   ],
 };
 
@@ -82,5 +82,6 @@ export const START = {
   foot: { en: 'Your name stays in this browser. Nothing is sent anywhere.', es: 'Tu nombre se queda en este navegador. No se envía a ningún lado.' },
   guestName: { en: 'GUEST', es: 'INVITADO' },
   cast: { en: 'The four characters', es: 'Los cuatro personajes' },
+  pickHint: { en: 'Start with this character', es: 'Empezar con este personaje' },
   hi: { en: 'Welcome', es: 'Bienvenido' },
 };
