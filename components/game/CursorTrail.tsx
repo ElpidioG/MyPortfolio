@@ -1,11 +1,21 @@
 'use client';
-/* Mouse trail: the pointer paints a glowing pixel ribbon wherever it passes,
-   and the ribbon slowly fades away. The color drifts through the palette as
-   you move. Mouse/trackpad only; off when motion is reduced. */
+/* Mouse trail shaped like a DNA double helix. Two pixel strands twist around
+   the path the pointer just took, joined by base-pair rungs (A–T, C–G).
+   It is redrawn from scratch every frame from the last ~0.6 s of movement,
+   so it never leaves marks behind: when the mouse stops, the helix retracts
+   into the cursor. Mouse/trackpad only; off when motion is reduced. */
 import React, { useEffect, useRef } from 'react';
 import { useStill } from '@/lib/game/motion';
 
-const PALETTE = ['#ffe45c', '#ff9ad5', '#c9b6ff', '#7fd3ff', '#7dff8a'];
+const LIFE = 700;          // ms a point of the path stays alive
+const STEP = 3;            // px between resampled path points
+const TWIST = 16;          // px of path per half turn
+const RUNG = 13;           // px of path between base pairs
+const SEQ = 'ATGCGTACGATCCGTAGCTAGGCATTACGGATC';
+const BASE: Record<string, string> = { A: '#7dff8a', T: '#ff7a9c', C: '#7fd3ff', G: '#ffe45c' };
+const PAIR: Record<string, string> = { A: 'T', T: 'A', C: 'G', G: 'C' };
+
+type P = { x: number; y: number; t: number; d: number };
 
 export default function CursorTrail() {
   const cv = useRef<HTMLCanvasElement>(null);
@@ -14,48 +24,60 @@ export default function CursorTrail() {
     const c = cv.current;
     if (!c || still || !window.matchMedia('(pointer: fine)').matches) return;
     const x = c.getContext('2d')!;
-    let W = 0, H = 0, raf = 0, last = performance.now(), dist = 0;
-    let prev: { x: number; y: number } | null = null;
-    const pending: { x: number; y: number }[] = [];
+    let W = 0, H = 0, raf = 0, dist = 0;
+    const pts: P[] = [];
     const size = () => { W = c.width = window.innerWidth; H = c.height = window.innerHeight; };
+    const add = (px: number, py: number, t: number) => {
+      const last = pts[pts.length - 1];
+      if (!last) { pts.push({ x: px, y: py, t, d: dist }); return; }
+      const dx = px - last.x, dy = py - last.y, len = Math.hypot(dx, dy);
+      if (len < STEP) return;
+      const n = Math.floor(len / STEP);
+      for (let i = 1; i <= n; i++) { dist += STEP; pts.push({ x: last.x + (dx * i) / n, y: last.y + (dy * i) / n, t, d: dist }); }
+      if (pts.length > 260) pts.splice(0, pts.length - 260);
+    };
     const move = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
-      // coalesced events give the full path even when the mouse moves fast
       const evs = (e.getCoalescedEvents?.() || []) as PointerEvent[];
-      (evs.length ? evs : [e]).forEach(ev => pending.push({ x: ev.clientX, y: ev.clientY }));
+      const now = performance.now();
+      (evs.length ? evs : [e]).forEach(ev => add(ev.clientX, ev.clientY, now));
     };
-    const leave = () => { prev = null; };
-    const color = (d: number) => PALETTE[Math.floor(d / 90) % PALETTE.length];
-    const stamp = (px: number, py: number, s: number, col: string) => {
-      x.globalAlpha = 0.9; x.fillStyle = col;
+    const leave = () => { pts.length = 0; };
+    const dot = (px: number, py: number, s: number, col: string, a: number) => {
+      x.globalAlpha = a; x.fillStyle = col;
       x.fillRect(Math.round(px - s / 2), Math.round(py - s / 2), s, s);
-      // soft glow around the core
-      x.globalAlpha = 0.18;
-      x.fillRect(Math.round(px - s), Math.round(py - s), s * 2, s * 2);
     };
     const frame = (now: number) => {
-      const dt = Math.min(64, now - last); last = now;
-      // fade everything already painted (frame-rate independent, ~1.5 s to vanish)
-      x.globalCompositeOperation = 'destination-out';
-      x.globalAlpha = 1 - Math.pow(0.955, dt / 16.67);
-      x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
-      x.globalCompositeOperation = 'source-over';
-      // paint the new path, filling the gaps between samples
-      while (pending.length) {
-        const p = pending.shift()!;
-        if (prev) {
-          const dx = p.x - prev.x, dy = p.y - prev.y, len = Math.hypot(dx, dy), steps = Math.max(1, Math.ceil(len / 3));
-          for (let i = 1; i <= steps; i++) {
-            dist += len / steps;
-            const s = 4 + Math.round(2 * Math.sin(dist / 18) ** 2);
-            stamp(prev.x + (dx * i) / steps, prev.y + (dy * i) / steps, s, color(dist));
+      x.clearRect(0, 0, W, H);
+      while (pts.length && now - pts[0].t > LIFE) pts.shift();
+      const n = pts.length;
+      if (n > 2) {
+        const head = pts[n - 1].d;
+        for (let i = 0; i < n; i++) {
+          const p = pts[i];
+          const a0 = pts[Math.max(0, i - 2)], a1 = pts[Math.min(n - 1, i + 2)];
+          let tx = a1.x - a0.x, ty = a1.y - a0.y;
+          const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+          const nx = -ty, ny = tx;
+          // fade with age and toward the tail; the helix narrows at both ends
+          const age = 1 - (now - p.t) / LIFE, fromHead = (head - p.d) / 60;
+          const k = Math.max(0, Math.min(1, age)) * Math.min(1, (i + 1) / 8);
+          const amp = 10 * Math.min(1, fromHead + 0.35) * Math.max(0.35, k);
+          const ph = (p.d / TWIST) * Math.PI, sn = Math.sin(ph), cs = Math.cos(ph);
+          const ax = p.x + nx * amp * sn, ay = p.y + ny * amp * sn;
+          const bx = p.x - nx * amp * sn, by = p.y - ny * amp * sn;
+          // base-pair rung every RUNG px of path
+          if (Math.floor(p.d / RUNG) !== Math.floor((p.d - STEP) / RUNG) && Math.abs(sn) > 0.35) {
+            const b = SEQ[Math.floor(p.d / RUNG) % SEQ.length];
+            for (let s = 1; s < 6; s++) {
+              const f = s / 6;
+              dot(ax + (bx - ax) * f, ay + (by - ay) * f, 3, f < 0.5 ? BASE[b] : BASE[PAIR[b]], 0.9 * k);
+            }
           }
-          if (len > 6 && Math.random() < 0.35) { // a few loose sparkles off the ribbon
-            x.globalAlpha = 0.8; x.fillStyle = '#ffffff';
-            x.fillRect(Math.round(p.x + (Math.random() - 0.5) * 18), Math.round(p.y + (Math.random() - 0.5) * 18), 2, 2);
-          }
+          // strands: the one in front is brighter and a pixel bigger
+          dot(ax, ay, cs > 0 ? 4 : 3, '#ffffff', (cs > 0 ? 1 : 0.55) * k);
+          dot(bx, by, cs > 0 ? 3 : 4, '#c9b6ff', (cs > 0 ? 0.55 : 1) * k);
         }
-        prev = p;
       }
       x.globalAlpha = 1;
       raf = requestAnimationFrame(frame);
