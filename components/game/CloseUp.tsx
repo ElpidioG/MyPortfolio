@@ -3,7 +3,7 @@
    postcard, sticky notes, a terminal, test tubes, book spines,
    polaroids, a recipe card, a match ticket. Same data, many skins. */
 import React, { useEffect, useRef, useState } from 'react';
-import { BADGE, RECIPE, SKILL_GROUPS, TICKET, UI, tr, type Ego, type Item, type Lang, type Proj } from '@/data/game';
+import { BADGE, HELP, RECIPE, SKILL_GROUPS, TICKET, UI, tr, type Ego, type Item, type Lang, type Proj } from '@/data/game';
 import Bust from './Bust';
 
 type P = { ego: Ego; item: Item; lang: Lang };
@@ -192,15 +192,18 @@ function Ticket({ lang }: P) {
   );
 }
 
-export default function CloseUp({ ego, item, lang, onClose }: P & { onClose: () => void }) {
+export default function CloseUp({ ego, item, lang, onClose, onStep }: P & { onClose: () => void; onStep?: (d: 1 | -1) => void }) {
   const closeBtn = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
     closeBtn.current?.focus();
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    const k = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+      else if (onStep && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !(e.target as HTMLElement).closest('[role=tablist],.gm-term-ls,input')) { e.preventDefault(); onStep(e.key === 'ArrowRight' ? 1 : -1); }
+    };
     window.addEventListener('keydown', k);
     return () => { window.removeEventListener('keydown', k); prev?.focus?.(); };
-  }, [onClose]);
+  }, [onClose, onStep]);
   const props = { ego, item, lang };
   const body = (() => {
     switch (item.skin) {
@@ -222,9 +225,13 @@ export default function CloseUp({ ego, item, lang, onClose }: P & { onClose: () 
             <span className="mono label">{tr(ego.room, lang)} · {tr(item.label, lang)}</span>
             <h2 id="gm-cu-t" className="serif"><em>{tr(item.sub, lang)}</em></h2>
           </div>
-          <button ref={closeBtn} className="gm-x" onClick={onClose}>{tr(UI.close, lang)} <span aria-hidden>✕</span></button>
+          <div className="gm-cu-nav">
+            {onStep && <button className="gm-x" onClick={() => onStep(-1)} aria-label={tr(HELP.prev, lang)}>←</button>}
+            {onStep && <button className="gm-x" onClick={() => onStep(1)} aria-label={tr(HELP.next, lang)}>→</button>}
+            <button ref={closeBtn} className="gm-x" onClick={onClose}>{tr(UI.close, lang)} <span aria-hidden>✕</span></button>
+          </div>
         </header>
-        <div className="gm-cu-body">{body}</div>
+        <div className="gm-cu-body" key={item.id}>{body}</div>
       </div>
     </div>
   );

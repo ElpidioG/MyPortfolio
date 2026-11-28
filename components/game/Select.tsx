@@ -1,20 +1,19 @@
 'use client';
 /* Arcade player select. The highlighted player stands under a
    spotlight in front of their own bedroom; the roster sits below
-   with a 1P cursor; the clock counts down like a real cabinet. */
+   with a 1P cursor. Click to choose, Press start (or Enter) to play. */
 import React, { useEffect, useRef, useState } from 'react';
-import { EGOS, UI, tr, type Lang } from '@/data/game';
+import { EGOS, HELP, QUICK, UI, tr, type Lang } from '@/data/game';
 import { ROOMS, sprite, roomBg, use, r, SK } from '@/lib/game/draw';
 import Bust from './Bust';
 
-const SW = 320, SH = 180, SECS = 30;
+const SW = 320, SH = 180;
 
-export default function Select({ lang, cur, setCur, onEnter, sfx }: {
-  lang: Lang; cur: number; setCur: (i: number) => void; onEnter: (i: number) => void; sfx: (k: 'hover' | 'click') => void;
+export default function Select({ lang, cur, setCur, onEnter, onQuick, sfx }: {
+  lang: Lang; cur: number; setCur: (i: number) => void; onEnter: (i: number) => void; onQuick: () => void; sfx: (k: 'hover' | 'click') => void;
 }) {
   const cv = useRef<HTMLCanvasElement>(null);
   const st = useRef({ cur, swap: 0, start: 0, mx: 0 });
-  const [clock, setClock] = useState(SECS);
   const [starting, setStarting] = useState(false);
   st.current.cur = cur;
 
@@ -60,14 +59,6 @@ export default function Select({ lang, cur, setCur, onEnter, sfx }: {
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  // the clock: resets whenever you touch anything, picks for you at 0
-  useEffect(() => {
-    if (starting) return;
-    const id = setInterval(() => setClock(c => c - 1), 1000);
-    return () => clearInterval(id);
-  }, [starting]);
-  useEffect(() => { if (clock <= 0 && !starting) start(st.current.cur); });
-  const poke = () => setClock(SECS);
 
   const start = (i: number) => {
     if (starting) return;
@@ -75,14 +66,16 @@ export default function Select({ lang, cur, setCur, onEnter, sfx }: {
     st.current.start = performance.now();
     setTimeout(() => onEnter(i), 820);
   };
-  const move = (i: number) => { poke(); if (i !== cur) { setCur(i); sfx('hover'); } };
+  const move = (i: number) => { if (i !== cur && !starting) { setCur(i); sfx('hover'); } };
 
   useEffect(() => {
     const k = (ev: KeyboardEvent) => {
       if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') { ev.preventDefault(); move((cur + 1) % 4); }
       else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') { ev.preventDefault(); move((cur + 3) % 4); }
-      else if (ev.key === 'Enter' && !(ev.target as HTMLElement).closest('button,a')) start(cur);
-      else poke();
+      else if (ev.key === 'Enter') {
+        const el = ev.target as HTMLElement;
+        if (el.closest('.gm-roster') || !el.closest('button,a,input')) { ev.preventDefault(); start(cur); }
+      }
     };
     window.addEventListener('keydown', k);
     return () => window.removeEventListener('keydown', k);
@@ -93,14 +86,15 @@ export default function Select({ lang, cur, setCur, onEnter, sfx }: {
     <section
       className={'gm-arcade' + (starting ? ' starting' : '')}
       style={{ ['--ego' as string]: e.color }}
-      onPointerMove={ev => { poke(); st.current.mx = ev.clientX / window.innerWidth - 0.5; }}
+      onPointerMove={ev => { st.current.mx = ev.clientX / window.innerWidth - 0.5; }}
     >
       <div className="gm-hud">
         <span className="mono">1P <b>ELPIDIO</b></span>
         <h1>{tr(UI.pick, lang)}</h1>
-        <span className="gm-clock" aria-label={tr(UI.time, lang)}><small className="mono">{tr(UI.time, lang)}</small><b>{String(Math.max(0, clock)).padStart(2, '0')}</b></span>
+        <span className="gm-clock"><b className="blink">{tr(HELP.free, lang)}</b></span>
       </div>
       <p className="gm-arc-intro">{tr(UI.intro, lang)}</p>
+      <button className="gm-hurry" onClick={onQuick}><b>{tr(QUICK.hurry, lang)} →</b><span>{tr(QUICK.hurrySub, lang)}</span></button>
 
       <div className="gm-arc-main">
         <div className="gm-stage">
@@ -137,8 +131,8 @@ export default function Select({ lang, cur, setCur, onEnter, sfx }: {
             aria-checked={i === cur}
             className={i === cur ? 'on' : ''}
             style={{ ['--c' as string]: g.color }}
-            onClick={() => (i === cur ? start(i) : move(i))}
-            onMouseEnter={() => move(i)}
+            onClick={() => move(i)}
+            onDoubleClick={() => start(i)}
             onFocus={() => move(i)}
           >
             {i === cur && <span className="gm-cursor mono">1P</span>}
@@ -148,7 +142,7 @@ export default function Select({ lang, cur, setCur, onEnter, sfx }: {
           </button>
         ))}
       </div>
-      <p className="mono label gm-keys">{tr(UI.rotate, lang)}</p>
+      <p className="mono label gm-keys">{tr(HELP.choose, lang)} · {tr(UI.rotate, lang)}</p>
     </section>
   );
 }

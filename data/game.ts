@@ -86,8 +86,8 @@ export const UI = {
     es: 'Mueve el cursor para alumbrar el cuarto. Toca lo que brille.',
   },
   hintTouch: {
-    en: 'Tap anything that sparkles, or use the list below.',
-    es: 'Toca lo que brille, o usa la lista de abajo.',
+    en: 'Tap a numbered object, or pick from the list below.',
+    es: 'Toca un objeto numerado, o escoge de la lista de abajo.',
   },
   inRoom: { en: 'In this room', es: 'En este cuarto' },
   stats: { en: 'Stats (for fun)', es: 'Stats (de relajo)' },
@@ -394,4 +394,80 @@ export const TICKET = {
     { k: { en: 'Watch party', es: 'Para ver el partido' }, v: { en: 'Every match I can', es: 'Todos los partidos que pueda' } },
   ],
   note: { en: "I play like I work: I don't stop until the final whistle.", es: 'Juego como trabajo: no paro hasta el pitazo final.' },
+};
+
+/* ---------------- RECRUITER MODE ---------------- */
+export type Track = 'ux' | 'build' | 'bio' | 'sec' | 'early';
+export const TRACKS: { id: Track | 'all'; label: L }[] = [
+  { id: 'all', label: { en: 'All', es: 'Todo' } },
+  { id: 'ux', label: { en: 'UX case studies', es: 'Casos UX' } },
+  { id: 'build', label: { en: 'Full-stack', es: 'Full-stack' } },
+  { id: 'bio', label: { en: 'Bioinformatics', es: 'Bioinformática' } },
+  { id: 'sec', label: { en: 'Security', es: 'Seguridad' } },
+  { id: 'early', label: { en: 'Early work', es: 'Primeros trabajos' } },
+];
+export const ALL_PROJECTS: { p: Proj; track: Track }[] = [
+  ...CASES.map(p => ({ p, track: 'ux' as Track })),
+  ...EXPS.map(p => ({ p, track: 'ux' as Track })),
+  ...BUILDS.map(p => ({ p, track: 'build' as Track })),
+  ...JOURNEY.slice(1).map(p => ({ p, track: 'bio' as Track })),
+  ...BIO.flat().map(p => ({ p, track: 'bio' as Track })),
+  ...CYBER.map(p => ({ p, track: 'sec' as Track })),
+  ...TRAINING.map(p => ({ p, track: 'sec' as Track })),
+  ...ARCHIVE.map(p => ({ p, track: 'early' as Track })),
+];
+
+export const QUICK = {
+  mode: { en: 'Recruiter mode', es: 'Modo reclutador' },
+  play: { en: 'Play mode', es: 'Modo juego' },
+  hurry: { en: 'In a hurry? Recruiter mode', es: '¿Con prisa? Modo reclutador' },
+  hurrySub: { en: 'Everything on one page, no game.', es: 'Todo en una página, sin juego.' },
+  role: { en: 'UX Engineer · Software Engineer', es: 'UX Engineer · Ingeniero de Software' },
+  where: { en: 'Florida, USA · open to roles in the US', es: 'Florida, EE. UU. · abierto a roles en EE. UU.' },
+  lead: {
+    en: "I'm a software engineer with a UX and frontend background. I research the problem, design the interface and build it. I'm now adding bioinformatics and security to that toolkit.",
+    es: 'Soy ingeniero de software con base en UX y frontend. Investigo el problema, diseño la interfaz y la construyo. Ahora le estoy sumando bioinformática y seguridad a esas herramientas.',
+  },
+  facts: [
+    { k: '3+', v: { en: 'years shipping features for digital banking products', es: 'años lanzando funcionalidades para banca digital' } },
+    { k: '1M+', v: { en: 'customers using products I worked on', es: 'clientes usando productos en los que trabajé' } },
+  ],
+  projFact: { en: 'projects across UX, full-stack, bio and security', es: 'proyectos entre UX, full-stack, bio y seguridad' },
+  print: { en: 'Print / save PDF', es: 'Imprimir / guardar PDF' },
+  email: { en: 'Email me', es: 'Escríbeme' },
+  exp: { en: 'Experience', es: 'Experiencia' },
+  edu: { en: 'Education', es: 'Educación' },
+  skills: { en: 'Skills', es: 'Habilidades' },
+  featured: { en: 'Featured case studies', es: 'Casos destacados' },
+  projects: { en: 'All projects', es: 'Todos los proyectos' },
+  search: { en: 'Search projects or tools', es: 'Busca proyectos o herramientas' },
+  none: { en: 'No projects match that.', es: 'Ningún proyecto coincide.' },
+  count: { en: 'projects', es: 'proyectos' },
+  jobs: [
+    { t: { en: 'UX / Frontend Engineer', es: 'UX / Frontend Engineer' }, where: { en: 'Digital banking', es: 'Banca digital' }, when: '3+ yrs',
+      d: { en: 'Shipped user-facing features for banking products used by 1M+ customers: research, UI design and frontend implementation.', es: 'Lancé funcionalidades para productos bancarios con más de 1M de clientes: investigación, diseño de UI e implementación frontend.' } },
+  ],
+  school: [
+    { t: { en: "Master's in Bioinformatics", es: 'Maestría en Bioinformática' }, where: 'UNIR · España', when: { en: 'In progress', es: 'En curso' } },
+    { t: { en: 'B.S. Software Engineering', es: 'Ingeniería de Software' }, where: 'UNAPEC · República Dominicana', when: { en: 'Graduated', es: 'Graduado' } },
+  ],
+  skillGroups: [
+    { k: { en: 'Design & research', es: 'Diseño e investigación' }, v: ['UX research', 'User interviews', 'Usability', 'Figma', 'Wireflows', 'UML', 'Prototyping'] },
+    { k: { en: 'Frontend', es: 'Frontend' }, v: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'CSS', 'Three.js', 'WebAudio', 'Accessibility'] },
+    { k: { en: 'Backend & data', es: 'Backend y datos' }, v: ['Node.js', 'Express', 'C# / .NET', 'ASP.NET', 'SQL Server', 'MySQL', 'Supabase', 'Python'] },
+    { k: { en: 'Bioinformatics', es: 'Bioinformática' }, v: ['Biopython', 'pandas', 'NumPy', 'Plotly', 'Streamlit', 'NCBI', 'UniProt', 'Ensembl', 'pytest'] },
+    { k: { en: 'Security', es: 'Seguridad' }, v: ['Linux', 'NIST CSF', 'NIST SP 800-30', 'SIEM', 'IDS/IPS', 'Threat modeling'] },
+    { k: { en: 'Languages', es: 'Idiomas' }, v: ['English', 'Español'] },
+  ],
+  trackOf: { ux: { en: 'UX', es: 'UX' }, build: { en: 'Full-stack', es: 'Full-stack' }, bio: { en: 'Bio', es: 'Bio' }, sec: { en: 'Security', es: 'Seguridad' }, early: { en: 'Early', es: 'Inicios' } } as Record<Track, L>,
+};
+
+export const HELP = {
+  keys: { en: '← → pick · Enter open · 1–6 jump · Esc close', es: '← → elegir · Enter abrir · 1–6 saltar · Esc cerrar' },
+  labels: { en: 'Labels', es: 'Etiquetas' },
+  rooms: { en: 'Rooms', es: 'Cuartos' },
+  prev: { en: 'Previous', es: 'Anterior' },
+  next: { en: 'Next', es: 'Siguiente' },
+  free: { en: 'Free play', es: 'Juego libre' },
+  choose: { en: 'Click a player, then press start', es: 'Toca un jugador y presiona start' },
 };
