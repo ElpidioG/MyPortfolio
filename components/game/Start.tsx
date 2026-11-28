@@ -35,6 +35,7 @@ export default function Start({ lang, saved, onPlay, onPick, onQuick, sfx }: {
         <p className="gm-ts-k mono">{tr(START.kicker, lang)}</p>
         <h1 id="gm-ts-t"><Wave text="Elpidio" from={0} /><br /><Wave text="Márquez" from={7} /></h1>
         <p className="gm-ts-sub">{tr(START.sub, lang)}</p>
+        <p className="gm-ts-sub2">{tr(START.sub2, lang)}</p>
         <ul className="gm-ts-cast" aria-label={tr(START.cast, lang)}>
           {EGOS.map((e, i) => (
             <li key={e.id} style={{ ['--c' as string]: e.color, ['--i' as string]: i }}>
@@ -51,6 +52,7 @@ export default function Start({ lang, saved, onPlay, onPick, onQuick, sfx }: {
             </li>
           ))}
         </ul>
+        <p className="gm-ts-howto">{tr(START.howto, lang)}</p>
       </div>
 
       <div className="gm-ts-menu">

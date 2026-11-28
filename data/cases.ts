@@ -54,6 +54,8 @@ export const CASE_UI = {
   schema: { en: 'Database schema', es: 'Esquema de base de datos' },
   api: { en: 'API reference', es: 'Referencia de la API' },
   improve: { en: 'What I would improve next', es: 'Qué mejoraría después' },
+  pending: { en: 'In progress: results, screenshots and measurements will be added here as the project is completed.', es: 'En progreso: los resultados, capturas y mediciones se agregarán aquí a medida que el proyecto avance.' },
+  mine: { en: 'My part in a team project', es: 'Mi parte en un proyecto de equipo' },
   refs: { en: 'references', es: 'referencia a' },
   screens: { en: 'Screens', es: 'Pantallas' },
   prev: { en: 'Previous case', es: 'Caso anterior' },

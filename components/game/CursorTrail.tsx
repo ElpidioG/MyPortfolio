@@ -23,12 +23,12 @@ type P = { x: number; y: number; t: number; d: number };
 const HAND = '.gm button, .gm a, .gm label, .gm .gm-hot, .gm .gm-stage canvas, .gm input[type="checkbox"]';
 const TAIL = { arrow: [15, 28], hand: [-29, 5] } as const;
 
-export default function CursorTrail() {
+export default function CursorTrail({ off = false }: { off?: boolean }) {
   const cv = useRef<HTMLCanvasElement>(null);
   const still = useStill();
   useEffect(() => {
     const c = cv.current;
-    if (!c || still || !window.matchMedia('(pointer: fine)').matches) return;
+    if (!c || still || off || !window.matchMedia('(pointer: fine)').matches) return;
     const x = c.getContext('2d')!;
     let W = 0, H = 0, raf = 0, dist = 0, cursor: 'arrow' | 'hand' = 'arrow';
     const pts: P[] = [];
@@ -103,6 +103,6 @@ export default function CursorTrail() {
       document.removeEventListener('pointerleave', leave);
       x.clearRect(0, 0, W, H);
     };
-  }, [still]);
+  }, [still, off]);
   return <canvas ref={cv} className="gm-curtrail" aria-hidden />;
 }

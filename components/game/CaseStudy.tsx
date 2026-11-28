@@ -88,6 +88,7 @@ export default function CaseStudy({ id, lang, onBack, onCase }: { id: string; la
       <div className="cs-two">
         <section id="cs-role" className="cs-sec">
           <h2>{tr(CASE_UI.contributions, lang)}</h2>
+            {c.team && <p className="cs-note">{tr(CASE_UI.mine, lang)}: {tr(c.team, lang)}</p>}
           <ul>{c.contributions.map((o, n) => <li key={n}>{tr(o, lang)}</li>)}</ul>
         </section>
         <section id="cs-solution" className="cs-sec">
@@ -165,6 +166,7 @@ export default function CaseStudy({ id, lang, onBack, onCase }: { id: string; la
 
       <section id="cs-results" className="cs-sec">
         <h2>{tr(CASE_UI.results, lang)}</h2>
+        {c.status && !c.results.metrics && <p className="cs-pending">{tr(CASE_UI.pending, lang)}</p>}
         {c.results.metrics && (
           <dl className="cs-metrics">
             {c.results.metrics.map((m, n) => (
