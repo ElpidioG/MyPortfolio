@@ -7,7 +7,6 @@ import AudioEngine from '@/lib/audio';
 import { playTrack } from '@/lib/game/music';
 import { ROOMS } from '@/lib/game/draw';
 import { EGOS, HELP, QUICK, UI, tr, type Item, type Lang, type Proj } from '@/data/game';
-import StarField from '../StarField';
 import Select from './Select';
 import Room from './Room';
 import CloseUp from './CloseUp';
@@ -74,10 +73,9 @@ export default function Game() {
 
   return (
     <div className={'gm' + (fade ? ' fading' : '')} data-room={screen === 'room' ? ego.id : screen} style={{ ['--ego' as string]: screen === 'quick' ? '#7a5cff' : ego.color }}>
-      {screen !== 'quick' && <StarField className="gm-stars" />}
       <header className="gm-bar">
         {screen === 'select' ? (
-          <a className="gm-mark serif" href="#"><em>Elpidio Márquez</em></a>
+          <a className="gm-mark" href="#">Elpidio Márquez</a>
         ) : (
           <button className="gm-back" onClick={() => go('')}><span aria-hidden>←</span> {screen === 'quick' ? tr(QUICK.play, lang) : tr(UI.back, lang)}</button>
         )}
@@ -110,7 +108,7 @@ export default function Game() {
       </main>
 
       <footer className="gm-foot">
-        <span className="serif"><em>{tr(UI.footer, lang)}</em></span>
+        <span>{tr(UI.footer, lang)}</span>
         <a href="/classic" className="mono">{tr(UI.classic, lang)} →</a>
       </footer>
 

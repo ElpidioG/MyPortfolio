@@ -128,11 +128,11 @@ export default function Room({ ego, lang, isOpen, onOpen, sfx }: {
               onClick={() => open(i)}
               aria-label={`${i + 1}. ${tr(it.label, lang)}: ${tr(it.sub, lang)}`}
             >
-              <span className="gm-pill" aria-hidden><b>{i + 1}</b>{tr(it.sub, lang)}</span>
+              <span className="gm-pill" aria-hidden><b>{i + 1}</b>{tr(it.tag || it.sub, lang)}</span>
             </button>
           ))}
         </div>
-        <p className="gm-sub" aria-live="polite"><span>{line}</span></p>
+        <div className="gm-sub" aria-live="polite"><b>{item ? tr(item.label, lang) : ego.name}</b><p>{line}</p></div>
       </div>
 
       <div className="gm-under">

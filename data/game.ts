@@ -29,6 +29,7 @@ export type Item = {
   cap: L;
   skin: Skin;
   x: number; y: number; w: number; h: number;
+  tag?: L; // short text for the label over the object, when sub is too long
   intro?: L;
   projects?: Proj[];
 };
@@ -304,13 +305,13 @@ export const EGOS: Ego[] = [
       { id: 'dna', label: { en: 'DNA poster', es: 'Póster de ADN' }, sub: { en: 'My path', es: 'Mi camino' }, skin: 'board', x: 140, y: 24, w: 44, h: 66, projects: JOURNEY,
         cap: { en: 'It never stops spinning. Neither does the learning.', es: 'Nunca deja de girar. El aprendizaje tampoco.' },
         intro: { en: 'From software engineer to bioinformatician, one tested script at a time.', es: 'De ingeniero de software a bioinformático, un script probado a la vez.' } },
-      { id: 'bench', label: { en: 'Bench', es: 'Mesa de trabajo' }, sub: { en: 'Level 1 · Pure Python', es: 'Nivel 1 · Python puro' }, skin: 'rack', x: 196, y: 88, w: 92, h: 78, projects: BIO[0],
+      { id: 'bench', label: { en: 'Bench', es: 'Mesa de trabajo' }, sub: { en: 'Level 1 · Pure Python', es: 'Nivel 1 · Python puro' }, skin: 'rack', x: 196, y: 88, w: 92, h: 78, projects: BIO[0], tag: { en: 'Level 1', es: 'Nivel 1' },
         cap: { en: 'Level 1: pure Python, standard library only. Pick a tube.', es: 'Nivel 1: Python puro, solo librería estándar. Escoge un tubo.' },
         intro: { en: 'Level 1 · Pure Python', es: 'Nivel 1 · Python puro' } },
-      { id: 'seq', label: { en: 'Sequencer', es: 'Secuenciador' }, sub: { en: 'Level 2 · Web apps', es: 'Nivel 2 · Apps web' }, skin: 'files', x: 300, y: 80, w: 64, h: 86, projects: BIO[1],
+      { id: 'seq', label: { en: 'Sequencer', es: 'Secuenciador' }, sub: { en: 'Level 2 · Web apps', es: 'Nivel 2 · Apps web' }, skin: 'files', x: 300, y: 80, w: 64, h: 86, projects: BIO[1], tag: { en: 'Level 2', es: 'Nivel 2' },
         cap: { en: 'A screen streaming A, C, G, T. Level 2: Streamlit apps.', es: 'Una pantalla transmitiendo A, C, G, T. Nivel 2: apps en Streamlit.' },
         intro: { en: '~/level-2', es: '~/nivel-2' } },
-      { id: 'freezer', label: { en: '−80° freezer', es: 'Congelador −80°' }, sub: { en: 'Level 3 · Real data', es: 'Nivel 3 · Datos reales' }, skin: 'rack', x: 378, y: 84, w: 38, h: 82, projects: BIO[2],
+      { id: 'freezer', label: { en: '−80° freezer', es: 'Congelador −80°' }, sub: { en: 'Level 3 · Real data', es: 'Nivel 3 · Datos reales' }, skin: 'rack', x: 378, y: 84, w: 38, h: 82, projects: BIO[2], tag: { en: 'Level 3', es: 'Nivel 3' },
         cap: { en: 'The real samples live here. Level 3: real data and public APIs.', es: 'Aquí viven las muestras reales. Nivel 3: datos reales y APIs públicas.' },
         intro: { en: 'Level 3 · Real data and public APIs', es: 'Nivel 3 · Datos reales y APIs públicas' } },
     ],
