@@ -1,6 +1,6 @@
 'use client';
-/* Mouse trail shaped like a DNA double helix. Two pixel strands twist around
-   the path the pointer just took, joined by base-pair rungs (A–T, C–G).
+/* Mouse trail shaped like a DNA double helix, flowing out of the back of the
+   cursor. Two pixel strands twist around the path the pointer just took, joined by base-pair rungs (A–T, C–G).
    It is redrawn from scratch every frame from the last ~0.6 s of movement,
    so it never leaves marks behind: when the mouse stops, the helix retracts
    into the cursor. Mouse/trackpad only; off when motion is reduced. */
@@ -17,6 +17,12 @@ const PAIR: Record<string, string> = { A: 'T', T: 'A', C: 'G', G: 'C' };
 
 type P = { x: number; y: number; t: number; d: number };
 
+/* The trail starts at the back of the pixel cursor, not at its tip.
+   Offsets are from the click point (hotspot) to the tail of each cursor image:
+   the arrow's stem ends down-right, the pointing hand's wrist is to the left. */
+const HAND = '.gm button, .gm a, .gm label, .gm .gm-hot, .gm .gm-stage canvas, .gm input[type="checkbox"]';
+const TAIL = { arrow: [15, 28], hand: [-29, 5] } as const;
+
 export default function CursorTrail() {
   const cv = useRef<HTMLCanvasElement>(null);
   const still = useStill();
@@ -24,7 +30,7 @@ export default function CursorTrail() {
     const c = cv.current;
     if (!c || still || !window.matchMedia('(pointer: fine)').matches) return;
     const x = c.getContext('2d')!;
-    let W = 0, H = 0, raf = 0, dist = 0;
+    let W = 0, H = 0, raf = 0, dist = 0, cursor: 'arrow' | 'hand' = 'arrow';
     const pts: P[] = [];
     const size = () => { W = c.width = window.innerWidth; H = c.height = window.innerHeight; };
     const add = (px: number, py: number, t: number) => {
@@ -38,9 +44,12 @@ export default function CursorTrail() {
     };
     const move = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
+      const kind = (e.target as Element | null)?.closest?.(HAND) ? 'hand' : 'arrow';
+      if (kind !== cursor) { cursor = kind; pts.length = 0; } // new cursor shape: restart the trail from its tail
+      const [ox, oy] = TAIL[kind];
       const evs = (e.getCoalescedEvents?.() || []) as PointerEvent[];
       const now = performance.now();
-      (evs.length ? evs : [e]).forEach(ev => add(ev.clientX, ev.clientY, now));
+      (evs.length ? evs : [e]).forEach(ev => add(ev.clientX + ox, ev.clientY + oy, now));
     };
     const leave = () => { pts.length = 0; };
     const dot = (px: number, py: number, s: number, col: string, a: number) => {
