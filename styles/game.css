@@ -557,3 +557,22 @@ h1[tabindex="-1"]:focus { outline: none; }
   .qv-points li, .qv-beyond dd, .qv-row p { color: #000 !important; }
   .qv h1 { color: #000 !important; text-shadow: none !important; }
 }
+
+.qv-bul { display: grid; gap: 5px; padding-left: 20px; margin-top: 4px; }
+.qv-bul li { font-size: 15px; line-height: 1.5; }
+.qv-bul li::marker { content: "▸ "; color: var(--hi); }
+.qv-certs li { font-size: 14.5px; }
+
+/* contact form (from the previous site, restyled) */
+.gm-form { display: grid; gap: 6px; width: min(560px, 100%); text-align: left; padding: 14px 16px 16px; border: 3px solid var(--edge); border-radius: 6px; background: linear-gradient(180deg, var(--win-a), var(--win-b)); }
+.gm-form-h { font-family: var(--px); font-size: 15px; color: var(--hi); text-transform: uppercase; margin-bottom: 4px; }
+.gm-form label { font-family: var(--px); font-size: 11px; color: var(--dim); text-transform: uppercase; margin-top: 4px; }
+.gm-form input, .gm-form textarea { width: 100%; padding: 9px 10px; border: 2px solid var(--edge); border-radius: 4px; background: #0a0e33; color: #fff; font: inherit; font-size: 16px; text-shadow: none; }
+.gm-form textarea { resize: vertical; min-height: 110px; }
+.gm-form input:focus-visible, .gm-form textarea:focus-visible { outline: 3px solid var(--hi); outline-offset: 1px; }
+.gm-form ::placeholder { color: #9aa3d9; }
+.gm-form button { justify-self: start; margin-top: 8px; min-height: 44px; padding: 0 16px; border: 3px solid #000; border-radius: 4px; background: var(--hi); color: #000; font-family: var(--px); font-size: 14px; text-transform: uppercase; text-shadow: none; }
+.gm-form button:disabled { opacity: .6; }
+.gm-form-err { font-size: 14px; color: #ffd0d0; }
+.gm-form-err a { text-decoration: underline; color: #fff; }
+.gm-form-done { font-family: var(--px); font-size: 15px; color: var(--ok); padding: 12px; border: 2px dashed var(--ok); border-radius: 6px; }
