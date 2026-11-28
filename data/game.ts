@@ -49,6 +49,7 @@ export type Ego = {
   skills: string[];
   special: [L, L];
   dimension: L;      // the professional side this character stands for
+  tag: L;            // one or two words for the title screen and roster
   signature: string[]; // case-study ids shown on the select screen
   items: Item[];
 };
@@ -287,6 +288,7 @@ const EGOS_RAW: Ego[] = [
     skills: ['UX research', 'UI design', 'Figma', 'TypeScript', 'React', 'Next.js', 'Supabase', 'CSS', 'Three.js', 'C# / .NET', 'Node.js', 'SQL'],
     special: [{ en: 'Friction removal', es: 'Quita-fricción' }, { en: 'Finds the one step users hate and makes it disappear.', es: 'Encuentra el paso que los usuarios odian y lo desaparece.' }],
     dimension: { en: 'Software engineering & product · my current work', es: 'Ingeniería de software y producto · mi trabajo actual' },
+    tag: { en: 'Software · UX', es: 'Software · UX' },
     signature: ['unapec', 'bleu', 'buygo'],
     items: [
       door({ en: "The door. If you got here, you might as well say hi.", es: 'La puerta. Si llegaste hasta aquí, aprovecha y escríbeme.' }),
@@ -316,6 +318,7 @@ const EGOS_RAW: Ego[] = [
     skills: ['Python', 'pytest', 'GitHub Actions', 'Sequence algorithms', 'Next: Biopython', 'Next: pandas', 'Next: NCBI / UniProt / Ensembl'],
     special: [{ en: 'Sequence sight', es: 'Vista de secuencia' }, { en: 'Looks at raw ACGT and finds the story.', es: 'Mira ACGT crudo y encuentra la historia.' }],
     dimension: { en: 'Bioinformatics & health AI · where I\u2019m headed', es: 'Bioinformática e IA en salud · hacia donde voy' },
+    tag: { en: 'Bioinformatics', es: 'Bioinformática' },
     signature: ['biolab'],
     items: [
       door({ en: 'Biohazard sign on the door, but friendly visitors are welcome.', es: 'Letrero de riesgo biológico en la puerta, pero las visitas amables son bienvenidas.' }),
@@ -345,6 +348,7 @@ const EGOS_RAW: Ego[] = [
     skills: ['Linux CLI', 'Access control', 'NIST SP 800-30', 'NIST CSF', 'Threat modeling', 'IDS/IPS', 'SIEM', 'Incident response'],
     special: [{ en: 'Shadow audit', es: 'Auditoría en la sombra' }, { en: 'Finds the weak spot before someone else does.', es: 'Encuentra el punto débil antes que otro.' }],
     dimension: { en: 'Security mindset · how I protect what I build', es: 'Mentalidad de seguridad · cómo protejo lo que construyo' },
+    tag: { en: 'Security', es: 'Seguridad' },
     signature: [],
     items: [
       door({ en: 'Three locks and a keypad. Knocking still works.', es: 'Tres candados y un teclado. Tocar la puerta todavía funciona.' }),
@@ -371,6 +375,7 @@ const EGOS_RAW: Ego[] = [
     skills: ['Soccer', 'Gym', 'Cooking', 'Learning', 'Quality time', 'English', 'Español'],
     special: [{ en: 'Sunday sancocho', es: 'Sancocho de domingo' }, { en: 'Restores 100% HP to the whole party.', es: 'Restaura 100% de vida a todo el grupo.' }],
     dimension: { en: 'Beyond the screen · who I am off the clock', es: 'Más allá de la pantalla · quién soy fuera del trabajo' },
+    tag: { en: 'Beyond code', es: 'Más allá del código' },
     signature: [],
     items: [
       door({ en: "My door. Come in, there's food.", es: 'Mi puerta. Entra, que hay comida.' }),

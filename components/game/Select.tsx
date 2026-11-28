@@ -127,7 +127,7 @@ export default function Select({ lang, cur, setCur, onEnter, onQuick, sfx }: {
               {i === cur && <span className="gm-cursor mono">1P</span>}
               <Bust id={g.id} />
               <span className="nm">{g.name}</span>
-              <span className="mono num">{g.num}</span>
+              <span className="mono num">{tr(g.tag, lang)}</span>
             </button>
           ))}
         </div>

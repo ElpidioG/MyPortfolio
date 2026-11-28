@@ -81,5 +81,6 @@ export const START = {
   resume: { en: 'Download resume', es: 'Descargar CV' },
   foot: { en: 'Your name stays in this browser. Nothing is sent anywhere.', es: 'Tu nombre se queda en este navegador. No se envía a ningún lado.' },
   guestName: { en: 'GUEST', es: 'INVITADO' },
+  cast: { en: 'The four characters', es: 'Los cuatro personajes' },
   hi: { en: 'Welcome', es: 'Bienvenido' },
 };
