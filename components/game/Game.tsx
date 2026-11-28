@@ -18,6 +18,7 @@ import QuickView from './QuickView';
 import CaseStudy from './CaseStudy';
 import { NavCtx } from './nav';
 import Start, { cleanName } from './Start';
+import { CONTACT } from '@/data/profile';
 import Ambience, { PixelWipe } from './Ambience';
 import CursorTrail from './CursorTrail';
 import { useMagnet } from '@/lib/game/alive';
@@ -185,16 +186,27 @@ export default function Game() {
               ))}
             </nav>
           )}
+          <nav className="gm-hire" aria-label={tr(UI.hire, lang)}>
+            <a href={CONTACT.resume} target="_blank" rel="noopener" className="hot">{tr(UI.resume, lang)} ↓</a>
+            <a href={CONTACT.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href={`mailto:${CONTACT.email}`}>Email</a>
+          </nav>
           <div className="gm-tools">
             {screen === 'room' && <button onClick={() => setOpen(everything())}>{tr(UI.log, lang)}</button>}
             {screen !== 'quick' && screen !== 'start' && <button className="gm-rec" onClick={() => go('recruiter')}>{tr(QUICK.mode, lang)}</button>}
-            <button onClick={() => setOpen(contact())}>{tr(UI.contact, lang)}</button>
             <div className="gm-lang" role="group" aria-label="Language / Idioma">
               <button aria-pressed={lang === 'en'} onClick={() => setLang('en')} lang="en">EN</button>
               <button aria-pressed={lang === 'es'} onClick={() => setLang('es')} lang="es">ES</button>
             </div>
-            <button className="gm-motion" aria-pressed={still} onClick={() => setStill(!still)}>{tr(UI.motion, lang)}: {tr(still ? UI.on : UI.off, lang)}</button>
-            {(screen === 'room' || screen === 'select' || screen === 'start') && <button aria-pressed={sound} onClick={() => setSound(s => { try { localStorage.setItem('em-sound', s ? 'off' : 'on'); } catch {} return !s; })}>{tr(UI.sound, lang)}: {tr(sound ? UI.on : UI.off, lang)}</button>}
+            <button className="gm-icon gm-motion" aria-pressed={still} onClick={() => setStill(!still)} title={tr(UI.motion, lang)} aria-label={tr(UI.motion, lang)}>
+              <svg viewBox="0 0 12 12" aria-hidden shape-rendering="crispEdges"><path d="M1 3h4v1H1zM6 3h5v1H6zM2 6h8v1H2zM1 9h3v1H1zM5 9h6v1H5z" fill="currentColor" />{still && <path d="M0 11L11 0h1v1L1 12H0z" fill="currentColor" />}</svg>
+            </button>
+            {(screen === 'room' || screen === 'select' || screen === 'start') && (
+              <button className="gm-icon" aria-pressed={sound} onClick={() => setSound(s => { try { localStorage.setItem('em-sound', s ? 'off' : 'on'); } catch {} return !s; })} title={`${tr(UI.sound, lang)}: ${tr(sound ? UI.on : UI.off, lang)}`} aria-label={tr(UI.sound, lang)}>
+                <svg viewBox="0 0 12 12" aria-hidden shape-rendering="crispEdges"><path d="M1 4h2v4H1zM3 3h1v6H3zM4 2h1v8H4zM5 1h1v10H5z" fill="currentColor" />{sound ? <path d="M8 3h1v1H8zM9 4h1v4H9zM8 8h1v1H8zM10 2h1v1h-1zM11 3h1v6h-1zM10 9h1v1h-1z" fill="currentColor" /> : <path d="M7 4h1v1H7zM8 5h1v1H8zM9 6h1v1H9zM10 7h1v1h-1zM10 4h1v1h-1zM9 5h1v1H9zM8 6h1v1H8zM7 7h1v1H7z" fill="currentColor" />}</svg>
+              </button>
+            )}
           </div>
         </header>
 

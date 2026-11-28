@@ -30,7 +30,7 @@ export default function CaseStudy({ id, lang, onBack, onCase }: { id: string; la
   const head = useRef<HTMLHeadingElement>(null);
   useEffect(() => { head.current?.focus({ preventScroll: true }); window.scrollTo(0, 0); }, [id]);
   const root = useRef<HTMLElement>(null);
-  useReveal(root, '.cs-sec, .cs-metrics > div, .cs-dec > div, .gm-shot, .gm-end', [id, lang]);
+  useReveal(root, '.cs-sec, .cs-metrics > div, .cs-dec > div, .cs-table, .gm-shot, .gm-end', [id, lang]);
   if (!c) return null;
   const i = CASES_FULL.findIndex(x => x.id === id), prev = CASES_FULL[(i + CASES_FULL.length - 1) % CASES_FULL.length], next = CASES_FULL[(i + 1) % CASES_FULL.length];
   const ego = EGOS.find(e => e.id === c.ego);
@@ -39,8 +39,12 @@ export default function CaseStudy({ id, lang, onBack, onCase }: { id: string; la
     ['problem', tr(CASE_UI.problem, lang)],
     ...(c.research ? [['research', tr(CASE_UI.research, lang)] as [string, string]] : []),
     ['role', tr(CASE_UI.contributions, lang)], ['solution', tr(CASE_UI.solution, lang)],
-    ['architecture', tr(CASE_UI.architecture, lang)], ['decisions', tr(CASE_UI.decisions, lang)],
+    ['architecture', tr(CASE_UI.architecture, lang)],
+    ...(c.schema ? [['schema', tr(CASE_UI.schema, lang)] as [string, string]] : []),
+    ...(c.api ? [['api', tr(CASE_UI.api, lang)] as [string, string]] : []),
+    ['decisions', tr(CASE_UI.decisions, lang)],
     ['results', tr(CASE_UI.results, lang)],
+    ...(c.next ? [['next', tr(CASE_UI.improve, lang)] as [string, string]] : []),
     ...(c.shots ? [['screens', tr(CASE_UI.screens, lang)] as [string, string]] : []),
   ];
 
@@ -99,6 +103,57 @@ export default function CaseStudy({ id, lang, onBack, onCase }: { id: string; la
         <ul>{c.architecture.details.map((o, n) => <li key={n}>{tr(o, lang)}</li>)}</ul>
       </section>
 
+      {c.schema && (
+        <section id="cs-schema" className="cs-sec">
+          <h2>{tr(CASE_UI.schema, lang)}</h2>
+          <p>{tr(c.schema.intro, lang)}</p>
+          <div className="cs-schema">
+            {c.schema.tables.map(t => (
+              <div key={t.name} className="cs-table">
+                <b>{t.name}</b>
+                <table>
+                  <tbody>
+                    {t.cols.map(([n, ty, k, ref]) => (
+                      <tr key={n}>
+                        <td>{k && <span className={'cs-key k-' + k}>{k.toUpperCase()}</span>}{n}</td>
+                        <td>{ty}{ref && <small> → {ref}</small>}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {c.api && (
+        <section id="cs-api" className="cs-sec">
+          <h2>{tr(CASE_UI.api, lang)}</h2>
+          <p>{tr(c.api.intro, lang)}</p>
+          {c.api.groups.map(g => (
+            <div key={g.name} className="cs-apigroup">
+              <h3>{g.name}</h3>
+              <div className="cs-apiwrap">
+                <table className="cs-api">
+                  <tbody>
+                    {g.eps.map(([m, path, d], n) => (
+                      <tr key={n}><td><span className={'cs-m m-' + m.toLowerCase()}>{m}</span></td><td><code>{path}</code></td><td>{tr(d, lang)}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))}
+          {c.api.sample && (
+            <figure className="cs-code">
+              <figcaption>{tr(c.api.sample.title, lang)}</figcaption>
+              <pre><code>{c.api.sample.code}</code></pre>
+            </figure>
+          )}
+        </section>
+      )}
+
       <section id="cs-decisions" className="cs-sec">
         <h2>{tr(CASE_UI.decisions, lang)}</h2>
         <div className="cs-dec">
@@ -120,6 +175,13 @@ export default function CaseStudy({ id, lang, onBack, onCase }: { id: string; la
         <ul>{c.results.points.map((o, n) => <li key={n}>{tr(o, lang)}</li>)}</ul>
         {c.note && <p className="cs-note">{tr(c.note, lang)}</p>}
       </section>
+
+      {c.next && (
+        <section id="cs-next" className="cs-sec">
+          <h2>{tr(CASE_UI.improve, lang)}</h2>
+          <ul>{c.next.map((o, n) => <li key={n}>{tr(o, lang)}</li>)}</ul>
+        </section>
+      )}
 
       {c.shots && (
         <section id="cs-screens" className="cs-sec">

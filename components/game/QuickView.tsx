@@ -3,7 +3,7 @@
    30 seconds. Same content as the game, no game. Printable. */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ALL_PROJECTS, BADGE, QUICK, TRACKS, tr, type Lang, type Track } from '@/data/game';
-import { CASES_FULL, CASE_UI } from '@/data/cases';
+import { CASE_UI, casesForRecruiters } from '@/data/cases';
 import { BEYOND, CONTACT, SUMMARY } from '@/data/profile';
 import Ending from './Ending';
 import CountUp from './CountUp';
@@ -117,7 +117,7 @@ export default function QuickView({ lang, onCase }: { lang: Lang; onCase: (id: s
       <section id="qv-cases" aria-labelledby="qv-cases-h">
         <h2 id="qv-cases-h">{tr(QUICK.featured, lang)}</h2>
         <div className="qv-feat">
-          {CASES_FULL.map(c => (
+          {casesForRecruiters().map(c => (
             <div key={c.id} className="qv-card">
               <div className="qv-rh"><b>{T(c.title)}</b><span>{c.year}</span></div>
               <span className="qv-sub">{tr(c.kicker, lang)}</span>

@@ -5,6 +5,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { EGOS, tr, type Lang } from '@/data/game';
 import { CONTACT, START } from '@/data/profile';
 import Bust from './Bust';
+import { caseById } from '@/data/cases';
+import { useNav } from './nav';
 
 export const MAX_NAME = 12;
 export const cleanName = (s: string) => s.replace(new RegExp('[^\\p{L}\\p{N} ._-]', 'gu'), '').replace(/\s+/g, ' ').trim().slice(0, MAX_NAME);
@@ -19,6 +21,7 @@ const Wave = ({ text, from }: { text: string; from: number }) => (
 export default function Start({ lang, saved, onPlay, onPick, onQuick, sfx }: {
   lang: Lang; saved: string; onPlay: (name: string) => void; onPick: (i: number, name: string) => void; onQuick: () => void; sfx: (k: 'hover' | 'click') => void;
 }) {
+  const { openCase } = useNav();
   const [name, setName] = useState(saved);
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => { setName(saved); }, [saved]);
@@ -75,6 +78,10 @@ export default function Start({ lang, saved, onPlay, onPick, onQuick, sfx }: {
           <h2>{tr(START.recTitle, lang)}</h2>
           <p>{tr(START.recBody, lang)}</p>
           <ul>{START.recList.map((l, i) => <li key={i}>{tr(l, lang)}</li>)}</ul>
+          <p className="gm-ts-feat">
+            <span>{tr(START.featured, lang)}:</span>
+            {['buygo', 'crudcxc', 'unapec'].map(id => { const c = caseById(id); return c ? <button key={id} type="button" onClick={() => { sfx('click'); openCase(id); }}>{typeof c.title === 'string' ? c.title : tr(c.title, lang)}</button> : null; })}
+          </p>
           <div className="gm-ts-actions">
             <button className="gm-ts-go alt" onClick={() => { sfx('click'); onQuick(); }} onMouseEnter={() => sfx('hover')}>{tr(START.recGo, lang)} →</button>
             <a className="gm-ts-guest" href={CONTACT.resume} target="_blank" rel="noopener">{tr(START.resume, lang)}</a>
