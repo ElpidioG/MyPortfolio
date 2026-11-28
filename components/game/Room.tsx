@@ -5,10 +5,9 @@
    closer. */
 import React, { useEffect, useRef, useState } from 'react';
 import { tr, UI, type Ego, type Item, type Lang } from '@/data/game';
-import { ROOMS, sprite, use, r } from '@/lib/game/draw';
+import { ROOMS, sprite, use, r, roomBg } from '@/lib/game/draw';
 
 const VW = 320, VH = 180, WW = 480;
-const BG = new Map<string, HTMLCanvasElement>();
 
 export default function Room({ ego, lang, isOpen, onOpen, sfx }: {
   ego: Ego; lang: Lang; isOpen: boolean; onOpen: (it: Item) => void; sfx: (k: 'hover' | 'click') => void;
@@ -28,8 +27,7 @@ export default function Room({ ego, lang, isOpen, onOpen, sfx }: {
   useEffect(() => {
     const c = cv.current!; const ctx = c.getContext('2d')!; ctx.imageSmoothingEnabled = false;
     const room = ROOMS[ego.id];
-    if (!BG.has(ego.id)) { const b = document.createElement('canvas'); b.width = WW; b.height = VH; use(b.getContext('2d')!); room.bg(); BG.set(ego.id, b); }
-    const bg = BG.get(ego.id)!;
+    const bg = roomBg(ego.id);
     const spr = [sprite(ego.id, false), sprite(ego.id, true)];
     const dk = document.createElement('canvas'); dk.width = VW; dk.height = VH; const dctx = dk.getContext('2d')!;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

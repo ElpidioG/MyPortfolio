@@ -61,13 +61,19 @@ export const BADGE: Record<Badge, L> = {
 
 export const UI = {
   title: { en: 'Who am I today?', es: '¿Quién soy hoy?' },
+  pick: { en: 'Select your player', es: 'Escoge tu jugador' },
+  start: { en: 'Press start', es: 'Presiona start' },
+  ready: { en: 'Ready?', es: '¿Listo?' },
+  time: { en: 'Time', es: 'Tiempo' },
+  move: { en: 'Special move', es: 'Movimiento especial' },
+  player: { en: 'Player', es: 'Jugador' },
   intro: {
-    en: "Klk! I'm Elpidio, a Dominican engineer living in Florida. Depending on the day, I'm one of these four. Pick one and come into their room.",
-    es: '¡Klk! Soy Elpidio, un ingeniero dominicano viviendo en Florida. Depende del día, soy uno de estos cuatro. Escoge uno y entra a su cuarto.',
+    en: "Klk! I'm Elpidio, a Dominican engineer in Florida. Depending on the day, I'm one of these four. Pick a player and walk into their room.",
+    es: '¡Klk! Soy Elpidio, un ingeniero dominicano en Florida. Depende del día, soy uno de estos cuatro. Escoge un jugador y entra a su cuarto.',
   },
   enter: { en: 'Enter', es: 'Entrar al cuarto de' },
   room: { en: "'s room", es: '' },
-  rotate: { en: '← → to switch · Enter to go in', es: '← → para cambiar · Enter para entrar' },
+  rotate: { en: '← → choose · Enter start', es: '← → escoger · Enter empezar' },
   back: { en: 'Change me', es: 'Cambiarme' },
   sound: { en: 'Sound', es: 'Sonido' },
   on: { en: 'on', es: 'sí' },

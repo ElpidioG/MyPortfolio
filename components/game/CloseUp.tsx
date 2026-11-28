@@ -4,7 +4,7 @@
    polaroids, a recipe card, a match ticket. Same data, many skins. */
 import React, { useEffect, useRef, useState } from 'react';
 import { BADGE, RECIPE, SKILL_GROUPS, TICKET, UI, tr, type Ego, type Item, type Lang, type Proj } from '@/data/game';
-import Portrait from './Portrait';
+import Bust from './Bust';
 
 type P = { ego: Ego; item: Item; lang: Lang };
 
@@ -102,7 +102,7 @@ function IdCard({ ego, lang }: P) {
       <div className="gm-id-card">
         <div className="gm-id-top"><span className="mono">{tr(UI.idHead, lang)}</span><span className="mono">ALT-{ego.num}</span></div>
         <div className="gm-id-main">
-          <Portrait ego={ego.id} className="gm-id-pic" label={ego.name} />
+          <div className="gm-id-pic"><Bust id={ego.id} crop="full" /></div>
           <div>
             <h3 className="serif"><em>{ego.name}</em></h3>
             <p className="mono">{tr(ego.role, lang)}</p>
@@ -143,7 +143,7 @@ export function Postcard({ lang, ego }: { lang: Lang; ego: Ego }) {
           <p className="sig">{tr(UI.postSign, lang)}</p>
         </div>
         <div className="gm-post-addr">
-          <div className="stamp" aria-hidden><Portrait ego={ego.id} label="" className="gm-stamp-pic" /><span className="mono">FL · RD</span></div>
+          <div className="stamp" aria-hidden><div className="gm-stamp-pic"><Bust id={ego.id} /></div><span className="mono">FL · RD</span></div>
           <a href="mailto:elpidiomarquez0417@gmail.com">elpidiomarquez0417@gmail.com</a>
           <a href="https://www.linkedin.com/in/elpidio-guillermo-marquez-166bb3241/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           <a href="https://github.com/ElpidioG" target="_blank" rel="noopener noreferrer">GitHub ↗</a>

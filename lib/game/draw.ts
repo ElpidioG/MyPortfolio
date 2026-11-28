@@ -6,7 +6,7 @@
 import type { EgoId } from '@/data/game';
 
 export const OUT = '#120810';
-const SK = '#a86c56', SKS = '#8c543f', HAIR = '#161013', HAIR2 = '#2c2024', LIP = '#c98b7c', POD = '#f4f4f4';
+export const SK = '#a86c56', SKS = '#8c543f', HAIR = '#161013', HAIR2 = '#2c2024', LIP = '#c98b7c', POD = '#f4f4f4';
 
 type Ctx = CanvasRenderingContext2D;
 let X: Ctx;
@@ -310,3 +310,11 @@ export const ROOMS: Record<EgoId, Room> = {
     },
   },
 };
+
+/* Cached room backgrounds (480×180), shared by the select stage and rooms. */
+const BGC = new Map<EgoId, HTMLCanvasElement>();
+export function roomBg(id: EgoId): HTMLCanvasElement {
+  let b = BGC.get(id);
+  if (!b) { const prev = X; b = document.createElement('canvas'); b.width = 480; b.height = 180; use(b.getContext('2d')!); ROOMS[id].bg(); BGC.set(id, b); if (prev) X = prev; }
+  return b;
+}
