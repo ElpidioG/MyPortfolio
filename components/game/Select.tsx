@@ -6,13 +6,19 @@ import React, { useEffect, useRef, useState } from 'react';
 import { EGOS, HELP, QUICK, UI, tr, type Lang } from '@/data/game';
 import { ROOMS, sprite, roomBg, use, r, SK } from '@/lib/game/draw';
 import Bust from './Bust';
+import { useNav } from './nav';
+import { caseById, CASE_UI } from '@/data/cases';
 
 const SW = 320, SH = 180;
+
+const SIG = { en: 'Signature work · case studies', es: 'Trabajo destacado · casos de estudio' };
+const INSIDE = { en: 'Inside this room', es: 'En este cuarto' };
 
 export default function Select({ lang, cur, setCur, onEnter, onQuick, sfx }: {
   lang: Lang; cur: number; setCur: (i: number) => void; onEnter: (i: number) => void; onQuick: () => void; sfx: (k: 'hover' | 'click') => void;
 }) {
   const cv = useRef<HTMLCanvasElement>(null);
+  const { openCase } = useNav();
   const st = useRef({ cur, swap: 0, start: 0, mx: 0 });
   const [starting, setStarting] = useState(false);
   st.current.cur = cur;
@@ -63,8 +69,9 @@ export default function Select({ lang, cur, setCur, onEnter, onQuick, sfx }: {
   const start = (i: number) => {
     if (starting) return;
     setCur(i); setStarting(true); sfx('click');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     st.current.start = performance.now();
-    setTimeout(() => onEnter(i), 820);
+    setTimeout(() => onEnter(i), reduced ? 0 : 560);
   };
   const move = (i: number) => { if (i !== cur && !starting) { setCur(i); sfx('hover'); } };
 
@@ -126,13 +133,23 @@ export default function Select({ lang, cur, setCur, onEnter, onQuick, sfx }: {
         </div>
 
         <div className="gm-card" aria-live="polite">
-          <span className="mono label">{tr(UI.player, lang)} {e.num} · {tr(e.role, lang)}</span>
+          <span className="mono label">{tr(UI.player, lang)} {e.num}</span>
           <h2 key={e.id}>{e.name}</h2>
+          <p className="gm-dim">{tr(e.dimension, lang)}</p>
           <p className="gm-quote">“{tr(e.hover, lang)}”</p>
           <button className="gm-start" onClick={() => start(cur)}>
             <span className="blink">▶</span> {tr(UI.start, lang)}
             <small>{lang === 'en' ? `${tr(UI.enter, lang)} ${e.name}${tr(UI.room, lang)}` : `${tr(UI.enter, lang)} ${e.name}`}</small>
           </button>
+          <div className="gm-sig">
+            <small className="mono">{e.signature.length ? tr(SIG, lang) : tr(INSIDE, lang)}</small>
+            {e.signature.length ? (
+              <ul>{e.signature.map(id => { const c = caseById(id)!; return <li key={id}><button onClick={() => openCase(id)}>{typeof c.title === 'string' ? c.title : tr(c.title, lang)} <span aria-hidden>→</span><span className="sr-only"> {tr(CASE_UI.caseStudy, lang)}</span></button></li>; })}</ul>
+            ) : (
+              <p>{e.items.filter(it => it.id !== 'door' && it.id !== 'bed').map(it => tr(it.sub, lang)).join(' · ')}</p>
+            )}
+          </div>
+          <small className="mono gm-fun">{tr(UI.stats, lang)}</small>
           <div className="gm-bars">
             {e.stats.map(([k, v], n) => (
               <div key={n}>
