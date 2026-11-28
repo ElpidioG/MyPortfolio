@@ -96,7 +96,6 @@ export const UI = {
   lore: { en: 'About me', es: 'Sobre mí' },
   abilities: { en: 'Abilities', es: 'Habilidades' },
   open: { en: 'Open', es: 'Abrir' },
-  classic: { en: 'Prefer the classic site?', es: '¿Prefieres el sitio clásico?' },
   footer: { en: 'Made by hand in Florida, with Dominican sazón.', es: 'Hecho a mano en Florida, con sazón dominicano.' },
   idHead: { en: 'Alter ego ID', es: 'Cédula de alter ego' },
   born: { en: 'Born', es: 'Nacido en' },
@@ -119,7 +118,7 @@ export const CASES: Proj[] = [
       en: "My own site, built in code. Before designing it I reviewed 20+ senior UX/FE portfolios and learned two things: interactive beats static, and people scan instead of reading. v2 had adaptive themes, haptics, sound and ~1.2k lines of hand-written CSS. You're looking at v3.",
       es: 'Mi propio sitio, hecho en código. Antes de diseñarlo revisé más de 20 portafolios de UX/FE senior y aprendí dos cosas: lo interactivo le gana a lo estático, y la gente escanea en vez de leer. La v2 tenía temas adaptativos, hápticos, sonido y ~1.2k líneas de CSS a mano. Esto que ves es la v3.',
     },
-    links: [[{ en: 'v2 (classic)', es: 'v2 (clásico)' }, '/classic'], ['Repo', GH + 'MyPortfolio']],
+    links: [['Repo', GH + 'MyPortfolio']],
   },
   {
     t: 'UNAPEC', y: '2025', tags: ['Figma', 'Next.js', 'Supabase'],

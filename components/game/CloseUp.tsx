@@ -147,7 +147,6 @@ export function Postcard({ lang, ego }: { lang: Lang; ego: Ego }) {
           <a href="mailto:elpidiomarquez0417@gmail.com">elpidiomarquez0417@gmail.com</a>
           <a href="https://www.linkedin.com/in/elpidio-guillermo-marquez-166bb3241/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           <a href="https://github.com/ElpidioG" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a href="/classic">{tr(UI.classic, lang)}</a>
         </div>
       </div>
     </div>
