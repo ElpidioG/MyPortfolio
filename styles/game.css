@@ -7,7 +7,7 @@
 .gm {
   --px: "Silkscreen", "DotGothic16", ui-monospace, monospace;
   --tx: "DotGothic16", "Silkscreen", ui-monospace, monospace;
-  --win-a: rgba(90, 47, 192, .8); --win-b: rgba(34, 16, 94, .86); --edge: #f7f2ff; --ink-line: #0d0520;
+  --win-a: rgba(96, 52, 200, .52); --win-b: rgba(30, 14, 84, .66); --edge: #f7f2ff; --ink-line: #0d0520;
   --txt: #ffffff; --dim: #ebe0ff; --hi: #ffe45c; --ok: #7dff8a; --bad: #ff7a7a;
   --paper: #fbf6e6; --ink: #1d1a33;
   --hand: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2222%22%20viewBox%3D%220%200%2016%2011%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22%230a0a1a%22%20d%3D%22M4%200h3v1h-3zM3%201h1v1h-1zM7%201h7v1h-7zM2%202h1v1h-1zM14%202h1v1h-1zM2%203h1v1h-1zM7%203h8v1h-8zM1%204h1v1h-1zM9%204h1v1h-1zM0%205h1v1h-1zM9%205h1v1h-1zM0%206h1v1h-1zM9%206h1v1h-1zM0%207h1v1h-1zM9%207h1v1h-1zM1%208h1v1h-1zM9%208h1v1h-1zM2%209h1v1h-1zM10%209h1v1h-1zM3%2010h7v1h-7z%22/%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M4%201h3v1h-3zM3%202h11v1h-11zM3%203h4v1h-4zM2%204h7v1h-7zM1%205h5v1h-5zM1%206h8v1h-8zM1%207h5v1h-5zM2%208h7v1h-7zM3%209h4v1h-4z%22/%3E%3Cpath%20fill%3D%22%23b8c2f2%22%20d%3D%22M6%205h3v1h-3zM6%207h3v1h-3zM7%209h3v1h-3z%22/%3E%3C/svg%3E");
@@ -804,10 +804,10 @@ html[data-motion="reduced"] .rv { opacity: 1; transform: none; }
 /* ---------- glass, hover everywhere, cursor trail, list motion ---------- */
 .gm-curtrail { position: fixed; inset: 0; z-index: 80; pointer-events: none; width: 100%; height: 100%; }
 .gm-bar, .gm-card, .gm-ts-card, .qv > section, .qv-stack > section, .cs-hero, .cs-sec, .gm-hurry, .qv-card, .gm-move, .gm-roster button, .gm-cu-box {
-  -webkit-backdrop-filter: blur(5px) saturate(1.15); backdrop-filter: blur(5px) saturate(1.15); }
-.gm-end { background: rgba(6, 3, 18, .72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-.gm-name-row, .gm-form input, .gm-form textarea { background: rgba(8, 4, 24, .72); }
-.gm-diagram { background: rgba(10, 5, 30, .78); }
+  -webkit-backdrop-filter: blur(9px) saturate(1.25); backdrop-filter: blur(9px) saturate(1.25); }
+.gm-end { background: rgba(8, 4, 24, .5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.gm-name-row, .gm-form input, .gm-form textarea { background: rgba(8, 4, 24, .5); }
+.gm-diagram { background: rgba(10, 5, 30, .55); }
 .gm-tools > button[aria-pressed="true"].gm-motion { color: var(--hi); }
 
 /* everything answers the pointer */
@@ -876,3 +876,10 @@ html[data-motion="reduced"] .rv { opacity: 1; transform: none; }
 @media (min-width: 761px) and (max-aspect-ratio: 1 / 1) and (max-height: 1250px) {
   .gm-card .gm-move, .gm-card .gm-quote { display: none; }
 }
+
+/* never scroll sideways */
+.gm { overflow-x: clip; }
+/* see-through accents */
+.gm-dec, .cs-dec > div, .cs-metrics > div, .gm-end-contact, .gm-sig button { background-color: rgba(0, 0, 0, .14); }
+.gm-tools > button, .gm-lang { background: rgba(255, 255, 255, .04); }
+.gm-ts-card, .gm-card, .qv > section, .qv-stack > section, .cs-sec, .cs-hero { box-shadow: 0 0 0 2px rgba(13, 5, 32, .7), inset 0 0 0 2px rgba(13, 5, 32, .5), 4px 4px 0 2px rgba(0,0,0,.35); }

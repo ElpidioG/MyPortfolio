@@ -6,7 +6,7 @@
      #helix #pixel #cipher #elpidio   a character's room
      #recruiter                        one-page recruiter mode
      #case-<id>                        a case study (e.g. #case-unapec)  */
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import AudioEngine from '@/lib/audio';
 import { playTheme, unlockAudio, type ThemeId } from '@/lib/game/music';
 import { EGOS, HELP, QUICK, UI, tr, type Item, type Lang, type Proj } from '@/data/game';
@@ -47,6 +47,34 @@ export default function Game() {
   const [fade, setFade] = useState(false);
   const back = useRef(''); // where "Back" goes from a case study
   const main = useRef<HTMLElement>(null);
+  /* Fit-to-window: on desktop the game screens (title, select, rooms) must never
+     scroll. Whatever the monitor, browser zoom, OS scaling, fonts or toolbars,
+     if the screen is taller than the window it is scaled down (CSS zoom) until it fits. */
+  const screenRef = useRef<Screen>('start');
+  const fit = useCallback(() => {
+    const el = main.current?.firstElementChild as HTMLElement | null;
+    if (!el) return;
+    el.style.removeProperty('zoom');
+    if (window.innerWidth <= 760 || !['start', 'select', 'room'].includes(screenRef.current)) return;
+    const doc = document.documentElement;
+    for (let pass = 0; pass < 3; pass++) {
+      const over = doc.scrollHeight - window.innerHeight;
+      if (over <= 0) return;
+      const cur = parseFloat(el.style.getPropertyValue('zoom') || '1');
+      const h = el.getBoundingClientRect().height;
+      const z = Math.max(0.55, cur * ((h - over - 2) / h));
+      el.style.setProperty('zoom', z.toFixed(4));
+    }
+  }, []);
+  useLayoutEffect(() => { screenRef.current = screen; fit(); });
+  useEffect(() => {
+    let raf = 0;
+    const later = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); };
+    window.addEventListener('resize', later);
+    document.fonts?.ready.then(later);
+    const t = setTimeout(later, 600);
+    return () => { window.removeEventListener('resize', later); cancelAnimationFrame(raf); clearTimeout(t); };
+  }, [fit]);
   const first = useRef(true);
   const ego = EGOS[cur];
 
