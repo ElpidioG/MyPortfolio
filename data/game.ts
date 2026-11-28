@@ -68,20 +68,20 @@ export const BADGE: Record<Badge, L> = {
 
 export const UI = {
   title: { en: 'Who am I today?', es: '¿Quién soy hoy?' },
-  pick: { en: 'Select your player', es: 'Escoge tu jugador' },
+  pick: { en: 'Select your character', es: 'Escoge tu personaje' },
   start: { en: 'Press start', es: 'Presiona start' },
   ready: { en: 'Ready?', es: '¿Listo?' },
   time: { en: 'Time', es: 'Tiempo' },
   move: { en: 'Special move', es: 'Movimiento especial' },
-  player: { en: 'Player', es: 'Jugador' },
+  player: { en: 'Character', es: 'Personaje' },
   intro: {
-    en: "Klk! I'm Elpidio, a Dominican software engineer in Miami, on my way into AI health tech and bioinformatics. Pick a player and walk into their room.",
-    es: '¡Klk! Soy Elpidio, un ingeniero de software dominicano en Miami, rumbo a la IA en salud y la bioinformática. Escoge un jugador y entra a su cuarto.',
+    en: "Klk! I'm Elpidio, a Dominican software engineer in Miami, on my way into AI health tech and bioinformatics. Pick a character and walk into their room.",
+    es: '¡Klk! Soy Elpidio, un ingeniero de software dominicano en Miami, rumbo a la IA en salud y la bioinformática. Escoge un personaje y entra a su cuarto.',
   },
   enter: { en: 'Enter', es: 'Entrar al cuarto de' },
   room: { en: "'s room", es: '' },
   rotate: { en: '← → choose · Enter start', es: '← → escoger · Enter empezar' },
-  back: { en: 'Change me', es: 'Cambiarme' },
+  back: { en: 'Back to character selection', es: 'Volver a la selección de personaje' },
   sound: { en: 'Sound', es: 'Sonido' },
   on: { en: 'on', es: 'sí' },
   off: { en: 'off', es: 'no' },
@@ -375,7 +375,7 @@ const EGOS_RAW: Ego[] = [
     skills: ['Soccer', 'Gym', 'Cooking', 'Learning', 'Quality time', 'English', 'Español'],
     special: [{ en: 'Sunday sancocho', es: 'Sancocho de domingo' }, { en: 'Restores 100% HP to the whole party.', es: 'Restaura 100% de vida a todo el grupo.' }],
     dimension: { en: 'Beyond the screen · who I am off the clock', es: 'Más allá de la pantalla · quién soy fuera del trabajo' },
-    tag: { en: 'Beyond code', es: 'Más allá del código' },
+    tag: { en: 'Human being', es: 'Ser humano' },
     signature: [],
     items: [
       door({ en: "My door. Come in, there's food.", es: 'Mi puerta. Entra, que hay comida.' }),
@@ -452,7 +452,7 @@ export const FEATURED: Proj[] = [PORTFOLIO9, JOURNEY[1], JOURNEY[2]];
 
 export const QUICK = {
   mode: { en: 'Recruiter mode', es: 'Modo reclutador' },
-  play: { en: 'Play mode', es: 'Modo juego' },
+  play: { en: 'Game mode', es: 'Modo juego' },
   hurry: { en: 'In a hurry? Recruiter mode', es: '¿Con prisa? Modo reclutador' },
   hurrySub: { en: 'Everything on one page, no game.', es: 'Todo en una página, sin juego.' },
   role: { en: 'Software Engineer · moving into AI health tech & bioinformatics', es: 'Ingeniero de Software · rumbo a IA en salud y bioinformática' },
@@ -531,5 +531,5 @@ export const HELP = {
   prev: { en: 'Previous', es: 'Anterior' },
   next: { en: 'Next', es: 'Siguiente' },
   free: { en: 'Free play', es: 'Juego libre' },
-  choose: { en: 'Click a player, then press start', es: 'Toca un jugador y presiona start' },
+  choose: { en: 'Click a character, then press start', es: 'Toca un personaje y presiona start' },
 };
