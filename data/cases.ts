@@ -83,7 +83,7 @@ export const CASES_FULL: Case[] = [
       es: 'Mi tesis de Ingeniería de Software: el análisis y diseño de NetAPEC, una app de networking para la facultad de ingeniería de UNAPEC que conecta estudiantes, egresados y docentes para empleos, mentorías, eventos y mensajería. Requisitos, modelo de datos, data warehouse, servicios de API REST y una arquitectura en la nube de tres capas.',
     },
     role: { en: 'Co-author · system analysis and design', es: 'Coautor · análisis y diseño del sistema' },
-    team: { en: 'Thesis team of three: Christina Santana, Félix Guzmán and me.', es: 'Equipo de tesis de tres: Christina Santana, Félix Guzmán y yo.' },
+    team: { en: 'Thesis team of three: Christina Santana, Félix Guzmán and me. We worked on every deliverable together.', es: 'Equipo de tesis de tres: Christina Santana, Félix Guzmán y yo. Trabajamos juntos en cada entregable.' },
     status: { en: 'Analysis and design phases complete. Not implemented.', es: 'Fases de análisis y diseño completas. No implementado.' },
     stack: ['React Native', 'Node.js', 'Express', 'REST', 'PostgreSQL', 'Firebase Cloud Messaging', 'Azure App Service', 'Azure Database', 'Swagger', 'Postman', 'UML', 'Figma'],
     links: [],
