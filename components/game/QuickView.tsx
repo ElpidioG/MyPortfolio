@@ -2,7 +2,7 @@
 /* Recruiter mode: the whole portfolio on one scannable, printable
    page. Same content as the game, no game. */
 import React, { useMemo, useState } from 'react';
-import { ALL_PROJECTS, BADGE, CASES, QUICK, TRACKS, tr, type Lang, type Track } from '@/data/game';
+import { ALL_PROJECTS, BADGE, FEATURED, QUICK, TRACKS, tr, type Lang, type Track } from '@/data/game';
 
 const EMAIL = 'elpidiomarquez0417@gmail.com';
 
@@ -44,19 +44,19 @@ export default function QuickView({ lang }: { lang: Lang }) {
 
       <div className="qv-cols">
         <section>
+          <h2 className="mono label">{tr(QUICK.edu, lang)}</h2>
+          {QUICK.school.map((s, i) => (
+            <div key={i} className="qv-row">
+              <div className="qv-rh"><b>{tr(s.t, lang)}</b><span className="mono">{tr(s.when, lang)}</span></div>
+              <span className="qv-sub">{s.where}</span>
+            </div>
+          ))}
           <h2 className="mono label">{tr(QUICK.exp, lang)}</h2>
           {QUICK.jobs.map((j, i) => (
             <div key={i} className="qv-row">
               <div className="qv-rh"><b>{tr(j.t, lang)}</b><span className="mono">{j.when}</span></div>
               <span className="qv-sub">{tr(j.where, lang)}</span>
               <p>{tr(j.d, lang)}</p>
-            </div>
-          ))}
-          <h2 className="mono label">{tr(QUICK.edu, lang)}</h2>
-          {QUICK.school.map((s, i) => (
-            <div key={i} className="qv-row">
-              <div className="qv-rh"><b>{tr(s.t, lang)}</b><span className="mono">{tr(s.when, lang)}</span></div>
-              <span className="qv-sub">{s.where}</span>
             </div>
           ))}
         </section>
@@ -71,7 +71,7 @@ export default function QuickView({ lang }: { lang: Lang }) {
       <section>
         <h2 className="mono label">{tr(QUICK.featured, lang)}</h2>
         <div className="qv-feat">
-          {CASES.map((p, i) => (
+          {FEATURED.map((p, i) => (
             <div key={i} className="qv-card">
               <div className="qv-rh"><b>{tr(p.t, lang)}</b><span className="mono">{tr(p.y, lang)}</span></div>
               <p>{tr(p.d, lang)}</p>

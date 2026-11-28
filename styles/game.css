@@ -167,7 +167,7 @@
 .gm-dh span { font-size: 13px; opacity: 0.75; white-space: nowrap; }
 .gm-detail p { font-size: 15.5px; line-height: 1.5; }
 .gm-badge { justify-self: start; font-family: var(--px); font-size: 10px; text-transform: uppercase; padding: 1px 6px; border: 2px solid currentColor; }
-.b-live, .b-active { color: #1f8a3a; } .b-wip { color: #b06a00; } .b-team { color: #2f4fb3; } .b-done { color: #666; }
+.b-live, .b-active { color: #1f8a3a; } .b-soon { color: #b3366b; } .b-wip { color: #b06a00; } .b-team { color: #2f4fb3; } .b-done { color: #666; }
 .gm-metrics { display: flex; flex-wrap: wrap; gap: 6px; }
 .gm-metrics div { border: 2px solid currentColor; padding: 2px 8px; }
 .gm-metrics dt { font-family: var(--px); font-size: 18px; line-height: 1.1; }
@@ -424,3 +424,10 @@
   .qv-role, .qv-facts dt, .qv h2, .qv-skill b, .qv-m dt, .qv-links a { color: #000 !important; }
   .qv-card, .qv-facts div, .qv-list > li { break-inside: avoid; }
 }
+
+/* recruiter: buttons under the name, four facts in one row */
+.qv-hero { flex-direction: column; align-items: flex-start; }
+.qv-cta { justify-content: flex-start; max-width: none; }
+.qv-mail { width: auto; text-align: left; margin-left: 6px; }
+.qv-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 760px) { .qv-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -4,7 +4,7 @@ import '../styles/components.css';
 
 export const metadata: Metadata = {
   title: 'Elpidio Márquez · Who am I today?',
-  description: 'Turning complex problems into meaningful experiences',
+  description: 'Software engineer moving into AI health tech and bioinformatics. Python, real data, real people.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
