@@ -8,6 +8,7 @@ import { ROOMS, sprite, roomBg, use, r, SK } from '@/lib/game/draw';
 import Bust from './Bust';
 import { useNav } from './nav';
 import { caseById, CASE_UI } from '@/data/cases';
+import { START } from '@/data/profile';
 
 const SW = 320, SH = 180;
 
@@ -18,7 +19,7 @@ export default function Select({ lang, cur, setCur, onEnter, onQuick, sfx }: {
   lang: Lang; cur: number; setCur: (i: number) => void; onEnter: (i: number) => void; onQuick: () => void; sfx: (k: 'hover' | 'click') => void;
 }) {
   const cv = useRef<HTMLCanvasElement>(null);
-  const { openCase } = useNav();
+  const { openCase, player } = useNav();
   const st = useRef({ cur, swap: 0, start: 0, mx: 0 });
   const [starting, setStarting] = useState(false);
   st.current.cur = cur;
@@ -96,12 +97,12 @@ export default function Select({ lang, cur, setCur, onEnter, onQuick, sfx }: {
       onPointerMove={ev => { st.current.mx = ev.clientX / window.innerWidth - 0.5; }}
     >
       <div className="gm-hud">
-        <span className="mono">1P <b>ELPIDIO</b></span>
+        <span className="mono">1P <b>{player || tr(START.guestName, lang)}</b></span>
         <h1>{tr(UI.pick, lang)}</h1>
         <span className="gm-clock"><b className="blink">{tr(HELP.free, lang)}</b></span>
       </div>
       <div className="gm-arc-introrow">
-        <p className="gm-arc-intro">{tr(UI.intro, lang)}</p>
+        <p className="gm-arc-intro">{player ? `${tr(START.hi, lang)}, ${player}! ` : ''}{tr(UI.intro, lang)}</p>
         <button className="gm-hurry" onClick={onQuick}><b>{tr(QUICK.hurry, lang)} →</b><span>{tr(QUICK.hurrySub, lang)}</span></button>
       </div>
 

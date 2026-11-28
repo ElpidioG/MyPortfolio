@@ -1,6 +1,8 @@
 'use client';
 /* Portfolio shell — screens, language, sound, routing, focus.
    Shareable links:
+     (no hash)                         title screen: player name + recruiter mode
+     #select                           character select
      #helix #pixel #cipher #elpidio   a character's room
      #recruiter                        one-page recruiter mode
      #case-<id>                        a case study (e.g. #case-unapec)  */
@@ -16,15 +18,17 @@ import CloseUp from './CloseUp';
 import QuickView from './QuickView';
 import CaseStudy from './CaseStudy';
 import { NavCtx } from './nav';
+import Start, { cleanName } from './Start';
 
-type Screen = 'select' | 'room' | 'quick' | 'case';
+type Screen = 'start' | 'select' | 'room' | 'quick' | 'case';
 const SKIP = { en: 'Skip to content', es: 'Saltar al contenido' };
 
 export default function Game() {
   const [lang, setLang] = useState<Lang>('en');
   const [sound, setSound] = useState(false);
   const [cur, setCur] = useState(0);
-  const [screen, setScreen] = useState<Screen>('select');
+  const [screen, setScreen] = useState<Screen>('start');
+  const [player, setPlayer] = useState('');
   const [caseId, setCaseId] = useState('');
   const [open, setOpen] = useState<Item | null>(null);
   const [fade, setFade] = useState(false);
@@ -35,14 +39,15 @@ export default function Game() {
 
   useEffect(() => {
     AudioEngine.setMuted(true);
-    try { const l = localStorage.getItem('em-lang'); if (l === 'es' || l === 'en') setLang(l); } catch {}
+    try { const l = localStorage.getItem('em-lang'); if (l === 'es' || l === 'en') setLang(l); setPlayer(cleanName(localStorage.getItem('em-player') || '')); } catch {}
     const route = () => {
       const h = location.hash.slice(1), i = EGOS.findIndex(e => e.id === h);
       setOpen(null);
       if (h === 'recruiter') setScreen('quick');
       else if (h.startsWith('case-') && caseById(h.slice(5))) { setCaseId(h.slice(5)); setScreen('case'); }
       else if (i >= 0) { setCur(i); setScreen('room'); }
-      else setScreen('select');
+      else if (h === 'select') setScreen('select');
+      else setScreen('start');
       window.scrollTo(0, 0);
     };
     route();
@@ -53,7 +58,7 @@ export default function Game() {
   // move focus to the new screen so keyboard and screen-reader users land in the right place
   useEffect(() => {
     if (first.current) { first.current = false; return; }
-    if (screen === 'select' || screen === 'room') main.current?.focus({ preventScroll: true });
+    if (screen === 'select' || screen === 'room' || screen === 'start') main.current?.focus({ preventScroll: true });
   }, [screen, cur]);
 
   useEffect(() => { document.documentElement.lang = lang; try { localStorage.setItem('em-lang', lang); } catch {} }, [lang]);
@@ -65,7 +70,7 @@ export default function Game() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setFade(!reduced);
     setTimeout(() => {
-      if (!hash) { history.pushState(null, '', location.pathname + location.search); setScreen('select'); setOpen(null); window.scrollTo(0, 0); }
+      if (!hash) { history.pushState(null, '', location.pathname + location.search); setScreen('start'); setOpen(null); window.scrollTo(0, 0); }
       else location.hash = hash;
       setFade(false);
     }, reduced ? 0 : 200);
@@ -76,7 +81,12 @@ export default function Game() {
     setOpen(null);
     go('case-' + id);
   }, [go]);
-  const nav = useMemo(() => ({ openCase }), [openCase]);
+  const nav = useMemo(() => ({ openCase, player }), [openCase, player]);
+  const startGame = useCallback((n: string) => {
+    setPlayer(n);
+    try { if (n) localStorage.setItem('em-player', n); else localStorage.removeItem('em-player'); } catch {}
+    go('select');
+  }, [go]);
   const close = useCallback(() => { AudioEngine.close(); setOpen(null); }, []);
   const step = useCallback((d: 1 | -1) => {
     setOpen(o => {
@@ -102,10 +112,10 @@ export default function Game() {
       <div className={'gm' + (fade ? ' fading' : '')} data-room={tint} style={{ ['--ego' as string]: ego.color }}>
         <a className="gm-skip" href="#main" onClick={e => { e.preventDefault(); main.current?.focus(); }}>{tr(SKIP, lang)}</a>
         <header className="gm-bar">
-          {screen === 'select' ? (
-            <a className="gm-mark" href="#">Elpidio Márquez</a>
+          {screen === 'start' || screen === 'select' ? (
+            <a className="gm-mark" href="#" onClick={e => { e.preventDefault(); go(''); }}>Elpidio Márquez</a>
           ) : (
-            <button className="gm-back" onClick={() => (screen === 'case' ? go(back.current) : go(''))}>
+            <button className="gm-back" onClick={() => (screen === 'case' ? go(back.current || 'select') : go(screen === 'room' ? 'select' : ''))}>
               <span aria-hidden>←</span> {screen === 'quick' ? tr(QUICK.play, lang) : screen === 'case' ? tr(CASE_UI.back, lang) : tr(UI.back, lang)}
             </button>
           )}
@@ -121,21 +131,22 @@ export default function Game() {
           )}
           <div className="gm-tools">
             {screen === 'room' && <button onClick={() => setOpen(everything())}>{tr(UI.log, lang)}</button>}
-            {screen !== 'quick' && <button className="gm-rec" onClick={() => go('recruiter')}>{tr(QUICK.mode, lang)}</button>}
+            {screen !== 'quick' && screen !== 'start' && <button className="gm-rec" onClick={() => go('recruiter')}>{tr(QUICK.mode, lang)}</button>}
             <button onClick={() => setOpen(contact())}>{tr(UI.contact, lang)}</button>
             <div className="gm-lang" role="group" aria-label="Language / Idioma">
               <button aria-pressed={lang === 'en'} onClick={() => setLang('en')} lang="en">EN</button>
               <button aria-pressed={lang === 'es'} onClick={() => setLang('es')} lang="es">ES</button>
             </div>
-            {(screen === 'room' || screen === 'select') && <button aria-pressed={sound} onClick={() => setSound(s => !s)}>{tr(UI.sound, lang)}: {tr(sound ? UI.on : UI.off, lang)}</button>}
+            {(screen === 'room' || screen === 'select' || screen === 'start') && <button aria-pressed={sound} onClick={() => setSound(s => !s)}>{tr(UI.sound, lang)}: {tr(sound ? UI.on : UI.off, lang)}</button>}
           </div>
         </header>
 
         <main className="gm-main" id="main" ref={main} tabIndex={-1}>
+          {screen === 'start' && <Start lang={lang} saved={player} onPlay={startGame} onQuick={() => go('recruiter')} sfx={sfx} />}
           {screen === 'select' && <Select lang={lang} cur={cur} setCur={setCur} onEnter={i => go(EGOS[i].id)} onQuick={() => go('recruiter')} sfx={sfx} />}
           {screen === 'room' && <Room key={ego.id} ego={ego} lang={lang} isOpen={!!open} onOpen={it => { AudioEngine.open(); setOpen(it); }} sfx={sfx} />}
           {screen === 'quick' && <QuickView lang={lang} onCase={openCase} />}
-          {screen === 'case' && <CaseStudy key={caseId} id={caseId} lang={lang} onBack={() => go(back.current)} onCase={openCase} />}
+          {screen === 'case' && <CaseStudy key={caseId} id={caseId} lang={lang} onBack={() => go(back.current || 'select')} onCase={openCase} />}
         </main>
 
         <footer className="gm-foot">
