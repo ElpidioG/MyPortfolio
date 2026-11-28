@@ -37,7 +37,7 @@ export default function Start({ lang, saved, onPlay, onQuick, sfx }: {
           <div className="gm-name-row">
             <span className="mono" aria-hidden>1P</span>
             <input
-              ref={input} id="gm-name" type="text" value={name} maxLength={MAX_NAME}
+              ref={input} id="gm-name" type="text" size={1} value={name} maxLength={MAX_NAME}
               autoComplete="nickname" spellCheck={false} placeholder={tr(START.placeholder, lang)}
               onChange={ev => setName(ev.target.value.slice(0, MAX_NAME))} aria-describedby="gm-name-hint"
             />

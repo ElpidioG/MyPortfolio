@@ -635,3 +635,15 @@ h1[tabindex="-1"]:focus { outline: none; }
 }
 /* Title screen on tall screens: keep it vertically centered, not stuck to the top. */
 @media (max-aspect-ratio: 1 / 1) and (min-width: 761px) { .gm-ts-menu { grid-template-columns: minmax(0, 1fr); width: min(100%, 680px); margin: 0 auto; } }
+/* name field: always fit the card, at any phone width */
+.gm-ts-card { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.gm-name-row { width: 100%; min-width: 0; }
+.gm-name-row input { width: 100%; min-width: 0; }
+@media (max-width: 420px) {
+  .gm-ts-card { padding: 16px 14px 18px; }
+  .gm-name-row span { padding: 0 9px; font-size: 13px; }
+  .gm-name-row input { padding: 10px 10px; font-size: 20px; letter-spacing: .03em; }
+  .gm-ts-actions { gap: 8px 14px; }
+  .gm-ts-actions .gm-ts-go { flex: 1 1 100%; justify-content: center; }
+  .gm .gm-ts-go { width: 100%; }
+}
