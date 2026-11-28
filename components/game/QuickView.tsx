@@ -6,8 +6,7 @@ import { ALL_PROJECTS, BADGE, QUICK, TRACKS, tr, type Lang, type Track } from '@
 import { CASE_UI, casesForRecruiters } from '@/data/cases';
 import { BEYOND, CONTACT, SUMMARY } from '@/data/profile';
 import Ending from './Ending';
-import CountUp from './CountUp';
-import { useReveal, useScrollSpy } from '@/lib/game/alive';
+import { useScrollSpy } from '@/lib/game/alive';
 import { isStill } from '@/lib/game/motion';
 
 const UI = {
@@ -48,7 +47,6 @@ export default function QuickView({ lang, onCase }: { lang: Lang; onCase: (id: s
     prevH.current = h;
   }, [list]);
   const root = useRef<HTMLElement>(null);
-  useReveal(root, ':scope > section, .qv-stack > section, .qv-card, .qv-facts > div, .qv-beyond dl > div, .gm-end', [lang]);
   const spy = useScrollSpy(jumps.map(j => j[0]));
   return (
     <article ref={root} className="qv" aria-labelledby="qv-name">
@@ -74,7 +72,7 @@ export default function QuickView({ lang, onCase }: { lang: Lang; onCase: (id: s
         <h2 id="qv-summary-h">{tr(SUMMARY.title, lang)}</h2>
         <ul className="qv-points">{SUMMARY.points.map((p, i) => <li key={i}>{tr(p, lang)}</li>)}</ul>
         <dl className="qv-facts">
-          {QUICK.facts.map(f => <div key={f.k}><dt><CountUp text={f.k} /></dt><dd>{tr(f.v, lang)}</dd></div>)}
+          {QUICK.facts.map(f => <div key={f.k}><dt>{f.k}</dt><dd>{tr(f.v, lang)}</dd></div>)}
         </dl>
       </section>
 

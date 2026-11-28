@@ -938,3 +938,13 @@ html[data-motion="reduced"] .rv { opacity: 1; transform: none; }
 .gm-ts-feat span { color: var(--dim); }
 .gm .gm-ts-feat button { font-family: var(--px); font-size: 12px; text-transform: uppercase; color: var(--hi); text-decoration: underline; text-underline-offset: 3px; min-height: 30px; }
 @media (min-width: 761px) { .cs-api { table-layout: fixed; } .cs-api td:first-child { width: 6em; } .cs-api td:nth-child(2) { width: 44%; white-space: normal; overflow-wrap: anywhere; } }
+
+/* ---------- positioning and calm recruiter mode ---------- */
+.gm-ts-sub { color: #fff; font-size: clamp(16px, 1.8vw, 21px); }
+.gm-ts-sub2 { color: var(--dim); font-size: clamp(14px, 1.4vw, 17px); }
+.gm-ts-howto { margin-top: 6px; font-size: 14px; color: var(--dim); max-width: 60ch; }
+/* recruiter mode: solid panels, no blur, no motion beyond hover feedback */
+.gm[data-room="quick"] { --win-a: #4a27a6; --win-b: #1d0d52; }
+.gm[data-room="quick"] .qv > section, .gm[data-room="quick"] .qv-stack > section, .gm[data-room="quick"] .gm-bar { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.gm[data-room="quick"] .qv-list > li { animation: none; }
+.cs-pending { padding: 10px 12px; border: 2px dashed var(--hi); border-radius: 6px; font-size: 14.5px; color: var(--hi); }

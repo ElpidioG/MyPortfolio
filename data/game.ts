@@ -292,7 +292,7 @@ const EGOS_RAW: Ego[] = [
     skills: ['UX research', 'UI design', 'Figma', 'TypeScript', 'React', 'Next.js', 'Supabase', 'CSS', 'Three.js', 'C# / .NET', 'Node.js', 'SQL'],
     special: [{ en: 'Friction removal', es: 'Quita-fricción' }, { en: 'Finds the one step users hate and makes it disappear.', es: 'Encuentra el paso que los usuarios odian y lo desaparece.' }],
     dimension: { en: 'Software engineering & product · my current work', es: 'Ingeniería de software y producto · mi trabajo actual' },
-    tag: { en: 'Software · UX', es: 'Software · UX' },
+    tag: { en: 'Software engineering', es: 'Ingeniería de software' },
     signature: ['unapec', 'bleu', 'buygo'],
     items: [
       door({ en: "The door. If you got here, you might as well say hi.", es: 'La puerta. Si llegaste hasta aquí, aprovecha y escríbeme.' }),
@@ -322,7 +322,7 @@ const EGOS_RAW: Ego[] = [
     skills: ['Python', 'pytest', 'GitHub Actions', 'Sequence algorithms', 'Next: Biopython', 'Next: pandas', 'Next: NCBI / UniProt / Ensembl'],
     special: [{ en: 'Sequence sight', es: 'Vista de secuencia' }, { en: 'Looks at raw ACGT and finds the story.', es: 'Mira ACGT crudo y encuentra la historia.' }],
     dimension: { en: 'Bioinformatics & health AI · where I\u2019m headed', es: 'Bioinformática e IA en salud · hacia donde voy' },
-    tag: { en: 'Bioinformatics', es: 'Bioinformática' },
+    tag: { en: 'Bioinformatics · learning', es: 'Bioinformática · aprendiendo' },
     signature: ['biolab'],
     items: [
       door({ en: 'Biohazard sign on the door, but friendly visitors are welcome.', es: 'Letrero de riesgo biológico en la puerta, pero las visitas amables son bienvenidas.' }),
@@ -395,8 +395,8 @@ const EGOS_RAW: Ego[] = [
   },
 ];
 
-/* Player order: where I'm headed first. Numbers follow the order. */
-export const EGOS: Ego[] = (['helix', 'pixel', 'cipher', 'elpidio'] as EgoId[]).map((id, i) => ({ ...EGOS_RAW.find(e => e.id === id)!, num: `0${i + 1}` }));
+/* Character order: my current work first, then where I'm headed. Numbers follow the order. */
+export const EGOS: Ego[] = (['pixel', 'helix', 'cipher', 'elpidio'] as EgoId[]).map((id, i) => ({ ...EGOS_RAW.find(e => e.id === id)!, num: `0${i + 1}` }));
 
 export const SKILL_GROUPS: { k: L; v: string[] }[] = [
   { k: { en: 'systems', es: 'sistemas' }, v: ['linux-cli', 'access-control', 'least-privilege', 'firewalls', 'ids-ips', 'siem', 'dos-mitigation'] },
@@ -466,10 +466,10 @@ export const QUICK = {
     es: 'Ingeniero de software con 3+ años lanzando funcionalidades para una plataforma de banca digital con más de 1M de clientes. Ingeniería de Software (UNAPEC, GPA 3.90) y Maestría en Bioinformática desde febrero de 2027. Construyo frontends en React, Next.js y TypeScript y servicios en C# / Node.js sobre SQL Server, y voy rumbo a la IA en salud y la bioinformática.',
   },
   facts: [
-    { k: '3+', v: { en: 'years shipping banking features for 1M+ customers', es: 'años lanzando funcionalidades bancarias para más de 1M de clientes' } },
-    { k: '100K', v: { en: 'monthly transactions on the instant payment rail I co-launched', es: 'transacciones al mes en el sistema de pagos instantáneos que co-lancé' } },
+    { k: '1M+', v: { en: 'customers on the banking platform I ship web and mobile features for', es: 'clientes en la plataforma bancaria para la que lanzo funcionalidades web y móviles' } },
+    { k: '100K', v: { en: 'monthly transactions on the DR’s first free instant payment rail, which I helped launch (user-facing design)', es: 'transacciones al mes en el primer sistema de pagos instantáneos gratuito de RD, que ayudé a lanzar (diseño de cara al usuario)' } },
     { k: '-30%', v: { en: 'post-release defects after I introduced pre-release spec audits', es: 'defectos post-lanzamiento tras introducir auditorías antes de cada release' } },
-    { k: '3.90', v: { en: 'GPA · B.S. Software Engineering, UNAPEC', es: 'GPA · Ingeniería de Software, UNAPEC' } },
+    { k: '90%+', v: { en: 'uptime for 3 years on two platforms I ran, 100+ incidents resolved', es: 'uptime por 3 años en dos plataformas que operé, más de 100 incidentes resueltos' } },
   ],
   projFact: { en: 'projects in total, Python and bioinformatics first', es: 'proyectos en total, primero Python y bioinformática' },
   print: { en: 'Print / save PDF', es: 'Imprimir / guardar PDF' },

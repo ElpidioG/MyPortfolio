@@ -61,7 +61,9 @@ export const FORM = {
 
 export const START = {
   kicker: { en: 'A portfolio in four characters', es: 'Un portafolio en cuatro personajes' },
-  sub: { en: 'Software engineer · moving into AI health tech & bioinformatics', es: 'Ingeniero de software · rumbo a IA en salud y bioinformática' },
+  sub: { en: 'Software engineer · 3+ years building production banking software', es: 'Ingeniero de software · 3+ años construyendo software bancario en producción' },
+  sub2: { en: 'Growing specialization in AI and computational biology', es: 'Especialización en crecimiento: IA y biología computacional' },
+  howto: { en: 'Pick a character to explore one side of my work, or open recruiter mode for the 30-second version.', es: 'Escoge un personaje para explorar una parte de mi trabajo, o abre el modo reclutador para la versión de 30 segundos.' },
   newGame: { en: 'New game', es: 'Nueva partida' },
   cont: { en: 'Continue', es: 'Continuar' },
   label: { en: 'Enter your player name', es: 'Escribe tu nombre de jugador' },

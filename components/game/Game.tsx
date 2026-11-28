@@ -162,11 +162,11 @@ export default function Game() {
   return (
     <NavCtx.Provider value={nav}>
       <div className={'gm' + (fade ? ' fading' : '')} data-room={tint} style={{ ['--ego' as string]: ego.color }}>
-        {(screen === 'start' || screen === 'quick' || screen === 'case' || screen === 'select') && (
+        {(screen === 'start' || screen === 'case' || screen === 'select') && (
           <Ambience level={screen === 'start' ? 1 : screen === 'select' ? 0.3 : 0.45} sky={screen === 'start'} />
         )}
         <PixelWipe covered={fade} />
-        <CursorTrail />
+        <CursorTrail off={screen === 'quick'} />
         <a className="gm-skip" href="#main" onClick={e => { e.preventDefault(); main.current?.focus(); }}>{tr(SKIP, lang)}</a>
         <header className="gm-bar" ref={bar}>
           {screen === 'start' || screen === 'select' ? (
