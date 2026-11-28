@@ -14,6 +14,9 @@ export type DEdge = [string, string, (string | L)?];
 export type Diagram = { title: L; h: number; nodes: DNode[]; edges: DEdge[] };
 export type Shot = { src: string; w: number; h: number; alt: L };
 export type Metric = { v: string; k: L; note?: L };
+export type Col = [string, string, ('pk' | 'fk' | 'uq')?, string?]; // name, type, key, references
+export type Table = { name: string; cols: Col[] };
+export type Endpoint = [string, string, L];                         // method, path, what it does
 export type Case = {
   id: string; ego: EgoId; title: string | L; kicker: L; summary: L;
   role: L; team?: L; year: string; status?: L;
@@ -23,7 +26,10 @@ export type Case = {
   contributions: L[];
   solution: L[];
   architecture: { intro: L; diagram: Diagram; details: L[] };
+  schema?: { intro: L; tables: Table[] };
+  api?: { intro: L; groups: { name: string; eps: Endpoint[] }[]; sample?: { title: L; code: string } };
   decisions: { d: L; why: L }[];
+  next?: L[];
   results: { metrics?: Metric[]; points: L[] };
   shots?: Shot[];
   note?: L;
@@ -45,6 +51,10 @@ export const CASE_UI = {
   architecture: { en: 'Architecture and implementation', es: 'Arquitectura e implementación' },
   decisions: { en: 'Challenges and technical decisions', es: 'Retos y decisiones técnicas' },
   results: { en: 'Results and outcomes', es: 'Resultados' },
+  schema: { en: 'Database schema', es: 'Esquema de base de datos' },
+  api: { en: 'API reference', es: 'Referencia de la API' },
+  improve: { en: 'What I would improve next', es: 'Qué mejoraría después' },
+  refs: { en: 'references', es: 'referencia a' },
   screens: { en: 'Screens', es: 'Pantallas' },
   prev: { en: 'Previous case', es: 'Caso anterior' },
   next: { en: 'Next case', es: 'Siguiente caso' },
@@ -53,6 +63,10 @@ export const CASE_UI = {
   all: { en: 'All case studies', es: 'Todos los casos' },
   loading: { en: 'Loading image…', es: 'Cargando imagen…' },
 };
+
+/* Order shown to recruiters: engineering first. */
+export const FEATURED_ORDER = ['buygo', 'crudcxc', 'unapec', 'bleu', 'biolab', 'portfolio', 'sri'];
+export const casesForRecruiters = () => FEATURED_ORDER.map(id => CASES_FULL.find(c => c.id === id)!).filter(Boolean).concat(CASES_FULL.filter(c => !FEATURED_ORDER.includes(c.id)));
 
 export const CASES_FULL: Case[] = [
   /* ---------------- UNAPEC ---------------- */
@@ -269,12 +283,220 @@ export const CASES_FULL: Case[] = [
       { d: { en: 'Group entries by purchase order', es: 'Agrupar asientos por orden de compra' }, why: { en: 'The accounting service expects one entry per order with its debit and credit lines, so the API pairs them before posting.', es: 'El servicio de contabilidad espera un asiento por orden con sus líneas de débito y crédito, así que la API las empareja antes de enviar.' } },
       { d: { en: 'Pipeline from day one', es: 'Pipeline desde el primer día' }, why: { en: 'Every push to master builds and deploys the API to Azure, so the team always tested against the same environment.', es: 'Cada push a master compila y despliega la API en Azure, así el equipo siempre probaba contra el mismo ambiente.' } },
     ],
+    schema: {
+      intro: { en: 'Entity Framework Core code-first models over SQL Server: seven tables, from catalogs to purchase orders and the accounting entries they produce.', es: 'Modelos code-first de Entity Framework Core sobre SQL Server: siete tablas, de los catálogos a las órdenes de compra y los asientos contables que generan.' },
+      tables: [
+        { name: 'Tbl_Proveedores', cols: [['Id', 'int', 'pk'], ['Cedula_Rnc', 'string'], ['NombreComercial', 'string'], ['Estado', 'bool']] },
+        { name: 'Tbl_Departamentos', cols: [['Id', 'int', 'pk'], ['Descripcion', 'string'], ['Estado', 'bool']] },
+        { name: 'Tbl_UnidadesMedidas', cols: [['Id', 'int', 'pk'], ['Descripcion', 'string'], ['Estado', 'bool']] },
+        { name: 'Tbl_Articulos', cols: [['Id', 'int', 'pk'], ['Descripcion', 'string'], ['Marca', 'string'], ['Existencia', 'int'], ['CostoUnitario', 'decimal'], ['Estado', 'bool?'], ['IdUnidadMedidas', 'int?', 'fk', 'Tbl_UnidadesMedidas']] },
+        { name: 'Tbl_OrdenCompra', cols: [['Id', 'int', 'pk'], ['idProveedor', 'int', 'fk', 'Tbl_Proveedores'], ['Fecha', 'DateTime'], ['Estado', 'bool']] },
+        { name: 'Tbl_Detalle_OrdenCompra', cols: [['Id', 'int', 'pk'], ['IdOrdenCompra', 'int', 'fk', 'Tbl_OrdenCompra'], ['IdArticulo', 'int', 'fk', 'Tbl_Articulos'], ['Cantidad', 'int'], ['IdUnidadMedida', 'int', 'fk', 'Tbl_UnidadesMedidas'], ['CostoTotal', 'decimal']] },
+        { name: 'Tbl_AsientosContables', cols: [['IdOrdenCompra', 'int', 'fk', 'Tbl_OrdenCompra'], ['sistemaAuxiliarId', 'int'], ['Descripcion', 'string'], ['IdTipoInventario', 'int'], ['CuentaContable', 'string'], ['TipoMovimiento', "'DB' | 'CR'"], ['FechaAsiento', 'DateTime'], ['Monto', 'decimal'], ['Estado', 'bool']] },
+      ],
+    },
+    api: {
+      intro: { en: '37 REST endpoints in an ASP.NET Core 8 Web API, one controller per entity, documented with Swagger. Every route is under /api/{Controller}.', es: '37 endpoints REST en una Web API de ASP.NET Core 8, un controlador por entidad, documentados con Swagger. Todas las rutas van bajo /api/{Controlador}.' },
+      groups: [
+        { name: 'Catalogs', eps: [
+          ['GET', '/api/Proveedores', { en: 'List suppliers', es: 'Lista proveedores' }],
+          ['GET', '/api/Proveedores/{id}', { en: 'Get one by id', es: 'Uno por id' }],
+          ['POST', '/api/Proveedores', { en: 'Create', es: 'Crear' }],
+          ['PUT', '/api/Proveedores/{id}', { en: 'Update', es: 'Actualizar' }],
+          ['DELETE', '/api/Proveedores/{id}', { en: 'Delete', es: 'Eliminar' }],
+          ['GET', '/api/Departamentos', { en: 'List departments', es: 'Lista departamentos' }],
+          ['GET', '/api/Departamentos/{id}', { en: 'Get one by id', es: 'Uno por id' }],
+          ['POST', '/api/Departamentos', { en: 'Create', es: 'Crear' }],
+          ['PUT', '/api/Departamentos/{id}', { en: 'Update', es: 'Actualizar' }],
+          ['DELETE', '/api/Departamentos/{id}', { en: 'Delete', es: 'Eliminar' }],
+          ['GET', '/api/UnidadesMedidas', { en: 'List units of measure', es: 'Lista unidades de medida' }],
+          ['GET', '/api/UnidadesMedidas/{id}', { en: 'Get one by id', es: 'Uno por id' }],
+          ['POST', '/api/UnidadesMedidas', { en: 'Create', es: 'Crear' }],
+          ['PUT', '/api/UnidadesMedidas/{id}', { en: 'Update', es: 'Actualizar' }],
+          ['DELETE', '/api/UnidadesMedidas/{id}', { en: 'Delete', es: 'Eliminar' }],
+          ['GET', '/api/Articulos', { en: 'List items', es: 'Lista artículos' }],
+          ['GET', '/api/Articulos/{id}', { en: 'Get one by id', es: 'Uno por id' }],
+          ['POST', '/api/Articulos', { en: 'Create', es: 'Crear' }],
+          ['PUT', '/api/Articulos/{id}', { en: 'Update', es: 'Actualizar' }],
+          ['DELETE', '/api/Articulos/{id}', { en: 'Delete', es: 'Eliminar' }],
+        ] },
+        { name: 'Purchase orders', eps: [
+          ['GET', '/api/OrdenCompras', { en: 'List purchase orders', es: 'Lista órdenes de compra' }],
+          ['GET', '/api/OrdenCompras/{id}', { en: 'Get one by id', es: 'Uno por id' }],
+          ['POST', '/api/OrdenCompras', { en: 'Create', es: 'Crear' }],
+          ['PUT', '/api/OrdenCompras/{id}', { en: 'Update', es: 'Actualizar' }],
+          ['DELETE', '/api/OrdenCompras/{id}', { en: 'Delete', es: 'Eliminar' }],
+          ['POST', '/api/OrdenCompras/{id}/asiento', { en: 'Create the debit and credit entries for an order (skips if they already exist)', es: 'Crea los asientos de débito y crédito de una orden (omite si ya existen)' }],
+          ['GET', '/api/DetalleOrdenCompras/Orden/{idOrdenCompra}', { en: 'Line items of an order', es: 'Detalle de una orden' }],
+          ['POST', '/api/DetalleOrdenCompras', { en: 'Add a line item', es: 'Agregar una línea' }],
+          ['PUT', '/api/DetalleOrdenCompras/{id}', { en: 'Update a line item', es: 'Actualizar una línea' }],
+          ['DELETE', '/api/DetalleOrdenCompras/{id}', { en: 'Remove a line item', es: 'Quitar una línea' }],
+        ] },
+        { name: 'Accounting', eps: [
+          ['GET', '/api/AsientosContables', { en: 'List entries', es: 'Lista de asientos' }],
+          ['GET', '/api/AsientosContables/{id}', { en: 'Get one entry', es: 'Un asiento' }],
+          ['GET', '/api/AsientosContables/orden/{idOrdenCompra}', { en: 'Entries for an order', es: 'Asientos de una orden' }],
+          ['DELETE', '/api/AsientosContables/{id}', { en: 'Delete an entry', es: 'Eliminar un asiento' }],
+          ['POST', '/api/AsientosContables/EnviarAsientos', { en: 'Group entries by order and post them to the accounting service', es: 'Agrupa asientos por orden y los envía al servicio de contabilidad' }],
+          ['GET', '/api/AsientosContables/EntradaContable', { en: 'Read posted entries back from the accounting service (forwards the user’s token)', es: 'Lee los asientos enviados desde el servicio de contabilidad (reenvía el token del usuario)' }],
+          ['GET', '/api/AsientosContables/CuentaContable', { en: 'Chart of accounts from the accounting service', es: 'Catálogo de cuentas del servicio de contabilidad' }],
+        ] },
+      ],
+      sample: {
+        title: { en: 'What Buy&Go posts to the accounting service: one entry per purchase order, with its debit and credit lines (example values)', es: 'Lo que Buy&Go envía al servicio de contabilidad: un asiento por orden de compra, con sus líneas de débito y crédito (valores de ejemplo)' },
+        code: `POST https://iso810-contabilidad.azurewebsites.net/api/EntradaContable
+Authorization: Bearer <user token>
+
+{
+  "descripcion": "Compra registrada - Orden 42 (Débito) y Compra registrada - Orden 42 (Crédito)",
+  "sistemaAuxiliarId": 7,
+  "fechaAsiento": "2025-04-10T00:00:00",
+  "detalles": [
+    { "cuentaId": 80, "montoAsiento": 1500.0, "tipoMovimiento": "DB" },
+    { "cuentaId": 82, "montoAsiento": 1500.0, "tipoMovimiento": "CR" }
+  ]
+}`,
+      },
+    },
     results: {
       points: [
         { en: 'A working flow from purchase order to accounting entry, integrated with another team’s service.', es: 'Un flujo funcional de orden de compra a asiento contable, integrado con el servicio de otro equipo.' },
         { en: 'Automated build and deploy to Azure with GitHub Actions.', es: 'Build y deploy automáticos a Azure con GitHub Actions.' },
       ],
     },
+    next: [
+      { en: 'Use a per-request message for the bearer token instead of setting it on a shared HttpClient’s default headers, which isn’t safe when two requests overlap.', es: 'Usar un mensaje por petición para el token en vez de ponerlo en los headers por defecto de un HttpClient compartido, que no es seguro cuando dos peticiones coinciden.' },
+      { en: 'Detect an order’s existing entries by its order id (with a unique constraint), not by matching the description text.', es: 'Detectar los asientos existentes de una orden por su id (con una restricción única), no comparando el texto de la descripción.' },
+      { en: 'Retry failed posts to the accounting service (an outbox table), and replace console output with structured logging.', es: 'Reintentar los envíos fallidos al servicio de contabilidad (una tabla outbox) y cambiar la salida por consola por logging estructurado.' },
+    ],
+  },
+  /* ---------------- CrudCXC ---------------- */
+  {
+    id: 'crudcxc', ego: 'pixel', title: 'CrudCXC', year: '2024',
+    kicker: { en: 'Full-stack accounts receivable · React + Node.js + MySQL', es: 'Cuentas por cobrar full-stack · React + Node.js + MySQL' },
+    summary: { en: 'An accounts-receivable system: customers with credit limits, document types tied to ledger accounts, invoices and payments that move customer balances, accounting entries, two user roles, and PDF/Excel exports.', es: 'Un sistema de cuentas por cobrar: clientes con límite de crédito, tipos de documento ligados a cuentas contables, facturas y pagos que mueven el balance del cliente, asientos contables, dos roles de usuario y exportes a PDF/Excel.' },
+    role: { en: 'Solo developer: database, API and client', es: 'Desarrollador único: base de datos, API y cliente' },
+    stack: ['React 18', 'React Router 6', 'axios', 'jsPDF', 'SheetJS', 'Node.js', 'Express', 'MySQL (mysql2)', 'bcrypt', 'JWT'],
+    links: [['Repo', GH + 'CrudCXC']],
+    problem: { en: 'A business that sells on credit needs to know, at any moment, what each customer owes: every invoice must raise the balance, every payment lower it, each document must map to a ledger account, and staff need reports they can hand to accounting.', es: 'Un negocio que vende a crédito necesita saber en todo momento cuánto debe cada cliente: cada factura sube el balance, cada pago lo baja, cada documento corresponde a una cuenta contable, y el personal necesita reportes para contabilidad.' },
+    objectives: [
+      { en: 'Model customers, document types, transactions, balances and accounting entries.', es: 'Modelar clientes, tipos de documento, transacciones, balances y asientos contables.' },
+      { en: 'Keep each customer’s balance in step with every invoice and payment.', es: 'Mantener el balance de cada cliente al día con cada factura y pago.' },
+      { en: 'Sign-in with roles: admins manage everything, users see their own work.', es: 'Inicio de sesión con roles: los admins manejan todo, los usuarios ven lo suyo.' },
+      { en: 'Export transaction reports to PDF and Excel.', es: 'Exportar reportes de transacciones a PDF y Excel.' },
+    ],
+    contributions: [
+      { en: 'Designed the MySQL schema: six tables with foreign keys and cascading deletes for balances and entries.', es: 'Diseñé el esquema MySQL: seis tablas con llaves foráneas y borrado en cascada para balances y asientos.' },
+      { en: 'Built the Express REST API: 30 endpoints, all queries parameterized.', es: 'Construí la API REST en Express: 30 endpoints, todas las consultas parametrizadas.' },
+      { en: 'Built sign-up and login: passwords hashed with bcrypt, a JWT carrying the user’s role.', es: 'Construí el registro y el login: contraseñas con hash bcrypt y un JWT con el rol del usuario.' },
+      { en: 'Built the React client: a form and a list per entity, role-aware navigation, PDF and Excel export of transactions.', es: 'Construí el cliente React: un formulario y una lista por entidad, navegación según el rol y exporte de transacciones a PDF y Excel.' },
+    ],
+    solution: [
+      { en: 'Posting a transaction looks up its document type: a sales invoice adds to the customer’s balance, a payment receipt subtracts, anything else is rejected.', es: 'Al registrar una transacción se busca su tipo de documento: una factura de venta suma al balance del cliente, un recibo de pago resta y lo demás se rechaza.' },
+      { en: 'An AuthContext in React holds the decoded token; menus and lists adapt to admin or user.', es: 'Un AuthContext en React guarda el token decodificado; menús y listas se adaptan a admin o usuario.' },
+      { en: 'Reports are generated in the browser (jsPDF + autotable, SheetJS), so exports cost the server nothing.', es: 'Los reportes se generan en el navegador (jsPDF + autotable, SheetJS), así que exportar no le cuesta nada al servidor.' },
+    ],
+    architecture: {
+      intro: { en: 'A React single-page app talking to an Express API over REST, with MySQL behind it.', es: 'Una SPA en React que habla con una API Express por REST, con MySQL detrás.' },
+      diagram: {
+        title: { en: 'CrudCXC architecture', es: 'Arquitectura de CrudCXC' }, h: 380,
+        nodes: [
+          { id: 'u', label: { en: 'Admin / user', es: 'Admin / usuario' }, x: 130, y: 100, kind: 'person' },
+          { id: 'c', label: 'React SPA', sub: { en: 'forms · lists · PDF/Excel', es: 'formularios · listas · PDF/Excel' }, x: 450, y: 100, kind: 'client' },
+          { id: 'a', label: 'Express API', sub: { en: '30 endpoints · bcrypt · JWT', es: '30 endpoints · bcrypt · JWT' }, x: 450, y: 290, kind: 'server' },
+          { id: 'd', label: 'MySQL', sub: { en: '6 tables · FKs', es: '6 tablas · FKs' }, x: 830, y: 290, kind: 'data' },
+          { id: 'f', label: { en: 'Report files', es: 'Archivos de reporte' }, sub: 'PDF · XLSX', x: 830, y: 100, kind: 'ext' },
+        ],
+        edges: [['u', 'c'], ['c', 'a', 'REST + JWT'], ['a', 'd', 'mysql2'], ['c', 'f', { en: 'export', es: 'exportar' }]],
+      },
+      details: [
+        { en: 'The login endpoint compares the bcrypt hash and signs a JWT with id, username and role.', es: 'El endpoint de login compara el hash bcrypt y firma un JWT con id, usuario y rol.' },
+        { en: 'Balances and accounting entries are deleted with their customer (ON DELETE CASCADE).', es: 'Los balances y asientos se borran junto con su cliente (ON DELETE CASCADE).' },
+        { en: 'Lookup endpoints (/api/clientesid and friends) feed the dropdowns in the forms.', es: 'Los endpoints de búsqueda (/api/clientesid y similares) alimentan los menús de los formularios.' },
+      ],
+    },
+    schema: {
+      intro: { en: 'Six MySQL tables. The customer’s national ID (cédula) is the natural key the rest of the schema hangs from.', es: 'Seis tablas MySQL. La cédula del cliente es la llave natural de la que cuelga el resto del esquema.' },
+      tables: [
+        { name: 'clientes', cols: [['cedula', 'VARCHAR(15)', 'pk'], ['nombre', 'VARCHAR(100)'], ['limite_credito', 'DECIMAL(10,2)'], ['estado', "ENUM('Activo','Inactivo')"]] },
+        { name: 'tipos_documentos', cols: [['id', 'INT', 'pk'], ['descripcion', 'VARCHAR(255)'], ['cuenta_contable', 'VARCHAR(255)'], ['estado', "ENUM('Activo','Inactivo')"]] },
+        { name: 'transacciones', cols: [['id', 'INT', 'pk'], ['tipo_movimiento', "ENUM('DB','CR')"], ['tipo_documento_id', 'INT', 'fk', 'tipos_documentos'], ['numero_documento', 'VARCHAR(255)'], ['fecha', 'DATE'], ['cliente_id', 'VARCHAR(15)', 'fk', 'clientes'], ['monto', 'DECIMAL(10,2)']] },
+        { name: 'balances', cols: [['id', 'INT', 'pk'], ['cliente_id', 'VARCHAR(15)', 'fk', 'clientes'], ['fecha_corte', 'DATE'], ['antiguedad_promedio_saldos', 'INT'], ['monto', 'DECIMAL(10,2)']] },
+        { name: 'asientos_contables', cols: [['id', 'INT', 'pk'], ['cliente_id', 'VARCHAR(15)', 'fk', 'clientes'], ['descripcion', 'VARCHAR(255)'], ['fecha', 'DATE'], ['monto', 'DECIMAL(10,2)'], ['tipo_movimiento', "ENUM('DB','CR')"]] },
+        { name: 'users', cols: [['id', 'INT', 'pk'], ['username', 'VARCHAR(255)', 'uq'], ['password', 'VARCHAR(255) · bcrypt'], ['role', "ENUM('admin','user')"]] },
+      ],
+    },
+    api: {
+      intro: { en: '30 endpoints in Express. All SQL uses ? placeholders, never string concatenation.', es: '30 endpoints en Express. Todo el SQL usa marcadores ?, nunca concatenación de texto.' },
+      groups: [
+        { name: 'Auth', eps: [
+          ['POST', '/api/register', { en: 'Create a user (bcrypt-hashed password)', es: 'Crear usuario (contraseña con hash bcrypt)' }],
+          ['POST', '/api/login', { en: 'Check the password and return a JWT with the role', es: 'Validar la contraseña y devolver un JWT con el rol' }],
+        ] },
+        { name: 'Customers and documents', eps: [
+          ['GET', '/api/clientes', { en: 'List customers', es: 'Lista clientes' }],
+          ['GET', '/api/clientes/:id', { en: 'Get one', es: 'Uno' }],
+          ['POST', '/api/clientes', { en: 'Create', es: 'Crear' }],
+          ['PUT', '/api/clientes/:id', { en: 'Update', es: 'Actualizar' }],
+          ['DELETE', '/api/clientes/:id', { en: 'Delete', es: 'Eliminar' }],
+          ['GET', '/api/tipos_documentos', { en: 'List document types', es: 'Lista tipos de documento' }],
+          ['GET', '/api/tipos_documentos/:id', { en: 'Get one', es: 'Uno' }],
+          ['POST', '/api/tipos_documentos', { en: 'Create', es: 'Crear' }],
+          ['PUT', '/api/tipos_documentos/:id', { en: 'Update', es: 'Actualizar' }],
+          ['DELETE', '/api/tipos_documentos/:id', { en: 'Delete', es: 'Eliminar' }],
+          ['GET', '/api/clientesid', { en: 'Customer ids for dropdowns', es: 'Ids de clientes para menús' }],
+          ['GET', '/api/tipos_documentosid', { en: 'Document type ids for dropdowns', es: 'Ids de tipos de documento para menús' }],
+        ] },
+        { name: 'Money', eps: [
+          ['GET', '/api/transacciones', { en: 'List transactions', es: 'Lista de transacciones' }],
+          ['GET', '/api/transacciones/:id', { en: 'Get one', es: 'Una' }],
+          ['POST', '/api/transacciones', { en: 'Post a transaction and adjust the customer balance (+ invoice, − payment)', es: 'Registrar una transacción y ajustar el balance (+ factura, − pago)' }],
+          ['PUT', '/api/transacciones/:id', { en: 'Update', es: 'Actualizar' }],
+          ['DELETE', '/api/transacciones/:id', { en: 'Delete', es: 'Eliminar' }],
+          ['GET', '/api/transaccionesid', { en: 'Transaction ids', es: 'Ids de transacciones' }],
+          ['GET', '/api/balances', { en: 'List balances', es: 'Lista balances' }],
+          ['GET', '/api/balances/:id', { en: 'Get one', es: 'Uno' }],
+          ['POST', '/api/balances', { en: 'Create', es: 'Crear' }],
+          ['PUT', '/api/balances/:id', { en: 'Update', es: 'Actualizar' }],
+          ['DELETE', '/api/balances/:id', { en: 'Delete', es: 'Eliminar' }],
+          ['GET', '/api/asientos_contables', { en: 'List accounting entries', es: 'Lista asientos contables' }],
+          ['GET', '/api/asientos_contables/:id', { en: 'Get one', es: 'Uno' }],
+          ['POST', '/api/asientos_contables', { en: 'Create', es: 'Crear' }],
+          ['PUT', '/api/asientos_contables/:id', { en: 'Update', es: 'Actualizar' }],
+          ['DELETE', '/api/asientos_contables/:id', { en: 'Delete', es: 'Eliminar' }],
+        ] },
+      ],
+      sample: {
+        title: { en: 'Posting a sales invoice (example values) and what the API answers', es: 'Registrar una factura de venta (valores de ejemplo) y lo que responde la API' },
+        code: `POST /api/transacciones
+{ "tipo_movimiento": "DB", "tipo_documento_id": 1, "numero_documento": "F-1001",
+  "fecha": "2024-11-20", "cliente_id": "00123456789", "monto": 2500 }
+
+201 Created
+{ "id": 17, ..., "monto": 2500, "balanceAdjustment": 2500 }`,
+      },
+    },
+    decisions: [
+      { d: { en: 'Parameterized SQL everywhere', es: 'SQL parametrizado en todo' }, why: { en: 'Every query passes values as ? parameters, which closes the door on SQL injection.', es: 'Cada consulta pasa los valores como parámetros ?, lo que cierra la puerta a la inyección SQL.' } },
+      { d: { en: 'Balance moves with each transaction', es: 'El balance se mueve con cada transacción' }, why: { en: 'The balance is updated when the transaction is posted, so reports never need to recompute history.', es: 'El balance se actualiza al registrar la transacción, así los reportes no tienen que recalcular el historial.' } },
+      { d: { en: 'Role inside the token', es: 'Rol dentro del token' }, why: { en: 'The JWT carries the role, so the client can shape menus and lists without another request.', es: 'El JWT lleva el rol, así el cliente arma menús y listas sin otra petición.' } },
+      { d: { en: 'Exports in the browser', es: 'Exportes en el navegador' }, why: { en: 'PDF and Excel files are built client-side, keeping the API simple and stateless.', es: 'Los PDF y Excel se generan en el cliente, y la API se mantiene simple y sin estado.' } },
+    ],
+    results: {
+      metrics: [
+        { v: '6', k: { en: 'MySQL tables', es: 'tablas MySQL' } },
+        { v: '30', k: { en: 'REST endpoints', es: 'endpoints REST' } },
+        { v: '2', k: { en: 'roles: admin and user', es: 'roles: admin y usuario' } },
+      ],
+      points: [
+        { en: 'A complete accounts-receivable flow, from customer to invoice, payment, balance and report.', es: 'Un flujo completo de cuentas por cobrar: cliente, factura, pago, balance y reporte.' },
+      ],
+    },
+    next: [
+      { en: 'Wrap “insert transaction + update balance” in one database transaction so they can’t get out of step.', es: 'Envolver “insertar transacción + actualizar balance” en una sola transacción de base de datos para que no se desfasen.' },
+      { en: 'Verify the JWT and role on the server for every route; today the role mainly shapes the UI.', es: 'Verificar el JWT y el rol en el servidor en cada ruta; hoy el rol sobre todo da forma a la interfaz.' },
+      { en: 'Store each document type’s effect (+/−) in a column instead of reading it from the description, and enforce the credit limit when posting an invoice.', es: 'Guardar el efecto (+/−) de cada tipo de documento en una columna en vez de leerlo de la descripción, y aplicar el límite de crédito al registrar una factura.' },
+    ],
   },
 
   /* ---------------- BIOINFORMATICS LAB ---------------- */

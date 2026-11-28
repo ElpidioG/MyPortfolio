@@ -83,5 +83,6 @@ export const START = {
   guestName: { en: 'GUEST', es: 'INVITADO' },
   cast: { en: 'The four characters', es: 'Los cuatro personajes' },
   pickHint: { en: 'Start with this character', es: 'Empezar con este personaje' },
+  featured: { en: 'Featured case studies', es: 'Casos destacados' },
   hi: { en: 'Welcome', es: 'Bienvenido' },
 };
