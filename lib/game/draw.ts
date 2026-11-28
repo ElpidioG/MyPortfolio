@@ -318,3 +318,23 @@ export function roomBg(id: EgoId): HTMLCanvasElement {
   if (!b) { const prev = X; b = document.createElement('canvas'); b.width = 480; b.height = 180; use(b.getContext('2d')!); ROOMS[id].bg(); BGC.set(id, b); if (prev) X = prev; }
   return b;
 }
+
+/* Taller version of a room (480×240) so it can fill the screen:
+   30px more wall above and 30px more floor below. Room drawing
+   code keeps its own 0–180 coordinates, offset by OY. */
+export const OY = 30;
+const TALL = new Map<EgoId, HTMLCanvasElement>();
+export function roomTall(id: EgoId): HTMLCanvasElement {
+  let t = TALL.get(id);
+  if (!t) {
+    const b = roomBg(id);
+    t = document.createElement('canvas'); t.width = 480; t.height = 180 + OY * 2;
+    const c = t.getContext('2d')!; c.imageSmoothingEnabled = false;
+    c.drawImage(b, 0, 10, 480, 1, 0, 0, 480, OY + 6);      // wall continues up
+    c.drawImage(b, 0, 0, 480, 6, 0, 0, 480, 6);            // ceiling trim
+    c.drawImage(b, 0, 0, 480, 180, 0, OY, 480, 180);       // the room
+    for (let y = OY + 180; y < 180 + OY * 2; y += 12) c.drawImage(b, 0, 167, 480, 12, 0, y, 480, 12); // clean floor continues down
+    TALL.set(id, t);
+  }
+  return t;
+}

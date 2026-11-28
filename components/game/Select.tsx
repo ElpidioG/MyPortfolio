@@ -93,19 +93,46 @@ export default function Select({ lang, cur, setCur, onEnter, onQuick, sfx }: {
         <h1>{tr(UI.pick, lang)}</h1>
         <span className="gm-clock"><b className="blink">{tr(HELP.free, lang)}</b></span>
       </div>
-      <p className="gm-arc-intro">{tr(UI.intro, lang)}</p>
-      <button className="gm-hurry" onClick={onQuick}><b>{tr(QUICK.hurry, lang)} →</b><span>{tr(QUICK.hurrySub, lang)}</span></button>
+      <div className="gm-arc-introrow">
+        <p className="gm-arc-intro">{tr(UI.intro, lang)}</p>
+        <button className="gm-hurry" onClick={onQuick}><b>{tr(QUICK.hurry, lang)} →</b><span>{tr(QUICK.hurrySub, lang)}</span></button>
+      </div>
 
       <div className="gm-arc-main">
+        <div className="gm-left">
         <div className="gm-stage">
           <canvas ref={cv} width={SW} height={SH} role="img" aria-label={`${e.name}, ${tr(e.role, lang)}`} onClick={() => start(cur)} />
           {starting && <span className="gm-ready">{tr(UI.ready, lang)}</span>}
+        </div>
+        <div className="gm-roster" role="radiogroup" aria-label={tr(UI.pick, lang)}>
+          {EGOS.map((g, i) => (
+            <button
+              key={g.id}
+              role="radio"
+              aria-checked={i === cur}
+              className={i === cur ? 'on' : ''}
+              style={{ ['--c' as string]: g.color }}
+              onClick={() => move(i)}
+              onDoubleClick={() => start(i)}
+              onFocus={() => move(i)}
+            >
+              {i === cur && <span className="gm-cursor mono">1P</span>}
+              <Bust id={g.id} />
+              <span className="nm">{g.name}</span>
+              <span className="mono num">{g.num}</span>
+            </button>
+          ))}
+        </div>
         </div>
 
         <div className="gm-card" aria-live="polite">
           <span className="mono label">{tr(UI.player, lang)} {e.num} · {tr(e.role, lang)}</span>
           <h2 key={e.id}>{e.name}</h2>
           <p className="gm-quote">“{tr(e.hover, lang)}”</p>
+          <button className="gm-start" onClick={() => start(cur)}>
+            <span className="blink">▶</span> {tr(UI.start, lang)}
+            <small>{lang === 'en' ? `${tr(UI.enter, lang)} ${e.name}${tr(UI.room, lang)}` : `${tr(UI.enter, lang)} ${e.name}`}</small>
+          </button>
           <div className="gm-bars">
             {e.stats.map(([k, v], n) => (
               <div key={n}>
@@ -116,32 +143,9 @@ export default function Select({ lang, cur, setCur, onEnter, onQuick, sfx }: {
             ))}
           </div>
           <div className="gm-move"><small className="mono">{tr(UI.move, lang)}</small><b>{tr(e.special[0], lang)}</b><span>{tr(e.special[1], lang)}</span></div>
-          <button className="gm-start" onClick={() => start(cur)}>
-            <span className="blink">▶</span> {tr(UI.start, lang)}
-            <small>{lang === 'en' ? `${tr(UI.enter, lang)} ${e.name}${tr(UI.room, lang)}` : `${tr(UI.enter, lang)} ${e.name}`}</small>
-          </button>
         </div>
       </div>
 
-      <div className="gm-roster" role="radiogroup" aria-label={tr(UI.pick, lang)}>
-        {EGOS.map((g, i) => (
-          <button
-            key={g.id}
-            role="radio"
-            aria-checked={i === cur}
-            className={i === cur ? 'on' : ''}
-            style={{ ['--c' as string]: g.color }}
-            onClick={() => move(i)}
-            onDoubleClick={() => start(i)}
-            onFocus={() => move(i)}
-          >
-            {i === cur && <span className="gm-cursor mono">1P</span>}
-            <Bust id={g.id} />
-            <span className="nm">{g.name}</span>
-            <span className="mono num">{g.num}</span>
-          </button>
-        ))}
-      </div>
       <p className="mono label gm-keys">{tr(HELP.choose, lang)} · {tr(UI.rotate, lang)}</p>
     </section>
   );

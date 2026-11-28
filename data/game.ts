@@ -78,12 +78,12 @@ export const UI = {
   sound: { en: 'Sound', es: 'Sonido' },
   on: { en: 'on', es: 'sí' },
   off: { en: 'off', es: 'no' },
-  log: { en: 'Everything in one list', es: 'Todo en una lista' },
+  log: { en: 'All projects', es: 'Todos los proyectos' },
   contact: { en: 'Say hi', es: 'Escríbeme' },
   close: { en: 'Close', es: 'Cerrar' },
   hint: {
-    en: 'Move your cursor to light up the room. Click anything that sparkles.',
-    es: 'Mueve el cursor para alumbrar el cuarto. Toca lo que brille.',
+    en: 'Point at anything with a number and click to open it. Keys work too: ← → Enter, 1–6.',
+    es: 'Apunta a cualquier cosa con número y haz clic para abrirla. También sirven las teclas: ← → Enter, 1–6.',
   },
   hintTouch: {
     en: 'Tap a numbered object, or pick from the list below.',

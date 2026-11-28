@@ -6,7 +6,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import AudioEngine from '@/lib/audio';
 import { playTrack } from '@/lib/game/music';
 import { ROOMS } from '@/lib/game/draw';
-import { EGOS, QUICK, UI, tr, type Item, type Lang, type Proj } from '@/data/game';
+import { EGOS, HELP, QUICK, UI, tr, type Item, type Lang, type Proj } from '@/data/game';
 import StarField from '../StarField';
 import Select from './Select';
 import Room from './Room';
@@ -82,7 +82,14 @@ export default function Game() {
           <button className="gm-back" onClick={() => go('')}><span aria-hidden>←</span> {screen === 'quick' ? tr(QUICK.play, lang) : tr(UI.back, lang)}</button>
         )}
         {screen === 'room' && (
-          <div className="gm-title"><span className="mono label">{ego.num} / 04</span><h1 className="serif"><em>{tr(ego.room, lang)}</em></h1></div>
+          <nav className="gm-rooms" aria-label={tr(HELP.rooms, lang)}>
+            <h1 className="sr-only">{tr(ego.room, lang)}</h1>
+            {EGOS.map(g => (
+              <button key={g.id} aria-current={g.id === ego.id ? 'page' : undefined} onClick={() => g.id !== ego.id && go(g.id)} style={{ ['--c' as string]: g.color }}>
+                <i aria-hidden /> {g.name}
+              </button>
+            ))}
+          </nav>
         )}
         <div className="gm-tools">
           {screen === 'room' && <button onClick={() => setOpen(everything())}>{tr(UI.log, lang)}</button>}
@@ -98,7 +105,7 @@ export default function Game() {
 
       <main className="gm-main">
         {screen === 'select' && <Select lang={lang} cur={cur} setCur={setCur} onEnter={i => go(EGOS[i].id)} onQuick={() => go('recruiter')} sfx={sfx} />}
-        {screen === 'room' && <Room key={ego.id} ego={ego} lang={lang} isOpen={!!open} onOpen={it => { AudioEngine.open(); setOpen(it); }} onSwitch={id => go(id)} sfx={sfx} />}
+        {screen === 'room' && <Room key={ego.id} ego={ego} lang={lang} isOpen={!!open} onOpen={it => { AudioEngine.open(); setOpen(it); }} sfx={sfx} />}
         {screen === 'quick' && <QuickView lang={lang} />}
       </main>
 

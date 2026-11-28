@@ -4,20 +4,20 @@
    character walks over. Keyboard: ← → pick, Enter open, 1–6 jump.
    The cursor still carries a soft lamp for atmosphere. */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { EGOS, HELP, tr, UI, type Ego, type Item, type Lang } from '@/data/game';
-import { ROOMS, sprite, use, r, roomBg } from '@/lib/game/draw';
+import { HELP, tr, UI, type Ego, type Item, type Lang } from '@/data/game';
+import { ROOMS, sprite, use, r, roomTall, OY } from '@/lib/game/draw';
 
-const VW = 480, VH = 180;
+const VW = 480, VH = 180 + OY * 2;
 
-export default function Room({ ego, lang, isOpen, onOpen, onSwitch, sfx }: {
-  ego: Ego; lang: Lang; isOpen: boolean; onOpen: (it: Item) => void; onSwitch: (id: string) => void; sfx: (k: 'hover' | 'click') => void;
+export default function Room({ ego, lang, isOpen, onOpen, sfx }: {
+  ego: Ego; lang: Lang; isOpen: boolean; onOpen: (it: Item) => void; sfx: (k: 'hover' | 'click') => void;
 }) {
   const cv = useRef<HTMLCanvasElement>(null);
   const hots = useRef<(HTMLButtonElement | null)[]>([]);
   const [sel, setSel] = useState<number | null>(null);
   const [labels, setLabels] = useState(true);
   const [touch, setTouch] = useState(false);
-  const S = useRef({ px: 72, tgt: null as number | null, dir: 1, walk: 0, mx: -1, my: -1, lx: 240, ly: 110, zoom: 0, zoomOn: null as Item | null, open: false, sel: null as Item | null });
+  const S = useRef({ px: 72, tgt: null as number | null, dir: 1, walk: 0, mx: -1, my: -1, lx: 240, ly: 140, zoom: 0, zoomOn: null as Item | null, open: false, sel: null as Item | null });
   const item = sel === null ? null : ego.items[sel];
 
   useEffect(() => { S.current.open = isOpen; if (!isOpen) S.current.zoomOn = null; }, [isOpen]);
@@ -27,7 +27,7 @@ export default function Room({ ego, lang, isOpen, onOpen, onSwitch, sfx }: {
 
   useEffect(() => {
     const c = cv.current!; const ctx = c.getContext('2d')!; ctx.imageSmoothingEnabled = false;
-    const room = ROOMS[ego.id], bg = roomBg(ego.id);
+    const room = ROOMS[ego.id], bg = roomTall(ego.id);
     const spr = [sprite(ego.id, false), sprite(ego.id, true)];
     const dk = document.createElement('canvas'); dk.width = VW; dk.height = VH; const dctx = dk.getContext('2d')!;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42,11 +42,11 @@ export default function Room({ ego, lang, isOpen, onOpen, onSwitch, sfx }: {
       s.zoom += (zt - s.zoom) * (reduced ? 1 : 0.22);
       if (s.zoomOn && !s.open && s.zoom > 0.85) { const it = s.zoomOn; s.open = true; onOpen(it); }
       const f = s.zoomOn, sc = 1 + s.zoom * 0.6;
-      const fx = f ? f.x + f.w / 2 : VW / 2, fy = f ? f.y + f.h / 2 : VH / 2;
+      const fx = f ? f.x + f.w / 2 : VW / 2, fy = f ? f.y + f.h / 2 + OY : VH / 2;
 
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, VW, VH);
       ctx.translate(fx, fy); ctx.scale(sc, sc); ctx.translate(-fx, -fy);
-      use(ctx); ctx.drawImage(bg, 0, 0); room.anim(t);
+      use(ctx); ctx.drawImage(bg, 0, 0); ctx.translate(0, OY); room.anim(t);
       const frame = spr[s.walk && (s.walk >> 3) & 1 ? 1 : 0], bob = s.walk ? 0 : ((t / 480) | 0) % 2;
       r(s.px - 13, 164, 26, 3, 'rgba(0,0,0,.28)');
       ctx.save();
@@ -58,14 +58,14 @@ export default function Room({ ego, lang, isOpen, onOpen, onSwitch, sfx }: {
       if (h && s.zoom < 0.2) { const p = ((t / 500) | 0) % 2; ctx.strokeStyle = p ? 'rgba(255,217,138,.9)' : 'rgba(255,217,138,.55)'; ctx.lineWidth = 1; ctx.strokeRect(h.x - 3.5, h.y - 3.5, h.w + 7, h.h + 7); }
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       // soft lamp: atmosphere only, never hides anything important
-      s.lx += ((s.mx >= 0 ? s.mx : s.px) - s.lx) * 0.25; s.ly += ((s.mx >= 0 ? s.my : 120) - s.ly) * 0.25;
+      s.lx += ((s.mx >= 0 ? s.mx : s.px) - s.lx) * 0.25; s.ly += ((s.mx >= 0 ? s.my : 120 + OY) - s.ly) * 0.25;
       if (room.dark > 0.05) {
         dctx.globalCompositeOperation = 'source-over'; dctx.clearRect(0, 0, VW, VH);
         dctx.fillStyle = `rgba(6,3,12,${room.dark * 0.55 * (1 - s.zoom)})`; dctx.fillRect(0, 0, VW, VH);
         dctx.globalCompositeOperation = 'destination-out';
         const hole = (x: number, y: number, rad: number, a: number) => { const g = dctx.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(1, 'rgba(0,0,0,0)'); dctx.fillStyle = g; dctx.fillRect(x - rad, y - rad, rad * 2, rad * 2); };
         hole(s.lx, s.ly, 90, 1);
-        if (h) hole(h.x + h.w / 2, h.y + h.h / 2, Math.max(h.w, h.h), 1);
+        if (h) hole(h.x + h.w / 2, h.y + h.h / 2 + OY, Math.max(h.w, h.h), 1);
         ctx.drawImage(dk, 0, 0);
       }
       ctx.globalCompositeOperation = 'lighter';
@@ -114,15 +114,6 @@ export default function Room({ ego, lang, isOpen, onOpen, onSwitch, sfx }: {
 
   return (
     <div className="gm-roomview">
-      <nav className="gm-rooms" aria-label={tr(HELP.rooms, lang)}>
-        {EGOS.map(g => (
-          <button key={g.id} aria-current={g.id === ego.id ? 'page' : undefined} onClick={() => g.id !== ego.id && onSwitch(g.id)} style={{ ['--c' as string]: g.color }}>
-            <i aria-hidden /> {tr(g.room, lang)}
-          </button>
-        ))}
-        <label className="gm-toggle"><input type="checkbox" checked={labels} onChange={e => setLabels(e.target.checked)} /> {tr(HELP.labels, lang)}</label>
-      </nav>
-
       <div className={'gm-scene' + (labels ? ' labels' : '')} onPointerMove={point} onPointerLeave={() => { S.current.mx = -1; }}>
         <canvas ref={cv} width={VW} height={VH} role="img" aria-label={tr(ego.room, lang)} />
         <div className="gm-layer" style={{ opacity: isOpen ? 0 : 1 }}>
@@ -131,7 +122,7 @@ export default function Room({ ego, lang, isOpen, onOpen, onSwitch, sfx }: {
               key={it.id}
               ref={el => { hots.current[i] = el; }}
               className={'gm-hot' + (sel === i ? ' on' : '')}
-              style={{ left: `${(it.x / VW) * 100}%`, top: `${(it.y / VH) * 100}%`, width: `${(it.w / VW) * 100}%`, height: `${(it.h / VH) * 100}%` }}
+              style={{ left: `${(it.x / VW) * 100}%`, top: `${((it.y + OY) / VH) * 100}%`, width: `${(it.w / VW) * 100}%`, height: `${(it.h / VH) * 100}%` }}
               onPointerEnter={() => pick(i)}
               onFocus={() => setSel(i)}
               onClick={() => open(i)}
@@ -144,7 +135,10 @@ export default function Room({ ego, lang, isOpen, onOpen, onSwitch, sfx }: {
         <p className="gm-sub" aria-live="polite"><span>{line}</span></p>
       </div>
 
-      <p className="mono label gm-hint">{touch ? tr(UI.hintTouch, lang) : tr(HELP.keys, lang)}</p>
+      <div className="gm-under">
+        <p className="mono label gm-hint">{touch ? tr(UI.hintTouch, lang) : tr(UI.hint, lang)}</p>
+        <label className="gm-toggle"><input type="checkbox" checked={labels} onChange={e => setLabels(e.target.checked)} /> {tr(HELP.labels, lang)}</label>
+      </div>
       <nav className="gm-list" aria-label={tr(UI.inRoom, lang)}>
         {ego.items.map((it, i) => (
           <button key={it.id} className={sel === i ? 'on' : ''} onClick={() => open(i)} onMouseEnter={() => pick(i)}>
