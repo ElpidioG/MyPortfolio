@@ -18,6 +18,8 @@ import QuickView from './QuickView';
 import CaseStudy from './CaseStudy';
 import { NavCtx } from './nav';
 import Start, { cleanName } from './Start';
+import Ambience, { PixelWipe } from './Ambience';
+import { useMagnet } from '@/lib/game/alive';
 
 type Screen = 'start' | 'select' | 'room' | 'quick' | 'case';
 const SKIP = { en: 'Skip to content', es: 'Saltar al contenido' };
@@ -86,6 +88,7 @@ export default function Game() {
     setOpen(null);
     go('case-' + id);
   }, [go]);
+  useMagnet();
   const nav = useMemo(() => ({ openCase, player }), [openCase, player]);
   const startGame = useCallback((n: string) => {
     setPlayer(n);
@@ -115,6 +118,10 @@ export default function Game() {
   return (
     <NavCtx.Provider value={nav}>
       <div className={'gm' + (fade ? ' fading' : '')} data-room={tint} style={{ ['--ego' as string]: ego.color }}>
+        {(screen === 'start' || screen === 'quick' || screen === 'case' || screen === 'select') && (
+          <Ambience level={screen === 'start' ? 1 : screen === 'select' ? 0.3 : 0.45} sky={screen === 'start'} />
+        )}
+        <PixelWipe covered={fade} />
         <a className="gm-skip" href="#main" onClick={e => { e.preventDefault(); main.current?.focus(); }}>{tr(SKIP, lang)}</a>
         <header className="gm-bar">
           {screen === 'start' || screen === 'select' ? (
@@ -147,7 +154,7 @@ export default function Game() {
         </header>
 
         <main className="gm-main" id="main" ref={main} tabIndex={-1}>
-          {screen === 'start' && <Start lang={lang} saved={player} onPlay={startGame} onQuick={() => go('recruiter')} sfx={sfx} />}
+          {screen === 'start' && <Start lang={lang} saved={player} onPlay={startGame} onPick={(i, n) => { setCur(i); startGame(n); }} onQuick={() => go('recruiter')} sfx={sfx} />}
           {screen === 'select' && <Select lang={lang} cur={cur} setCur={setCur} onEnter={i => go(EGOS[i].id)} onQuick={() => go('recruiter')} sfx={sfx} />}
           {screen === 'room' && <Room key={ego.id} ego={ego} lang={lang} isOpen={!!open} onOpen={it => { AudioEngine.open(); setOpen(it); }} sfx={sfx} />}
           {screen === 'quick' && <QuickView lang={lang} onCase={openCase} />}

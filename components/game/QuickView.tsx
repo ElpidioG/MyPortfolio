@@ -6,6 +6,8 @@ import { ALL_PROJECTS, BADGE, QUICK, TRACKS, tr, type Lang, type Track } from '@
 import { CASES_FULL, CASE_UI } from '@/data/cases';
 import { BEYOND, CONTACT, SUMMARY } from '@/data/profile';
 import Ending from './Ending';
+import CountUp from './CountUp';
+import { useReveal, useScrollSpy } from '@/lib/game/alive';
 
 const UI = {
   resume: { en: 'Download resume (PDF)', es: 'Descargar CV (PDF)' },
@@ -32,8 +34,11 @@ export default function QuickView({ lang, onCase }: { lang: Lang; onCase: (id: s
     ['qv-all', QUICK.projects], ['qv-beyond', BEYOND.title], ['gm-end-t', { en: 'Contact', es: 'Contacto' }],
   ];
 
+  const root = useRef<HTMLElement>(null);
+  useReveal(root, ':scope > section, .qv-stack > section, .qv-card, .qv-facts > div, .qv-beyond dl > div, .gm-end', [lang]);
+  const spy = useScrollSpy(jumps.map(j => j[0]));
   return (
-    <article className="qv" aria-labelledby="qv-name">
+    <article ref={root} className="qv" aria-labelledby="qv-name">
       <header className="qv-hero">
         <h1 id="qv-name" ref={head} tabIndex={-1}>Elpidio Márquez</h1>
         <p className="qv-role">{tr(QUICK.role, lang)}</p>
@@ -49,14 +54,14 @@ export default function QuickView({ lang, onCase }: { lang: Lang; onCase: (id: s
       </header>
 
       <nav className="qv-jump" aria-label={tr(UI.jump, lang)}>
-        {jumps.map(([id, l]) => <a key={id} href={`#${id}`} onClick={e => { e.preventDefault(); document.getElementById(id)?.scrollIntoView(); }}>{tr(l, lang)}</a>)}
+        {jumps.map(([id, l]) => <a key={id} href={`#${id}`} aria-current={spy === id ? 'location' : undefined} onClick={e => { e.preventDefault(); document.getElementById(id)?.scrollIntoView(); }}>{tr(l, lang)}</a>)}
       </nav>
 
       <section id="qv-summary" className="qv-box" aria-labelledby="qv-summary-h">
         <h2 id="qv-summary-h">{tr(SUMMARY.title, lang)}</h2>
         <ul className="qv-points">{SUMMARY.points.map((p, i) => <li key={i}>{tr(p, lang)}</li>)}</ul>
         <dl className="qv-facts">
-          {QUICK.facts.map(f => <div key={f.k}><dt>{f.k}</dt><dd>{tr(f.v, lang)}</dd></div>)}
+          {QUICK.facts.map(f => <div key={f.k}><dt><CountUp text={f.k} /></dt><dd>{tr(f.v, lang)}</dd></div>)}
         </dl>
       </section>
 

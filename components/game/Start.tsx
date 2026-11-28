@@ -9,8 +9,15 @@ import Bust from './Bust';
 export const MAX_NAME = 12;
 export const cleanName = (s: string) => s.replace(new RegExp('[^\\p{L}\\p{N} ._-]', 'gu'), '').replace(/\s+/g, ' ').trim().slice(0, MAX_NAME);
 
-export default function Start({ lang, saved, onPlay, onQuick, sfx }: {
-  lang: Lang; saved: string; onPlay: (name: string) => void; onQuick: () => void; sfx: (k: 'hover' | 'click') => void;
+/* Each letter is its own span so the title can ripple; screen readers get the whole word. */
+const Wave = ({ text, from }: { text: string; from: number }) => (
+  <span className="gm-wave" aria-label={text}>
+    {Array.from(text).map((ch, i) => <span key={i} aria-hidden style={{ ['--i' as string]: from + i }}>{ch}</span>)}
+  </span>
+);
+
+export default function Start({ lang, saved, onPlay, onPick, onQuick, sfx }: {
+  lang: Lang; saved: string; onPlay: (name: string) => void; onPick: (i: number, name: string) => void; onQuick: () => void; sfx: (k: 'hover' | 'click') => void;
 }) {
   const [name, setName] = useState(saved);
   const input = useRef<HTMLInputElement>(null);
@@ -23,14 +30,21 @@ export default function Start({ lang, saved, onPlay, onQuick, sfx }: {
     <section className="gm-ts" aria-labelledby="gm-ts-t">
       <div className="gm-ts-title">
         <p className="gm-ts-k mono">{tr(START.kicker, lang)}</p>
-        <h1 id="gm-ts-t">Elpidio<br />Márquez</h1>
+        <h1 id="gm-ts-t"><Wave text="Elpidio" from={0} /><br /><Wave text="Márquez" from={7} /></h1>
         <p className="gm-ts-sub">{tr(START.sub, lang)}</p>
         <ul className="gm-ts-cast" aria-label={tr(START.cast, lang)}>
-          {EGOS.map(e => (
-            <li key={e.id} style={{ ['--c' as string]: e.color }} title={tr(e.dimension, lang)}>
-              <Bust id={e.id} />
-              <span className="nm">{e.name}</span>
-              <span className="tg">{tr(e.tag, lang)}</span>
+          {EGOS.map((e, i) => (
+            <li key={e.id} style={{ ['--c' as string]: e.color, ['--i' as string]: i }}>
+              <button
+                type="button" title={tr(e.dimension, lang)}
+                aria-label={`${e.name}: ${tr(e.tag, lang)}. ${tr(START.pickHint, lang)}`}
+                onMouseEnter={() => sfx('hover')}
+                onClick={() => { sfx('click'); onPick(i, cleanName(name)); }}
+              >
+                <Bust id={e.id} />
+                <span className="nm">{e.name}</span>
+                <span className="tg">{tr(e.tag, lang)}</span>
+              </button>
             </li>
           ))}
         </ul>

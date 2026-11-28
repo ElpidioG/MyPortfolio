@@ -7,6 +7,8 @@ import { EGOS, tr, type Lang } from '@/data/game';
 import { CASES_FULL, CASE_UI, caseById } from '@/data/cases';
 import Diagram from './Diagram';
 import Ending from './Ending';
+import CountUp from './CountUp';
+import { useReveal } from '@/lib/game/alive';
 
 function Shot({ src, w, h, alt, lang }: { src: string; w: number; h: number; alt: string; lang: Lang }) {
   const [ok, setOk] = useState(false);
@@ -26,6 +28,8 @@ export default function CaseStudy({ id, lang, onBack, onCase }: { id: string; la
   const c = caseById(id);
   const head = useRef<HTMLHeadingElement>(null);
   useEffect(() => { head.current?.focus({ preventScroll: true }); window.scrollTo(0, 0); }, [id]);
+  const root = useRef<HTMLElement>(null);
+  useReveal(root, '.cs-sec, .cs-metrics > div, .cs-dec > div, .gm-shot, .gm-end', [id, lang]);
   if (!c) return null;
   const i = CASES_FULL.findIndex(x => x.id === id), prev = CASES_FULL[(i + CASES_FULL.length - 1) % CASES_FULL.length], next = CASES_FULL[(i + 1) % CASES_FULL.length];
   const ego = EGOS.find(e => e.id === c.ego);
@@ -40,7 +44,7 @@ export default function CaseStudy({ id, lang, onBack, onCase }: { id: string; la
   ];
 
   return (
-    <article className="cs" style={{ ['--ego' as string]: ego?.color }} aria-labelledby="cs-title">
+    <article ref={root} className="cs" style={{ ['--ego' as string]: ego?.color }} aria-labelledby="cs-title">
       <header className="cs-hero">
         <button className="gm-x cs-back" onClick={onBack}>← {tr(CASE_UI.back, lang)}</button>
         <p className="cs-kicker">{tr(CASE_UI.caseStudy, lang)} · {tr(c.kicker, lang)}</p>
@@ -108,7 +112,7 @@ export default function CaseStudy({ id, lang, onBack, onCase }: { id: string; la
         {c.results.metrics && (
           <dl className="cs-metrics">
             {c.results.metrics.map((m, n) => (
-              <div key={n}><dt>{m.v}</dt><dd>{tr(m.k, lang)}{m.note && <small>{tr(m.note, lang)}</small>}</dd></div>
+              <div key={n}><dt><CountUp text={m.v} /></dt><dd>{tr(m.k, lang)}{m.note && <small>{tr(m.note, lang)}</small>}</dd></div>
             ))}
           </dl>
         )}
