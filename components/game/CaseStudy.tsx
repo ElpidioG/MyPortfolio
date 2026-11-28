@@ -9,6 +9,7 @@ import Diagram from './Diagram';
 import Ending from './Ending';
 import CountUp from './CountUp';
 import { useReveal } from '@/lib/game/alive';
+import { isStill } from '@/lib/game/motion';
 
 function Shot({ src, w, h, alt, lang }: { src: string; w: number; h: number; alt: string; lang: Lang }) {
   const [ok, setOk] = useState(false);
@@ -63,7 +64,7 @@ export default function CaseStudy({ id, lang, onBack, onCase }: { id: string; la
       </header>
 
       <nav className="cs-toc" aria-label={tr(CASE_UI.caseStudy, lang)}>
-        {sections.map(([a, l]) => <a key={a} href={`#cs-${a}`} onClick={e => { e.preventDefault(); document.getElementById(`cs-${a}`)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }}>{l}</a>)}
+        {sections.map(([a, l]) => <a key={a} href={`#cs-${a}`} onClick={e => { e.preventDefault(); document.getElementById(`cs-${a}`)?.scrollIntoView({ behavior: isStill() ? 'auto' : 'smooth', block: 'start' }); }}>{l}</a>)}
       </nav>
 
       <section id="cs-problem" className="cs-sec">

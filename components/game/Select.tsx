@@ -9,6 +9,7 @@ import Bust from './Bust';
 import { useNav } from './nav';
 import { caseById, CASE_UI } from '@/data/cases';
 import { START } from '@/data/profile';
+import { isStill } from '@/lib/game/motion';
 
 const SW = 320, SH = 180;
 
@@ -28,10 +29,9 @@ export default function Select({ lang, cur, setCur, onEnter, onQuick, sfx }: {
   useEffect(() => {
     const c = cv.current!; const ctx = c.getContext('2d')!; ctx.imageSmoothingEnabled = false;
     const sprites = EGOS.map(e => sprite(e.id, false));
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let raf = 0, last = -1, blinkAt = 0;
     const loop = (now: number) => {
-      const s = st.current, t = reduced ? 0 : now, e = EGOS[s.cur];
+      const s = st.current, t = isStill() ? 0 : now, e = EGOS[s.cur];
       if (s.cur !== last) { s.swap = now; last = s.cur; }
       const bg = roomBg(e.id); // may draw into its own cache canvas, so call before use(ctx)
       use(ctx); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, SW, SH);
@@ -46,17 +46,17 @@ export default function Select({ lang, cur, setCur, onEnter, onQuick, sfx }: {
       // the player, 5× and bobbing
       const since = s.start ? now - s.start : 0;
       const jump = s.start ? Math.sin(Math.min(1, since / 520) * Math.PI) * 26 : 0;
-      const bob = reduced ? 0 : ((t / 420) | 0) % 2 ? 2 : 0;
+      const bob = isStill() ? 0 : ((t / 420) | 0) % 2 ? 2 : 0;
       const top = 166 - 96 - bob - jump;
       r(130, 164, 60, 3, 'rgba(0,0,0,.4)');
       ctx.drawImage(sprites[s.cur], 120, top, 80, 104);
-      if (!reduced && e.id !== 'cipher') {
+      if (!isStill() && e.id !== 'cipher') {
         if (now > blinkAt + 3200) blinkAt = now + Math.random() * 1500;
         if (now > blinkAt && now < blinkAt + 130) { r(120 + 8 * 4, top + 7 * 4, 4, 4, SK); r(120 + 11 * 4, top + 7 * 4, 4, 4, SK); }
       }
       // channel-switch static
       const sw = now - s.swap;
-      if (sw < 160 && !reduced) for (let i = 0; i < 26; i++) r(0, Math.random() * SH, SW, 1 + Math.random() * 2, `rgba(255,255,255,${0.25 * (1 - sw / 160)})`);
+      if (sw < 160 && !isStill()) for (let i = 0; i < 26; i++) r(0, Math.random() * SH, SW, 1 + Math.random() * 2, `rgba(255,255,255,${0.25 * (1 - sw / 160)})`);
       // start flash
       if (s.start && since > 380) r(0, 0, SW, SH, `rgba(255,255,255,${Math.max(0, 0.9 - (since - 380) / 260)})`);
       const vg = ctx.createRadialGradient(160, 100, 60, 160, 100, 210); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.55)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, SW, SH);
@@ -70,9 +70,8 @@ export default function Select({ lang, cur, setCur, onEnter, onQuick, sfx }: {
   const start = (i: number) => {
     if (starting) return;
     setCur(i); setStarting(true); sfx('click');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     st.current.start = performance.now();
-    setTimeout(() => onEnter(i), reduced ? 0 : 560);
+    setTimeout(() => onEnter(i), isStill() ? 0 : 560);
   };
   const move = (i: number) => { if (i !== cur && !starting) { setCur(i); sfx('hover'); } };
 

@@ -83,6 +83,7 @@ export const UI = {
   rotate: { en: '← → choose · Enter start', es: '← → escoger · Enter empezar' },
   back: { en: 'Back to character selection', es: 'Volver a la selección de personaje' },
   sound: { en: 'Sound', es: 'Sonido' },
+  motion: { en: 'Reduce motion', es: 'Reducir movimiento' },
   on: { en: 'on', es: 'sí' },
   off: { en: 'off', es: 'no' },
   log: { en: 'All projects', es: 'Todos los proyectos' },
@@ -278,7 +279,7 @@ const door = (cap: L): Item => ({ id: 'door', label: { en: 'Door', es: 'Puerta' 
 
 const EGOS_RAW: Ego[] = [
   {
-    id: 'pixel', name: 'Pixel', num: '01', color: '#2f8f86',
+    id: 'pixel', name: 'Pixel', num: '01', color: '#3577d4',
     role: { en: 'Software engineering & UX · current job', es: 'Ingeniería de software y UX · trabajo actual' },
     room: { en: "Pixel's studio", es: 'El estudio de Pixel' },
     hover: { en: 'My day job: shipping features for a banking platform that 1M+ people use. It taught me to build for real users.', es: 'Mi trabajo de día: lanzar funcionalidades para una plataforma bancaria que usan más de 1M de personas. Me enseñó a construir para usuarios reales.' },
@@ -308,7 +309,7 @@ const EGOS_RAW: Ego[] = [
     ],
   },
   {
-    id: 'helix', name: 'Helix', num: '02', color: '#6a58a8',
+    id: 'helix', name: 'Helix', num: '02', color: '#2e9e5b',
     role: { en: 'Python · bioinformatics · health AI', es: 'Python · bioinformática · IA en salud' },
     room: { en: "Helix's lab", es: 'El laboratorio de Helix' },
     hover: { en: 'Where I’m headed: Python, biological data and AI for health. Same engineer, but now the data is alive.', es: 'Hacia donde voy: Python, datos biológicos e IA para la salud. El mismo ingeniero, pero ahora los datos están vivos.' },

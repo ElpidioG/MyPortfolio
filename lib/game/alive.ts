@@ -3,19 +3,20 @@
    numbers that count up, and a scroll-spy for jump menus. All of them do
    nothing when the visitor prefers reduced motion. */
 import { useEffect, useRef, useState, type RefObject } from 'react';
+import { isStill } from './motion';
 
-const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = () => isStill();
 
 export const MAGNETIC = '.gm-ts-go, .gm-hurry, .gm-rec, .qv-btn, .gm-end-menu a, .gm-end-menu button, .gm-start, .gm-case-btn, .cs-links a, .gm-ts-cast button, .qv-card .main';
 
 /* Buttons lean toward the cursor a little while it's over them. */
 export function useMagnet() {
   useEffect(() => {
-    if (reduced() || !window.matchMedia('(pointer: fine)').matches) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
     let cur: HTMLElement | null = null;
     const reset = (el: HTMLElement | null) => { if (el) el.style.translate = ''; };
     const move = (e: PointerEvent) => {
-      const el = (e.target as Element | null)?.closest?.(MAGNETIC) as HTMLElement | null;
+      const el = reduced() ? null : (e.target as Element | null)?.closest?.(MAGNETIC) as HTMLElement | null;
       if (el !== cur) { reset(cur); cur = el; }
       if (!el) return;
       const r = el.getBoundingClientRect();
