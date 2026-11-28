@@ -6,7 +6,7 @@
 import type { EgoId } from '@/data/game';
 
 export const OUT = '#120810';
-export const SK = '#a86c56', SKS = '#8c543f', HAIR = '#161013', HAIR2 = '#2c2024', LIP = '#c98b7c', POD = '#f4f4f4';
+export const SK = '#a86c56', SKS = '#8c543f', HAIR = '#161013', HAIR2 = '#33262b', FADE = '#5c4038', LIP = '#c98b7c';
 
 type Ctx = CanvasRenderingContext2D;
 let X: Ctx;
@@ -81,10 +81,11 @@ export function sprite(id: EgoId, step: boolean): HTMLCanvasElement {
   R(2, 11, 2, 6, L.T); R(12, 11, 2, 6, L.T); R(13, 11, 1, 6, L.Ts); R(2, 17, 2, 1, SK); R(12, 17, 2, 1, SK);
   // head: face, ears, AirPods
   R(4, 3, 8, 7, SK); R(11, 4, 1, 5, SKS); R(3, 5, 1, 2, SK); R(12, 5, 1, 2, SK);
-  R(3, 7, 1, 1, POD); R(12, 7, 1, 1, POD);
-  // curls: bumpy top, short sides
-  R(4, 1, 8, 2, HAIR); R(3, 2, 10, 1, HAIR); R(5, 0, 1, 1, HAIR); R(7, 0, 2, 1, HAIR); R(10, 0, 1, 1, HAIR);
-  R(5, 1, 1, 1, HAIR2); R(8, 1, 1, 1, HAIR2); R(10, 2, 1, 1, HAIR2); R(3, 3, 1, 2, HAIR); R(12, 3, 1, 2, HAIR);
+  // hair: tall curly top, faded sides (no earrings)
+  R(5, -1, 1, 1, HAIR); R(7, -1, 2, 1, HAIR); R(10, -1, 1, 1, HAIR);
+  R(4, 0, 8, 3, HAIR); R(3, 1, 1, 1, HAIR); R(12, 1, 1, 1, HAIR);
+  R(5, 0, 1, 1, HAIR2); R(9, 0, 1, 1, HAIR2); R(7, 1, 1, 1, HAIR2); R(10, 1, 1, 1, HAIR2); R(4, 1, 1, 1, HAIR2); R(6, 2, 1, 1, HAIR2); R(9, 2, 1, 1, HAIR2);
+  R(3, 2, 1, 3, FADE); R(12, 2, 1, 3, FADE); R(4, 3, 1, 1, FADE); R(11, 3, 1, 1, FADE);
   // brows, eyes
   R(5, 4, 2, 1, HAIR); R(9, 4, 2, 1, HAIR); R(6, 5, 1, 1, OUT); R(9, 5, 1, 1, OUT);
   // full beard with mouth

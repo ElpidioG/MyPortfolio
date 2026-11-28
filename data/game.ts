@@ -9,7 +9,7 @@ export type Lang = 'en' | 'es';
 export type L = { en: string; es: string };
 export const tr = (v: L | string, lang: Lang) => (typeof v === 'string' ? v : v[lang]);
 
-export type Badge = 'live' | 'team' | 'wip' | 'done' | 'active';
+export type Badge = 'live' | 'team' | 'wip' | 'done' | 'active' | 'soon';
 export type Proj = {
   t: string | L;
   y: string | L;
@@ -57,6 +57,7 @@ export const BADGE: Record<Badge, L> = {
   team: { en: 'Team project', es: 'En equipo' },
   wip: { en: 'In progress', es: 'En progreso' },
   done: { en: 'Done', es: 'Listo' },
+  soon: { en: 'Starting soon', es: 'Empieza pronto' },
   active: { en: 'Now', es: 'Ahora' },
 };
 
@@ -69,8 +70,8 @@ export const UI = {
   move: { en: 'Special move', es: 'Movimiento especial' },
   player: { en: 'Player', es: 'Jugador' },
   intro: {
-    en: "Klk! I'm Elpidio, a Dominican engineer in Florida. Depending on the day, I'm one of these four. Pick a player and walk into their room.",
-    es: '¡Klk! Soy Elpidio, un ingeniero dominicano en Florida. Depende del día, soy uno de estos cuatro. Escoge un jugador y entra a su cuarto.',
+    en: "Klk! I'm Elpidio, a Dominican software engineer in Florida, on my way into AI health tech and bioinformatics. Pick a player and walk into their room.",
+    es: '¡Klk! Soy Elpidio, un ingeniero de software dominicano en Florida, rumbo a la IA en salud y la bioinformática. Escoge un jugador y entra a su cuarto.',
   },
   enter: { en: 'Enter', es: 'Entrar al cuarto de' },
   room: { en: "'s room", es: '' },
@@ -101,8 +102,8 @@ export const UI = {
   born: { en: 'Born', es: 'Nacido en' },
   lives: { en: 'Lives in', es: 'Vive en' },
   postHi: {
-    en: "Thanks for walking around my rooms. I'm looking for software, UX and health-tech roles in the US. If something here clicked, write me. I answer fast.",
-    es: 'Gracias por darte la vuelta por mis cuartos. Estoy buscando roles de software, UX y health tech en EE. UU. Si algo de aquí te gustó, escríbeme. Respondo rápido.',
+    en: "Thanks for walking around my rooms. I'm looking for software engineering roles in AI health tech and bioinformatics in the US, where Python and real data meet real people. If something here clicked, write me. I answer fast.",
+    es: 'Gracias por darte la vuelta por mis cuartos. Busco roles de ingeniería de software en IA para la salud y bioinformática en EE. UU., donde Python y los datos reales se encuentran con gente real. Si algo de aquí te gustó, escríbeme. Respondo rápido.',
   },
   postSign: { en: '— Elpidio', es: '— Elpidio' },
   postFrom: { en: 'Greetings from Florida', es: 'Saludos desde Florida' },
@@ -214,13 +215,13 @@ export const BIO: Proj[][] = [
 ];
 
 export const JOURNEY: Proj[] = [
-  { t: { en: "Master's in Bioinformatics", es: 'Maestría en Bioinformática' }, y: 'UNIR · España', badge: 'wip', tags: ['Biology', 'Data', 'AI'],
-    d: { en: "The main quest. I'm studying it while I look for work in the US.", es: 'La misión principal. La estoy estudiando mientras busco trabajo en EE. UU.' } },
+  { t: { en: "Master's in Bioinformatics", es: 'Maestría en Bioinformática' }, y: 'UNIR · España', badge: 'soon', tags: ['Genomics', 'Biological data', 'AI for health'],
+    d: { en: 'The main quest, starting soon: computational biology, genomics and AI for health.', es: 'La misión principal, empieza pronto: biología computacional, genómica e IA para la salud.' } },
   { t: 'Bioinformatics Journey', y: 'UCSD', badge: 'wip', tags: ['Python', 'pytest'],
     d: { en: "My log through UCSD's Bioinformatics Specialization: Finding Hidden Messages in DNA. One script per challenge, tests for every script.", es: 'Mi bitácora por la especialización de UCSD: Finding Hidden Messages in DNA. Un script por reto, pruebas para cada script.' },
     links: [['Repo', GH + 'bioinformatics-journey']] },
   { t: 'freeCodeCamp Python', y: { en: '40+ labs', es: '40+ labs' }, tags: ['Python', 'Algorithms', 'OOP'],
-    d: { en: 'Merge sort, BFS/DFS, shortest path, N-Queens, hash tables, a medical data validator. Done alongside the master’s.', es: 'Merge sort, BFS/DFS, ruta más corta, N-Reinas, tablas hash, un validador de datos médicos. Junto con la maestría.' },
+    d: { en: 'Merge sort, BFS/DFS, shortest path, N-Queens, hash tables, a medical data validator. Sharpening my Python before the master’s.', es: 'Merge sort, BFS/DFS, ruta más corta, N-Reinas, tablas hash, un validador de datos médicos. Afilando mi Python antes de la maestría.' },
     links: [['Repo', GH + 'freecodecamp-python']] },
 ];
 
@@ -245,31 +246,43 @@ export const TRAINING: Proj[] = [
     links: [['Code', GH + 'freecodecamp-python/tree/main/luhn-algorithm']] },
 ];
 
+export const PORTFOLIO9: Proj = {
+  t: { en: 'Bioinformatics portfolio', es: 'Portafolio de bioinformática' }, y: { en: '9 projects · 3 levels', es: '9 proyectos · 3 niveles' }, badge: 'wip',
+  tags: ['Python', 'Biopython', 'pandas', 'Streamlit', 'NCBI', 'UniProt', 'Ensembl', 'pytest'],
+  d: {
+    en: 'A Python portfolio built level by level. Level 1: pure-Python DNA tools. Level 2: Streamlit apps for FASTA reports, sequence stats and PCR primer design. Level 3: real data and public APIs: gene and protein lookup, alignment algorithms from scratch, and VCF variant effects. Every project has tests.',
+    es: 'Un portafolio en Python construido por niveles. Nivel 1: herramientas de ADN en Python puro. Nivel 2: apps en Streamlit para reportes FASTA, estadísticas de secuencias y diseño de primers PCR. Nivel 3: datos reales y APIs públicas: búsqueda de genes y proteínas, algoritmos de alineamiento desde cero y efectos de variantes en VCF. Cada proyecto tiene pruebas.',
+  },
+  links: [['GitHub', GH]],
+};
+
 export const SAVES: Proj[] = [
-  { t: { en: 'B.S. Software Engineering', es: 'Ingeniería de Software' }, y: 'UNAPEC · RD', badge: 'done', tags: ['Santo Domingo'],
-    d: { en: 'Where it started: code, design, databases, multimedia.', es: 'Donde empezó todo: código, diseño, bases de datos, multimedia.' } },
-  { t: { en: '3+ years in digital banking', es: '3+ años en banca digital' }, y: 'Fintech', badge: 'done', tags: ['Frontend', 'UX'],
-    d: { en: 'Shipping user-facing features for banking products used by 1M+ customers.', es: 'Lanzando funcionalidades para productos bancarios con más de 1M de clientes.' } },
+  { t: { en: 'B.S. Software Engineering', es: 'Ingeniería de Software' }, y: 'UNAPEC · RD', badge: 'done', tags: ['Algorithms', 'Databases', 'Systems'],
+    d: { en: 'The foundation: software engineering, algorithms, databases and systems.', es: 'La base: ingeniería de software, algoritmos, bases de datos y sistemas.' } },
+  { t: { en: 'Python + bioinformatics', es: 'Python + bioinformática' }, y: 'GitHub', badge: 'wip', tags: ['Python', 'Biopython'],
+    d: { en: '9 bioinformatics projects, from DNA tools to genomic APIs, plus 40+ Python labs.', es: '9 proyectos de bioinformática, de herramientas de ADN a APIs genómicas, y 40+ labs de Python.' } },
+  { t: { en: "Master's in Bioinformatics", es: 'Maestría en Bioinformática' }, y: 'UNIR', badge: 'soon', tags: ['Health AI'],
+    d: { en: 'Next stop: computational biology and AI for health.', es: 'Próxima parada: biología computacional e IA para la salud.' } },
+  { t: { en: '3+ years in digital banking', es: '3+ años en banca digital' }, y: { en: 'Current job', es: 'Trabajo actual' }, badge: 'done', tags: ['Software', 'Frontend'],
+    d: { en: 'Building software used by 1M+ banking customers.', es: 'Construyendo software que usan más de 1M de clientes bancarios.' } },
   { t: { en: 'DR → Florida', es: 'RD → Florida' }, y: { en: 'New map', es: 'Mapa nuevo' }, badge: 'done', tags: ['Relocation'],
     d: { en: 'Packed up and moved. Still looking for a good chinola in the supermarket.', es: 'Empaqué y me mudé. Todavía busco una buena chinola en el supermercado.' } },
-  { t: { en: "Master's in Bioinformatics", es: 'Maestría en Bioinformática' }, y: 'UNIR', badge: 'wip', tags: ['Health AI'],
-    d: { en: 'Leveling up into computational biology.', es: 'Subiendo de nivel hacia la biología computacional.' } },
-  { t: { en: 'A tech role in the US', es: 'Un rol tech en EE. UU.' }, y: { en: 'Main quest', es: 'Misión principal' }, badge: 'active', tags: ['Software', 'UX', 'Health tech'],
+  { t: { en: 'A role in AI health tech or bioinformatics', es: 'Un rol en IA para la salud o bioinformática' }, y: { en: 'Main quest', es: 'Misión principal' }, badge: 'active', tags: ['Python', 'Health AI', 'Bioinformatics'],
     d: { en: 'This is where you come in.', es: 'Aquí es donde entras tú.' } },
 ];
 
 /* ---------------- ALTER EGOS + ROOMS ---------------- */
 const door = (cap: L): Item => ({ id: 'door', label: { en: 'Door', es: 'Puerta' }, sub: { en: 'Say hi', es: 'Escríbeme' }, cap, skin: 'postcard', x: 10, y: 58, w: 28, h: 70 });
 
-export const EGOS: Ego[] = [
+const EGOS_RAW: Ego[] = [
   {
     id: 'pixel', name: 'Pixel', num: '01', color: '#2f8f86',
-    role: { en: 'UX engineer', es: 'UX engineer' },
+    role: { en: 'Software engineer · current job', es: 'Ingeniero de software · trabajo actual' },
     room: { en: "Pixel's studio", es: 'El estudio de Pixel' },
-    hover: { en: 'The UX engineer. I design it, I build it, and I fight for the details nobody notices until they’re wrong.', es: 'El UX engineer. Lo diseño, lo construyo, y me fajo por los detalles que nadie nota hasta que están mal.' },
+    hover: { en: 'My day job: building software that 1M+ people use for their banking. It taught me to build for real users.', es: 'Mi trabajo de día: construir software que más de 1M de personas usan para su banca. Me enseñó a construir para usuarios reales.' },
     enter: { en: "11:47 pm. Lo-fi on, cafecito getting cold. This is where I work.", es: '11:47 pm. Lo-fi puesto, el cafecito enfriándose. Aquí es donde trabajo.' },
     stats: [[{ en: 'Design', es: 'Diseño' }, 9], [{ en: 'Code', es: 'Código' }, 8], [{ en: 'Empathy', es: 'Empatía' }, 9], [{ en: 'Pixel-pushing', es: 'Pixel-pushing' }, 10]],
-    lore: { en: "Software engineer with a UX/frontend background. 3+ years shipping features for banking products used by 1M+ customers. I like the part where research turns into an interface, and the interface turns into code that actually ships.", es: 'Ingeniero de software con base en UX/frontend. 3+ años lanzando funcionalidades para productos bancarios con más de 1M de clientes. Me gusta la parte donde la investigación se vuelve interfaz y la interfaz se vuelve código que de verdad sale.' },
+    lore: { en: "My current job: 3+ years as a software engineer on the UX and frontend side of digital banking, building features used by 1M+ customers. This room holds my full-stack builds (React, Node, .NET, SQL, Python) and the case studies that taught me to build for real people.", es: 'Mi trabajo actual: 3+ años como ingeniero de software del lado de UX y frontend en banca digital, construyendo funcionalidades que usan más de 1M de clientes. Este cuarto guarda mis proyectos full-stack (React, Node, .NET, SQL, Python) y los casos que me enseñaron a construir para gente real.' },
     skills: ['UX research', 'UI design', 'Figma', 'TypeScript', 'React', 'Next.js', 'Supabase', 'CSS', 'Three.js', 'C# / .NET', 'Node.js', 'SQL'],
     special: [{ en: 'Friction removal', es: 'Quita-fricción' }, { en: 'Finds the one step users hate and makes it disappear.', es: 'Encuentra el paso que los usuarios odian y lo desaparece.' }],
     items: [
@@ -291,13 +304,13 @@ export const EGOS: Ego[] = [
   },
   {
     id: 'helix', name: 'Helix', num: '02', color: '#6a58a8',
-    role: { en: 'Bioinformatics + health AI', es: 'Bioinformática + IA en salud' },
+    role: { en: 'Python · bioinformatics · health AI', es: 'Python · bioinformática · IA en salud' },
     room: { en: "Helix's lab", es: 'El laboratorio de Helix' },
-    hover: { en: 'The bioinformatician in training. Same code as always, but now the data is alive.', es: 'El bioinformático en entrenamiento. El mismo código de siempre, pero ahora los datos están vivos.' },
+    hover: { en: 'Where I’m headed: Python, biological data and AI for health. Same engineer, but now the data is alive.', es: 'Hacia donde voy: Python, datos biológicos e IA para la salud. El mismo ingeniero, pero ahora los datos están vivos.' },
     enter: { en: "Careful, something is bubbling. Nine projects in three levels, all in progress, all tested.", es: 'Cuidado, algo está burbujeando. Nueve proyectos en tres niveles, todos en progreso, todos con pruebas.' },
     stats: [[{ en: 'Biology', es: 'Biología' }, 7], [{ en: 'Data', es: 'Datos' }, 8], [{ en: 'ML', es: 'ML' }, 7], [{ en: 'Curiosity', es: 'Curiosidad' }, 10]],
-    lore: { en: "Software engineer gone molecular. I'm doing a Master's in Bioinformatics at UNIR and building a 9-project portfolio level by level: pure-Python DNA tools, then Streamlit apps, then tools on real genomic data and public APIs.", es: 'Ingeniero de software convertido en molecular. Estoy haciendo una Maestría en Bioinformática en UNIR y armando un portafolio de 9 proyectos por niveles: herramientas de ADN en Python puro, después apps en Streamlit, después herramientas con datos genómicos reales y APIs públicas.' },
-    skills: ['Python', 'Biopython', 'Streamlit', 'pandas', 'NumPy', 'Plotly', 'pytest', 'NCBI Entrez', 'UniProt', 'Ensembl', 'FASTA / VCF'],
+    lore: { en: "Software engineer heading into AI health tech and bioinformatics. I'm about to start a Master's in Bioinformatics at UNIR, and I'm already building in Python: a 9-project portfolio, level by level, from pure-Python DNA tools to Streamlit apps on real genomic data and public APIs, plus 40+ Python labs. Everything has tests.", es: 'Ingeniero de software rumbo a la IA en salud y la bioinformática. Estoy por empezar una Maestría en Bioinformática en UNIR, y ya estoy construyendo en Python: un portafolio de 9 proyectos por niveles, desde herramientas de ADN en Python puro hasta apps en Streamlit con datos genómicos reales y APIs públicas, más 40+ labs de Python. Todo tiene pruebas.' },
+    skills: ['Python', 'pandas', 'NumPy', 'Biopython', 'Streamlit', 'Plotly', 'pytest', 'NCBI Entrez', 'UniProt', 'Ensembl', 'FASTA / VCF', 'Algorithms'],
     special: [{ en: 'Sequence sight', es: 'Vista de secuencia' }, { en: 'Looks at raw ACGT and finds the story.', es: 'Mira ACGT crudo y encuentra la historia.' }],
     items: [
       door({ en: 'Biohazard sign on the door, but friendly visitors are welcome.', es: 'Letrero de riesgo biológico en la puerta, pero las visitas amables son bienvenidas.' }),
@@ -357,12 +370,15 @@ export const EGOS: Ego[] = [
       { id: 'books', label: { en: 'Bookshelf', es: 'Librero' }, sub: { en: 'Always learning', es: 'Siempre aprendiendo' }, skin: 'shelf', x: 258, y: 40, w: 50, h: 126,
         projects: [JOURNEY[0], JOURNEY[1], JOURNEY[2], TRAINING[0]],
         cap: { en: 'Full shelves, and the plant on top keeps growing. Like me, hopefully.', es: 'Repisas llenas, y la mata de arriba sigue creciendo. Como yo, ojalá.' },
-        intro: { en: 'What I’m studying right now.', es: 'Lo que estoy estudiando ahora mismo.' } },
+        intro: { en: 'What I’m studying now, and what starts next.', es: 'Lo que estoy estudiando ahora, y lo que empieza pronto.' } },
       { id: 'kitchen', label: { en: 'Kitchen', es: 'Cocina' }, sub: { en: 'Cooking & my people', es: 'Cocina y mi gente' }, skin: 'recipe', x: 318, y: 62, w: 98, h: 104, cap: { en: 'Something is on the stove. Plátanos on the board. Somebody is coming over.', es: 'Hay algo en el fogón. Plátanos en la tabla. Alguien viene de visita.' } },
       { id: 'wall', label: { en: 'Photo wall', es: 'Pared de fotos' }, sub: { en: 'Save files', es: 'Partidas guardadas' }, skin: 'polaroids', x: 424, y: 28, w: 50, h: 138, projects: SAVES, cap: { en: 'Photos, a diploma and a small trophy. My save files.', es: 'Fotos, un diploma y un trofeíto. Mis partidas guardadas.' } },
     ],
   },
 ];
+
+/* Player order: where I'm headed first. Numbers follow the order. */
+export const EGOS: Ego[] = (['helix', 'pixel', 'cipher', 'elpidio'] as EgoId[]).map((id, i) => ({ ...EGOS_RAW.find(e => e.id === id)!, num: `0${i + 1}` }));
 
 export const SKILL_GROUPS: { k: L; v: string[] }[] = [
   { k: { en: 'systems', es: 'sistemas' }, v: ['linux-cli', 'access-control', 'least-privilege', 'firewalls', 'ids-ips', 'siem', 'dos-mitigation'] },
@@ -401,63 +417,66 @@ export const TICKET = {
 export type Track = 'ux' | 'build' | 'bio' | 'sec' | 'early';
 export const TRACKS: { id: Track | 'all'; label: L }[] = [
   { id: 'all', label: { en: 'All', es: 'Todo' } },
+  { id: 'bio', label: { en: 'Python & bioinformatics', es: 'Python y bioinformática' } },
+  { id: 'build', label: { en: 'Software', es: 'Software' } },
   { id: 'ux', label: { en: 'UX case studies', es: 'Casos UX' } },
-  { id: 'build', label: { en: 'Full-stack', es: 'Full-stack' } },
-  { id: 'bio', label: { en: 'Bioinformatics', es: 'Bioinformática' } },
   { id: 'sec', label: { en: 'Security', es: 'Seguridad' } },
   { id: 'early', label: { en: 'Early work', es: 'Primeros trabajos' } },
 ];
 export const ALL_PROJECTS: { p: Proj; track: Track }[] = [
-  ...CASES.map(p => ({ p, track: 'ux' as Track })),
-  ...EXPS.map(p => ({ p, track: 'ux' as Track })),
-  ...BUILDS.map(p => ({ p, track: 'build' as Track })),
-  ...JOURNEY.slice(1).map(p => ({ p, track: 'bio' as Track })),
   ...BIO.flat().map(p => ({ p, track: 'bio' as Track })),
+  ...JOURNEY.slice(1).map(p => ({ p, track: 'bio' as Track })),
+  ...BUILDS.map(p => ({ p, track: 'build' as Track })),
   ...CYBER.map(p => ({ p, track: 'sec' as Track })),
   ...TRAINING.map(p => ({ p, track: 'sec' as Track })),
+  ...CASES.map(p => ({ p, track: 'ux' as Track })),
+  ...EXPS.map(p => ({ p, track: 'ux' as Track })),
   ...ARCHIVE.map(p => ({ p, track: 'early' as Track })),
 ];
+
+export const FEATURED: Proj[] = [PORTFOLIO9, JOURNEY[1], JOURNEY[2]];
 
 export const QUICK = {
   mode: { en: 'Recruiter mode', es: 'Modo reclutador' },
   play: { en: 'Play mode', es: 'Modo juego' },
   hurry: { en: 'In a hurry? Recruiter mode', es: '¿Con prisa? Modo reclutador' },
   hurrySub: { en: 'Everything on one page, no game.', es: 'Todo en una página, sin juego.' },
-  role: { en: 'UX Engineer · Software Engineer', es: 'UX Engineer · Ingeniero de Software' },
+  role: { en: 'Software Engineer · moving into AI health tech & bioinformatics', es: 'Ingeniero de Software · rumbo a IA en salud y bioinformática' },
   where: { en: 'Florida, USA · open to roles in the US', es: 'Florida, EE. UU. · abierto a roles en EE. UU.' },
   lead: {
-    en: "I'm a software engineer with a UX and frontend background. I research the problem, design the interface and build it. I'm now adding bioinformatics and security to that toolkit.",
-    es: 'Soy ingeniero de software con base en UX y frontend. Investigo el problema, diseño la interfaz y la construyo. Ahora le estoy sumando bioinformática y seguridad a esas herramientas.',
+    en: "Software engineer (B.S., UNAPEC) moving into AI health tech and bioinformatics. I'm about to start a Master's in Bioinformatics at UNIR, and I'm already building in Python: a 9-project bioinformatics portfolio with Biopython, pandas, Streamlit and the NCBI, UniProt and Ensembl APIs, plus 40+ Python labs, all tested. My current job: 3+ years building software for digital banking.",
+    es: 'Ingeniero de software (UNAPEC) rumbo a la IA en salud y la bioinformática. Estoy por empezar una Maestría en Bioinformática en UNIR, y ya construyo en Python: un portafolio de 9 proyectos de bioinformática con Biopython, pandas, Streamlit y las APIs de NCBI, UniProt y Ensembl, más 40+ labs de Python, todo con pruebas. Mi trabajo actual: 3+ años construyendo software para banca digital.',
   },
   facts: [
-    { k: '3+', v: { en: 'years shipping features for digital banking products', es: 'años lanzando funcionalidades para banca digital' } },
-    { k: '1M+', v: { en: 'customers using products I worked on', es: 'clientes usando productos en los que trabajé' } },
+    { k: '9', v: { en: 'Python bioinformatics projects, from DNA tools to genomic APIs', es: 'proyectos de bioinformática en Python, de herramientas de ADN a APIs genómicas' } },
+    { k: '40+', v: { en: 'Python labs: algorithms, data structures, data validation', es: 'labs de Python: algoritmos, estructuras de datos, validación de datos' } },
+    { k: '3+', v: { en: 'years building software used by 1M+ banking customers', es: 'años construyendo software que usan más de 1M de clientes bancarios' } },
   ],
-  projFact: { en: 'projects across UX, full-stack, bio and security', es: 'proyectos entre UX, full-stack, bio y seguridad' },
+  projFact: { en: 'projects in total, Python and bioinformatics first', es: 'proyectos en total, primero Python y bioinformática' },
   print: { en: 'Print / save PDF', es: 'Imprimir / guardar PDF' },
   email: { en: 'Email me', es: 'Escríbeme' },
   exp: { en: 'Experience', es: 'Experiencia' },
   edu: { en: 'Education', es: 'Educación' },
   skills: { en: 'Skills', es: 'Habilidades' },
-  featured: { en: 'Featured case studies', es: 'Casos destacados' },
+  featured: { en: 'Featured: Python & bioinformatics', es: 'Destacado: Python y bioinformática' },
   projects: { en: 'All projects', es: 'Todos los proyectos' },
   search: { en: 'Search projects or tools', es: 'Busca proyectos o herramientas' },
   none: { en: 'No projects match that.', es: 'Ningún proyecto coincide.' },
   count: { en: 'projects', es: 'proyectos' },
   jobs: [
-    { t: { en: 'UX / Frontend Engineer', es: 'UX / Frontend Engineer' }, where: { en: 'Digital banking', es: 'Banca digital' }, when: '3+ yrs',
-      d: { en: 'Shipped user-facing features for banking products used by 1M+ customers: research, UI design and frontend implementation.', es: 'Lancé funcionalidades para productos bancarios con más de 1M de clientes: investigación, diseño de UI e implementación frontend.' } },
+    { t: { en: 'Software Engineer · UX / Frontend', es: 'Ingeniero de Software · UX / Frontend' }, where: { en: 'Digital banking · current job', es: 'Banca digital · trabajo actual' }, when: '3+ yrs',
+      d: { en: 'Building user-facing features for banking products used by 1M+ customers: frontend code, UI and research with real users.', es: 'Construyo funcionalidades para productos bancarios con más de 1M de clientes: código frontend, UI e investigación con usuarios reales.' } },
   ],
   school: [
-    { t: { en: "Master's in Bioinformatics", es: 'Maestría en Bioinformática' }, where: 'UNIR · España', when: { en: 'In progress', es: 'En curso' } },
     { t: { en: 'B.S. Software Engineering', es: 'Ingeniería de Software' }, where: 'UNAPEC · República Dominicana', when: { en: 'Graduated', es: 'Graduado' } },
+    { t: { en: "Master's in Bioinformatics", es: 'Maestría en Bioinformática' }, where: 'UNIR · España', when: { en: 'Starting soon', es: 'Empieza pronto' } },
   ],
   skillGroups: [
-    { k: { en: 'Design & research', es: 'Diseño e investigación' }, v: ['UX research', 'User interviews', 'Usability', 'Figma', 'Wireflows', 'UML', 'Prototyping'] },
-    { k: { en: 'Frontend', es: 'Frontend' }, v: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'CSS', 'Three.js', 'WebAudio', 'Accessibility'] },
-    { k: { en: 'Backend & data', es: 'Backend y datos' }, v: ['Node.js', 'Express', 'C# / .NET', 'ASP.NET', 'SQL Server', 'MySQL', 'Supabase', 'Python'] },
-    { k: { en: 'Bioinformatics', es: 'Bioinformática' }, v: ['Biopython', 'pandas', 'NumPy', 'Plotly', 'Streamlit', 'NCBI', 'UniProt', 'Ensembl', 'pytest'] },
-    { k: { en: 'Security', es: 'Seguridad' }, v: ['Linux', 'NIST CSF', 'NIST SP 800-30', 'SIEM', 'IDS/IPS', 'Threat modeling'] },
+    { k: { en: 'Python & data', es: 'Python y datos' }, v: ['Python', 'pandas', 'NumPy', 'Plotly', 'Streamlit', 'pytest', 'Algorithms', 'Data structures'] },
+    { k: { en: 'Bioinformatics', es: 'Bioinformática' }, v: ['Biopython', 'FASTA / VCF', 'Sequence alignment', 'NCBI Entrez', 'UniProt', 'Ensembl VEP'] },
+    { k: { en: 'Software engineering', es: 'Ingeniería de software' }, v: ['C# / .NET', 'ASP.NET', 'Node.js', 'Express', 'SQL Server', 'MySQL', 'TypeScript', 'React', 'Next.js', 'Git'] },
+    { k: { en: 'Security', es: 'Seguridad' }, v: ['Linux', 'NIST CSF', 'NIST SP 800-30', 'SIEM', 'Threat modeling'] },
+    { k: { en: 'UX', es: 'UX' }, v: ['User research', 'Figma', 'Prototyping'] },
     { k: { en: 'Languages', es: 'Idiomas' }, v: ['English', 'Español'] },
   ],
   trackOf: { ux: { en: 'UX', es: 'UX' }, build: { en: 'Full-stack', es: 'Full-stack' }, bio: { en: 'Bio', es: 'Bio' }, sec: { en: 'Security', es: 'Seguridad' }, early: { en: 'Early', es: 'Inicios' } } as Record<Track, L>,
