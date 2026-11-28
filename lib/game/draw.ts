@@ -155,13 +155,12 @@ function flask(x: number, y: number, liq: string) {
 }
 
 /* ---------------- ROOMS ---------------- */
-export type Room = { bg: () => void; anim: (t: number) => void; dark: number; light: string; tint: string; scan?: boolean; music: { w: OscillatorType; ms: number; g: number; n: number[] } };
+export type Room = { bg: () => void; anim: (t: number) => void; dark: number; light: string; tint: string; scan?: boolean };
 const LIGHTS: [number, number][] = [];
 
 export const ROOMS: Record<EgoId, Room> = {
   pixel: {
     dark: 0.58, light: 'rgba(255,214,140,.10)', tint: 'rgba(10,30,70,.14)',
-    music: { w: 'triangle', ms: 300, g: 0.03, n: [60, 64, 67, 71, 72, 71, 67, 64, 57, 60, 64, 67, 69, 67, 64, 60] },
     bg() {
       walls(480, '#1f3a46', '#1c3540', '#132a33'); wood(480, '#5a3f33', '#47322a'); rug(150, 130, '#2f6f73', '#3f8f8a'); door(10, '#2b5563', '#24495a');
       win(52, 22, 64, 52, '#0a1430', '#24386a', '#132a33'); seed(3); LIGHTS.length = 0;
@@ -193,7 +192,6 @@ export const ROOMS: Record<EgoId, Room> = {
   },
   helix: {
     dark: 0.5, light: 'rgba(170,120,255,.14)', tint: 'rgba(60,30,110,.10)',
-    music: { w: 'sine', ms: 210, g: 0.04, n: [72, 76, 79, 83, 84, 83, 79, 76, 74, 77, 81, 84, 86, 84, 81, 77] },
     bg() {
       r(0, 0, 480, 130, '#3a2f5a'); for (let x = 0; x < 480; x += 12) r(x, 6, 1, 120, '#332950'); for (let y = 18; y < 126; y += 12) r(0, y, 480, 1, '#332950'); r(0, 0, 480, 6, '#271f40'); r(0, 126, 480, 4, '#271f40');
       r(0, 130, 480, 50, '#c7cfcc'); for (let y = 130; y < 180; y += 10) for (let x = 0; x < 480; x += 10) if (((x + y) / 10) % 2) r(x, y, 10, 10, '#b3bcb9'); r(0, 130, 480, 2, '#9aa3a0');
@@ -235,7 +233,6 @@ export const ROOMS: Record<EgoId, Room> = {
   },
   cipher: {
     dark: 0.74, light: 'rgba(255,60,70,.10)', tint: 'rgba(70,0,10,.10)', scan: true,
-    music: { w: 'square', ms: 170, g: 0.018, n: [45, 45, 57, 45, 48, 45, 55, 45, 43, 43, 55, 43, 46, 43, 53, 50] },
     bg() {
       r(0, 0, 480, 130, '#1d1219'); for (let y = 6; y < 126; y += 8) for (let x = (((y - 6) / 8) % 2) * 8; x < 480; x += 16) r(x, y, 15, 7, '#24161f');
       r(0, 0, 480, 6, '#0e080c'); r(0, 126, 480, 4, '#0e080c');
@@ -274,7 +271,6 @@ export const ROOMS: Record<EgoId, Room> = {
   },
   elpidio: {
     dark: 0.12, light: 'rgba(255,230,160,.12)', tint: 'rgba(255,170,60,.05)',
-    music: { w: 'triangle', ms: 190, g: 0.035, n: [64, 67, 71, 72, 71, 67, 64, 62, 60, 64, 67, 69, 67, 64, 62, 59] },
     bg() {
       walls(480, '#f3cf8f', '#ecc27f', '#b9804c', 20); r(0, 96, 480, 30, '#d9a066'); r(0, 96, 480, 2, '#b9804c'); wood(480, '#9a6a44', '#82583a'); rug(150, 110, '#e5484d', '#f2b84b');
       door(10, '#b5643a', '#a0552f'); win(48, 20, 72, 56, '#5cc6ef', '#c9f0ff', '#b9804c'); r(51, 60, 66, 10, '#2aa6c9'); r(51, 69, 66, 4, '#f2dca0'); r(60, 28, 10, 10, '#ffe36b');

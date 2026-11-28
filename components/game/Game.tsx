@@ -8,8 +8,7 @@
      #case-<id>                        a case study (e.g. #case-unapec)  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import AudioEngine from '@/lib/audio';
-import { playTrack } from '@/lib/game/music';
-import { ROOMS } from '@/lib/game/draw';
+import { playTheme, type ThemeId } from '@/lib/game/music';
 import { EGOS, HELP, QUICK, UI, tr, type Item, type Lang, type Proj } from '@/data/game';
 import { caseById, CASE_UI } from '@/data/cases';
 import Select from './Select';
@@ -62,8 +61,8 @@ export default function Game() {
   }, [screen, cur]);
 
   useEffect(() => { document.documentElement.lang = lang; try { localStorage.setItem('em-lang', lang); } catch {} }, [lang]);
-  useEffect(() => { AudioEngine.setMuted(!sound); playTrack(sound && screen === 'room' ? ROOMS[ego.id].music : null); }, [sound, screen, ego.id]);
-  useEffect(() => () => playTrack(null), []);
+  useEffect(() => { AudioEngine.setMuted(!sound); playTheme(sound && (screen === 'room' || screen === 'select') ? (ego.id as ThemeId) : null); }, [sound, screen, ego.id]);
+  useEffect(() => () => playTheme(null), []);
 
   const sfx = useCallback((k: 'hover' | 'click') => { if (k === 'hover') AudioEngine.hover(); else AudioEngine.click(); }, []);
   const go = useCallback((hash: string) => {
