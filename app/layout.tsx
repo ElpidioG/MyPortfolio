@@ -4,16 +4,16 @@ import '../styles/components.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://elpidiomarquez.com'),
-  title: 'Elpidio Márquez · Software Engineer',
-  description: 'Software engineer, B.S. 2026 (GPA 3.90), with nearly 3 years of production experience at a bank: full-stack, APIs, databases and UX. Based in Miami, open to entry-level roles and internships; growing specialization in AI and computational biology.',
+  title: 'Elpidio Márquez · Software Engineering Graduate',
+  description: 'Software Engineering graduate (B.S. April 2026, GPA 3.90) with full-stack projects in React, C# / ASP.NET Core, Node.js, SQL Server and MySQL. Based in Miami, open to entry-level software engineering roles and internships.',
   openGraph: {
-    title: 'Elpidio Márquez · Software Engineer',
-    description: 'Recent software engineering graduate with production banking experience, full-stack case studies and a growing specialization in AI and computational biology, told through four characters.',
+    title: 'Elpidio Márquez · Software Engineering Graduate',
+    description: 'Software Engineering graduate (GPA 3.90) with full-stack projects and a capstone system design, told through four characters. Open to entry-level roles and internships.',
     url: 'https://elpidiomarquez.com',
     siteName: 'Elpidio Márquez',
     type: 'website',
   },
-  twitter: { card: 'summary', title: 'Elpidio Márquez · Software Engineer' },
+  twitter: { card: 'summary', title: 'Elpidio Márquez · Software Engineering Graduate' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

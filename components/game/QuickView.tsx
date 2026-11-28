@@ -30,7 +30,7 @@ export default function QuickView({ lang, onCase }: { lang: Lang; onCase: (id: s
   }, [track, q, lang]);
   const T = (v: string | { en: string; es: string }) => (typeof v === 'string' ? v : tr(v, lang));
   const jumps: [string, { en: string; es: string }][] = [
-    ['qv-summary', SUMMARY.title], ['qv-exp', QUICK.exp], ['qv-skills', QUICK.skills], ['qv-edu', QUICK.edu], ['qv-cases', QUICK.featured],
+    ['qv-summary', SUMMARY.title], ['qv-skills', QUICK.skills], ['qv-cases', QUICK.featured], ['qv-edu', QUICK.edu], ['qv-exp', QUICK.exp],
     ['qv-all', QUICK.projects], ['qv-beyond', BEYOND.title], ['gm-end-t', { en: 'Contact', es: 'Contacto' }],
   ];
 
@@ -76,55 +76,62 @@ export default function QuickView({ lang, onCase }: { lang: Lang; onCase: (id: s
         </dl>
       </section>
 
+      <section id="qv-skills" aria-labelledby="qv-skills-h">
+        <h2 id="qv-skills-h">{tr(QUICK.skills, lang)}</h2>
+        <div className="qv-skills">
+          {QUICK.skillGroups.map((g, i) => (
+            <div key={i} className="qv-skill"><b>{tr(g.k, lang)}</b><ul>{g.v.map(v => <li key={v}>{v}</li>)}</ul></div>
+          ))}
+        </div>
+        <p className="qv-also">{tr(QUICK.also, lang)}</p>
+      </section>
+
+      <section id="qv-cases" aria-labelledby="qv-cases-h">
+        <h2 id="qv-cases-h">{tr(QUICK.featured, lang)}</h2>
+        <div className="qv-feat">
+          {casesForRecruiters().slice(0, 3).map(c => (
+            <div key={c.id} className="qv-card">
+              <div className="qv-rh"><b>{T(c.title)}</b><span>{c.year}</span></div>
+              <span className="qv-sub">{tr(c.kicker, lang)}</span>
+              <p>{tr(c.summary, lang)}</p>
+              <ul className="qv-tags">{c.stack.slice(0, 6).map(t => <li key={t}>{t}</li>)}</ul>
+              <p className="qv-links">
+                <button className="qv-btn main" onClick={() => onCase(c.id)}>{tr(CASE_UI.read, lang)} →</button>
+                {c.links.map(([k, u], n) => <a key={n} href={u} target="_blank" rel="noopener noreferrer">{T(k)} ↗</a>)}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <div className="qv-cols">
         <div className="qv-stack">
-          <section id="qv-exp" aria-labelledby="qv-exp-h">
-            <h2 id="qv-exp-h">{tr(QUICK.exp, lang)}</h2>
-            {QUICK.jobs.map((j, i) => (
+          <section id="qv-edu" aria-labelledby="qv-edu-h">
+            <h2 id="qv-edu-h">{tr(QUICK.edu, lang)}</h2>
+            {QUICK.school.map((s, i) => (
               <div key={i} className="qv-row">
-                <div className="qv-rh"><b>{tr(j.t, lang)}</b><span>{tr(j.when, lang)}</span></div>
-                <span className="qv-sub">{tr(j.where, lang)}</span>
-                <ul className="qv-bul">{j.d.map((d, n) => <li key={n}>{tr(d, lang)}</li>)}</ul>
+                <div className="qv-rh"><b>{tr(s.t, lang)}</b><span>{tr(s.when, lang)}</span></div>
+                <span className="qv-sub">{tr(s.where, lang)}</span>
               </div>
             ))}
           </section>
         </div>
         <div className="qv-stack">
-          <section id="qv-skills" aria-labelledby="qv-skills-h">
-            <h2 id="qv-skills-h">{tr(QUICK.skills, lang)}</h2>
-            {QUICK.skillGroups.map((g, i) => (
-              <div key={i} className="qv-skill"><b>{tr(g.k, lang)}</b><ul>{g.v.map(v => <li key={v}>{v}</li>)}</ul></div>
-            ))}
-          </section>
           <section id="qv-certs" aria-labelledby="qv-certs-h">
             <h2 id="qv-certs-h">{tr(QUICK.certs, lang)}</h2>
             <ul className="qv-bul qv-certs">{QUICK.certList.map(c => <li key={c}>{c}</li>)}</ul>
           </section>
         </div>
       </div>
-      <section id="qv-edu" className="qv-edu" aria-labelledby="qv-edu-h">
-        <h2 id="qv-edu-h">{tr(QUICK.edu, lang)}</h2>
-        {QUICK.school.map((s, i) => (
-          <div key={i} className="qv-row">
-        <div className="qv-rh"><b>{tr(s.t, lang)}</b><span>{tr(s.when, lang)}</span></div>
-        <span className="qv-sub">{tr(s.where, lang)}</span>
-          </div>
-        ))}
-      </section>
 
-      <section id="qv-cases" aria-labelledby="qv-cases-h">
-        <h2 id="qv-cases-h">{tr(QUICK.featured, lang)}</h2>
-        <div className="qv-feat">
-          {casesForRecruiters().map(c => (
-            <div key={c.id} className="qv-card">
-              <div className="qv-rh"><b>{T(c.title)}</b><span>{c.year}</span></div>
-              <span className="qv-sub">{tr(c.kicker, lang)}</span>
-              <p>{tr(c.summary, lang)}</p>
-              <ul className="qv-tags">{c.stack.slice(0, 5).map(t => <li key={t}>{t}</li>)}</ul>
-              <p className="qv-links">
-                <button className="qv-btn main" onClick={() => onCase(c.id)}>{tr(CASE_UI.read, lang)} →</button>
-                {c.links.map(([k, u], n) => <a key={n} href={u} target="_blank" rel="noopener noreferrer">{T(k)} ↗</a>)}
-              </p>
+      <section id="qv-exp" aria-labelledby="qv-exp-h">
+        <h2 id="qv-exp-h">{tr(QUICK.exp, lang)}</h2>
+        <div className="qv-exp">
+          {QUICK.jobs.map((j, i) => (
+            <div key={i} className="qv-row">
+              <div className="qv-rh"><b>{tr(j.t, lang)}</b><span>{tr(j.when, lang)}</span></div>
+              <span className="qv-sub">{tr(j.where, lang)}</span>
+              <ul className="qv-bul">{j.d.map((d, n) => <li key={n}>{tr(d, lang)}</li>)}</ul>
             </div>
           ))}
         </div>

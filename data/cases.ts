@@ -67,88 +67,110 @@ export const CASE_UI = {
 };
 
 /* Order shown to recruiters: engineering first. */
-export const FEATURED_ORDER = ['buygo', 'crudcxc', 'unapec', 'bleu', 'biolab', 'portfolio', 'sri'];
+export const FEATURED_ORDER = ['buygo', 'crudcxc', 'unapec', 'biolab', 'portfolio', 'sri', 'bleu'];
 export const casesForRecruiters = () => FEATURED_ORDER.map(id => CASES_FULL.find(c => c.id === id)!).filter(Boolean).concat(CASES_FULL.filter(c => !FEATURED_ORDER.includes(c.id)));
 
 export const CASES_FULL: Case[] = [
-  /* ---------------- UNAPEC ---------------- */
+  /* ---------------- UNAPEC · NetAPEC (thesis) ----------------
+     Every technical fact below comes from the team thesis
+     "Networking NetAPEC" (UNAPEC, 2026): Chapter IV analysis and
+     high-level design. It is a design, not a built system. */
   {
-    id: 'unapec', ego: 'pixel', title: 'UNAPEC', year: '2025',
-    kicker: { en: 'Social platform · web + mobile · EdTech', es: 'Plataforma social · web + móvil · EdTech' },
+    id: 'unapec', ego: 'pixel', title: 'NetAPEC · UNAPEC', year: '2026',
+    kicker: { en: 'Capstone thesis · analysis & system design · mobile + REST API', es: 'Tesis de grado · análisis y diseño de sistemas · móvil + API REST' },
     summary: {
-      en: 'One platform for a university: a mobile app where students follow announcements, events and jobs, and a web dashboard where staff publish and moderate, both on one shared schema.',
-      es: 'Una sola plataforma para una universidad: una app móvil donde los estudiantes siguen avisos, eventos y empleos, y un dashboard web donde el personal publica y modera, ambos sobre un mismo esquema.',
+      en: 'My Software Engineering capstone: the analysis and design of NetAPEC, a networking app for UNAPEC’s engineering faculty that connects students, alumni and teachers for jobs, mentoring, events and messaging. Requirements, data model, data warehouse, REST API services and a three-layer cloud architecture.',
+      es: 'Mi tesis de Ingeniería de Software: el análisis y diseño de NetAPEC, una app de networking para la facultad de ingeniería de UNAPEC que conecta estudiantes, egresados y docentes para empleos, mentorías, eventos y mensajería. Requisitos, modelo de datos, data warehouse, servicios de API REST y una arquitectura en la nube de tres capas.',
     },
-    role: { en: 'Product design', es: 'Diseño de producto' },
-    stack: ['Figma', 'Next.js', 'Supabase'],
+    role: { en: 'Co-author · system analysis and design', es: 'Coautor · análisis y diseño del sistema' },
+    team: { en: 'Thesis team of three: Christina Santana, Félix Guzmán and me.', es: 'Equipo de tesis de tres: Christina Santana, Félix Guzmán y yo.' },
+    status: { en: 'Analysis and design phases complete. Not implemented.', es: 'Fases de análisis y diseño completas. No implementado.' },
+    stack: ['React Native', 'Node.js', 'Express', 'REST', 'PostgreSQL', 'Firebase Cloud Messaging', 'Azure App Service', 'Azure Database', 'Swagger', 'Postman', 'UML', 'Figma'],
     links: [],
     problem: {
-      en: 'Student communication lived in WhatsApp groups, emails and outdated portals. Administrators had no visibility into what reached students, and students had too many inboxes to watch.',
-      es: 'La comunicación con los estudiantes vivía en grupos de WhatsApp, correos y portales desactualizados. Los administrativos no sabían qué llegaba a los estudiantes, y los estudiantes tenían demasiados buzones que revisar.',
+      en: 'UNAPEC engineering students had no institutional channel to reach alumni, mentors and job openings, and the university had no structured data on how its graduates find work. The thesis scopes the analysis and design of a mobile networking platform that closes both gaps.',
+      es: 'Los estudiantes de ingeniería de UNAPEC no tenían un canal institucional para llegar a egresados, mentores y vacantes, y la universidad no tenía datos estructurados de cómo sus egresados consiguen empleo. La tesis abarca el análisis y diseño de una plataforma móvil de networking que cierra ambas brechas.',
     },
     objectives: [
-      { en: 'Unify student and admin communication in one platform.', es: 'Unificar la comunicación entre estudiantes y administración en una plataforma.' },
-      { en: 'Reduce inbox fragmentation for students.', es: 'Reducir la fragmentación de buzones para los estudiantes.' },
-      { en: 'Give administrators real-time visibility.', es: 'Dar visibilidad en tiempo real a los administrativos.' },
+      { en: 'Specify the system: vision and scope, functional and non-functional requirements, use cases.', es: 'Especificar el sistema: visión y alcance, requisitos funcionales y no funcionales, casos de uso.' },
+      { en: 'Design the data layer: entity-relationship model, data dictionary and an institutional data warehouse.', es: 'Diseñar la capa de datos: modelo entidad-relación, diccionario de datos y un data warehouse institucional.' },
+      { en: 'Design the service and cloud architecture the app would run on.', es: 'Diseñar la arquitectura de servicios y en la nube sobre la que correría la app.' },
     ],
     research: {
-      intro: { en: 'Goal: map the communication gaps between students and administrative staff across all four faculties.', es: 'Meta: mapear las brechas de comunicación entre estudiantes y personal administrativo en las cuatro facultades.' },
+      intro: { en: 'Requirements came from surveys of the four groups that would use the app.', es: 'Los requisitos salieron de encuestas a los cuatro grupos que usarían la app.' },
       points: [
-        { en: 'Contextual inquiry with students from different years and programs.', es: 'Indagación contextual con estudiantes de distintos años y carreras.' },
-        { en: 'Student survey with 164 responses. Answers asked for alumni networking, mentoring and job recommendations.', es: 'Encuesta a estudiantes con 164 respuestas. Pedían red de egresados, mentoría y recomendaciones de empleo.' },
+        { en: '164 students, most of them in Software Engineering.', es: '164 estudiantes, la mayoría de Ingeniería de Software.' },
+        { en: '24 alumni, 8 teachers and 3 administrative staff.', es: '24 egresados, 8 docentes y 3 miembros del personal administrativo.' },
         { en: 'Benchmark of existing platforms: ZeeMee and LinkedIn.', es: 'Benchmark de plataformas existentes: ZeeMee y LinkedIn.' },
-        { en: 'Finding: students actively monitor 4+ channels to stay informed. Fatigue is universal.', es: 'Hallazgo: los estudiantes siguen 4+ canales para estar informados. El cansancio es general.' },
-        { en: 'Finding: admins spend about 2 hours a day copy-pasting announcements across platforms.', es: 'Hallazgo: los administrativos pasan unas 2 horas al día copiando avisos entre plataformas.' },
-        { en: 'Finding: event discovery is the single highest pain point for students.', es: 'Hallazgo: descubrir eventos es el mayor dolor de los estudiantes.' },
       ],
     },
     contributions: [
-      { en: 'Ran the research: contextual inquiry, the survey and the competitor benchmark.', es: 'Hice la investigación: indagación contextual, la encuesta y el benchmark.' },
-      { en: 'Designed both surfaces in Figma: the student mobile app and the admin web dashboard.', es: 'Diseñé las dos superficies en Figma: la app móvil de estudiantes y el dashboard web de administración.' },
-      { en: 'Defined the content model: one graph of posts, events and announcements with three permission layers.', es: 'Definí el modelo de contenido: un solo grafo de publicaciones, eventos y avisos con tres capas de permisos.' },
+      { en: 'Co-wrote the specification: 14 functional requirements, 17 non-functional requirements (for example, responses under 3 seconds) and 15 use cases across four actors.', es: 'Coescribí la especificación: 14 requisitos funcionales, 17 no funcionales (por ejemplo, respuestas en menos de 3 segundos) y 15 casos de uso con cuatro actores.' },
+      { en: 'Co-designed the data layer: ER and class diagrams, the data dictionary and a star-schema data warehouse with 6 fact tables and 9 dimensions, fed by an ETL process.', es: 'Codiseñé la capa de datos: diagramas ER y de clases, el diccionario de datos y un data warehouse en estrella con 6 tablas de hechos y 9 dimensiones, alimentado por un proceso ETL.' },
+      { en: 'Co-designed the REST API (seven services) and the three-layer cloud architecture, plus sequence diagrams and high-fidelity mobile mockups in Figma.', es: 'Codiseñé la API REST (siete servicios) y la arquitectura en la nube de tres capas, además de diagramas de secuencia y mockups móviles de alta fidelidad en Figma.' },
     ],
     solution: [
-      { en: 'Student app: a single feed that collapses formal and informal channels into one timeline, plus events, jobs and messaging.', es: 'App de estudiantes: un solo feed que junta canales formales e informales en una línea de tiempo, más eventos, empleos y mensajería.' },
-      { en: 'Admin dashboard: moderators publish, segment and schedule without leaving the list view.', es: 'Dashboard de administración: los moderadores publican, segmentan y programan sin salir de la vista de lista.' },
+      { en: 'Four roles: students, alumni, teachers and administrators. Administrators enable accounts through the institutional email; teachers and alumni publish jobs and mentoring; students apply.', es: 'Cuatro roles: estudiantes, egresados, docentes y administradores. Los administradores habilitan cuentas con el correo institucional; docentes y egresados publican vacantes y mentorías; los estudiantes aplican.' },
+      { en: 'Core features from the requirements: professional profiles, connection requests, contact search, messaging and groups, events with registration, job postings with applications, and mentoring.', es: 'Funciones clave de los requisitos: perfiles profesionales, solicitudes de conexión, búsqueda de contactos, mensajería y grupos, eventos con registro, vacantes con postulación y mentorías.' },
     ],
     architecture: {
-      intro: { en: 'Two surfaces, one schema. Both apps read and write the same data, and three permission layers decide who can publish and who can only read.', es: 'Dos superficies, un esquema. Ambas apps leen y escriben los mismos datos, y tres capas de permisos deciden quién publica y quién solo lee.' },
+      intro: { en: 'A three-layer design: a React Native client, a Node.js + Express REST API, and PostgreSQL, hosted on Azure, with Firebase Cloud Messaging for push notifications. Operational data feeds a separate data warehouse through ETL.', es: 'Un diseño de tres capas: un cliente en React Native, una API REST en Node.js + Express y PostgreSQL, alojados en Azure, con Firebase Cloud Messaging para notificaciones push. Los datos operacionales alimentan un data warehouse aparte mediante ETL.' },
       diagram: {
-        title: { en: 'UNAPEC platform: two surfaces, one schema', es: 'Plataforma UNAPEC: dos superficies, un esquema' }, h: 360,
+        title: { en: 'NetAPEC: three-layer cloud architecture (designed)', es: 'NetAPEC: arquitectura en la nube de tres capas (diseño)' }, h: 470,
         nodes: [
-          { id: 's', label: { en: 'Students', es: 'Estudiantes' }, x: 140, y: 90, kind: 'person' },
-          { id: 'a', label: { en: 'Admins & moderators', es: 'Admins y moderadores' }, x: 140, y: 270, kind: 'person' },
-          { id: 'm', label: { en: 'Mobile app', es: 'App móvil' }, sub: { en: 'feed · events · jobs · messages', es: 'feed · eventos · empleos · mensajes' }, x: 480, y: 90, kind: 'client' },
-          { id: 'w', label: { en: 'Web dashboard', es: 'Dashboard web' }, sub: { en: 'Next.js · publish · segment · schedule', es: 'Next.js · publicar · segmentar · programar' }, x: 480, y: 270, kind: 'client' },
-          { id: 'd', label: 'Supabase', sub: { en: 'one schema · 3 permission layers', es: 'un esquema · 3 capas de permisos' }, x: 830, y: 180, kind: 'data' },
+          { id: 'u', label: { en: 'Students · alumni · teachers · admins', es: 'Estudiantes · egresados · docentes · admins' }, x: 130, y: 90, kind: 'person' },
+          { id: 'm', label: { en: 'Mobile app', es: 'App móvil' }, sub: 'React Native · Android + iOS', x: 430, y: 90, kind: 'client' },
+          { id: 'a', label: 'REST API', sub: { en: 'Node.js + Express · Azure App Service', es: 'Node.js + Express · Azure App Service' }, x: 800, y: 90, kind: 'server' },
+          { id: 'f', label: 'Firebase Cloud Messaging', sub: { en: 'push notifications', es: 'notificaciones push' }, x: 430, y: 250, kind: 'ext' },
+          { id: 'd', label: 'PostgreSQL', sub: { en: 'operational data · Azure Database', es: 'datos operacionales · Azure Database' }, x: 800, y: 250, kind: 'data' },
+          { id: 'w', label: 'Data warehouse', sub: { en: '6 facts · 9 dimensions', es: '6 hechos · 9 dimensiones' }, x: 800, y: 400, kind: 'data' },
         ],
-        edges: [['s', 'm'], ['a', 'w'], ['m', 'd'], ['w', 'd']],
+        edges: [['u', 'm'], ['m', 'a', 'HTTPS · JSON'], ['a', 'd'], ['a', 'f'], ['f', 'm'], ['d', 'w', 'ETL']],
       },
       details: [
-        { en: 'Shared content model: posts, events and announcements live in one graph instead of one silo per channel.', es: 'Modelo de contenido compartido: publicaciones, eventos y avisos viven en un solo grafo en vez de un silo por canal.' },
-        { en: 'Stack chosen for the build: Next.js for the dashboard and Supabase as the shared backend.', es: 'Stack elegido para construirlo: Next.js para el dashboard y Supabase como backend compartido.' },
+        { en: 'Seven API services: authentication (register, login, token management with institutional credentials), profiles, networking (send and accept connection requests, contacts), mentoring, events, job postings (publish, apply, track) and messaging (messages, groups, history).', es: 'Siete servicios de API: autenticación (registro, inicio de sesión y manejo de tokens con credenciales institucionales), perfiles, networking (enviar y aceptar solicitudes, contactos), mentorías, eventos, vacantes (publicar, aplicar, seguimiento) y mensajería (mensajes, grupos, historial).' },
+        { en: 'API documented with Swagger and tested with Postman; delivery planned on Azure DevOps Pipelines.', es: 'API documentada con Swagger y probada con Postman; entrega planificada en Azure DevOps Pipelines.' },
+        { en: 'ETL extracts users, connections, messages, applications, events and mentoring from the operational database, cleans and deduplicates them, and loads them into the warehouse so the university can track graduate employment.', es: 'El ETL extrae usuarios, conexiones, mensajes, postulaciones, eventos y mentorías de la base operacional, los limpia y deduplica, y los carga en el warehouse para que la universidad pueda medir la empleabilidad de sus egresados.' },
+      ],
+    },
+    schema: {
+      intro: { en: 'The data warehouse fact tables, as specified in the thesis (field names as designed; data types were not part of this phase). Dimensions: DimUsuario, DimCarrera, DimRol, DimTiempo, DimEvento, DimVacante, DimMentoria, DimGrupo, DimEstado.', es: 'Las tablas de hechos del data warehouse, como se especificaron en la tesis (nombres de campos del diseño; los tipos de datos no eran parte de esta fase). Dimensiones: DimUsuario, DimCarrera, DimRol, DimTiempo, DimEvento, DimVacante, DimMentoria, DimGrupo, DimEstado.' },
+      tables: [
+        { name: 'FactConexiones', cols: [['idConexionFact', '', 'pk'], ['idTiempo', '', 'fk', 'DimTiempo'], ['idUsuarioSolicitador', '', 'fk', 'DimUsuario'], ['idUsuarioReceptor', '', 'fk', 'DimUsuario'], ['idEstado', '', 'fk', 'DimEstado'], ['cantidadSolicitudes', ''], ['cantidadAceptados', ''], ['cantidadRechazados', '']] },
+        { name: 'FactVacantes', cols: [['idPostulacionFact', '', 'pk'], ['idTiempo', '', 'fk', 'DimTiempo'], ['idVacanteDW', '', 'fk', 'DimVacante'], ['idUsuarioPostulante', '', 'fk', 'DimUsuario'], ['idUsuarioPublicador', '', 'fk', 'DimUsuario'], ['idEstado', '', 'fk', 'DimEstado'], ['cantidadPostulante', '']] },
+        { name: 'FactEventos', cols: [['idInteraccionEvento', '', 'pk'], ['idEvento', '', 'fk', 'DimEvento'], ['idUsuario', '', 'fk', 'DimUsuario'], ['idTiempo', '', 'fk', 'DimTiempo'], ['tipoInteraccion', ''], ['cantidadInteracciones', '']] },
+        { name: 'FactMentorias', cols: [['idMentoria', '', 'pk'], ['idMentor', '', 'fk', 'DimUsuario'], ['idMentorado', '', 'fk', 'DimUsuario'], ['idTiempo', '', 'fk', 'DimTiempo'], ['estadoMentoria', '']] },
+        { name: 'FactMensajes', cols: [['idMensajeFact', '', 'pk'], ['idUsuarioEmisor', '', 'fk', 'DimUsuario'], ['idUsuarioReceptor', '', 'fk', 'DimUsuario'], ['idTiempo', '', 'fk', 'DimTiempo'], ['cantidadMensajes', '']] },
+        { name: 'FactGrupos', cols: [['idGrupoMiembroFact', '', 'pk'], ['idTiempo', '', 'fk', 'DimTiempo'], ['idGrupoDW', '', 'fk', 'DimGrupo'], ['idUsuario', '', 'fk', 'DimUsuario'], ['cantidadMiembros', '']] },
       ],
     },
     decisions: [
-      { d: { en: 'One timeline instead of separate channels', es: 'Una línea de tiempo en vez de canales separados' }, why: { en: 'Students were already watching 4+ channels; another channel would add to the problem.', es: 'Los estudiantes ya seguían 4+ canales; otro canal más empeoraría el problema.' } },
-      { d: { en: 'One schema for both surfaces', es: 'Un esquema para ambas superficies' }, why: { en: 'What an admin publishes is exactly what students see, so there is nothing to copy between systems.', es: 'Lo que publica un admin es exactamente lo que ven los estudiantes, así que no hay nada que copiar entre sistemas.' } },
-      { d: { en: 'Edit from the list view', es: 'Editar desde la vista de lista' }, why: { en: 'Admins were losing hours to repetitive publishing; fewer screens means fewer steps.', es: 'Los admins perdían horas publicando lo mismo; menos pantallas significa menos pasos.' } },
+      { d: { en: 'React Native for one cross-platform client', es: 'React Native para un solo cliente multiplataforma' }, why: { en: 'One codebase for Android and iOS keeps a small team’s scope realistic.', es: 'Un solo código para Android e iOS mantiene realista el alcance de un equipo pequeño.' } },
+      { d: { en: 'Three layers behind a REST API', es: 'Tres capas detrás de una API REST' }, why: { en: 'Separating presentation, business logic and data keeps each part maintainable and lets services be added without touching the others.', es: 'Separar presentación, lógica de negocio y datos mantiene cada parte mantenible y permite agregar servicios sin tocar los demás.' } },
+      { d: { en: 'Institutional email as the identity check', es: 'Correo institucional como verificación de identidad' }, why: { en: 'Only real UNAPEC members get in, and it is the integration point with the university’s systems.', es: 'Solo entran miembros reales de UNAPEC, y es el punto de integración con los sistemas de la universidad.' } },
+      { d: { en: 'A separate data warehouse', es: 'Un data warehouse aparte' }, why: { en: 'Analytics on connections, applications and mentoring run on a star schema instead of loading the operational database.', es: 'La analítica de conexiones, postulaciones y mentorías corre sobre un esquema en estrella en vez de cargar la base operacional.' } },
     ],
     results: {
       metrics: [
-        { v: '2', k: { en: 'Surfaces shipped', es: 'Superficies lanzadas' } },
-        { v: '+6x', k: { en: 'Admin actions per day', es: 'Acciones admin por día' } },
-        { v: '8k', k: { en: 'Student daily-active target', es: 'Meta de estudiantes activos diarios' }, note: { en: 'Target, not a measured result', es: 'Meta, no un resultado medido' } },
+        { v: '14 / 17', k: { en: 'Functional / non-functional requirements', es: 'Requisitos funcionales / no funcionales' } },
+        { v: '15', k: { en: 'Use cases, 4 actors', es: 'Casos de uso, 4 actores' } },
+        { v: '7', k: { en: 'REST API services designed', es: 'Servicios de API REST diseñados' } },
+        { v: '199', k: { en: 'Survey responses', es: 'Respuestas de encuestas' }, note: { en: '164 students, 24 alumni, 8 teachers, 3 staff', es: '164 estudiantes, 24 egresados, 8 docentes, 3 administrativos' } },
       ],
-      points: [{ en: 'Figures as recorded in my project notes.', es: 'Cifras según mis notas del proyecto.' }],
+      points: [
+        { en: 'Delivered: vision and scope, SRS, data dictionary, ER and class diagrams, data warehouse schema, use-case and sequence diagrams, cloud and API architecture, and high-fidelity mobile mockups.', es: 'Entregado: visión y alcance, SRS, diccionario de datos, diagramas ER y de clases, esquema del data warehouse, diagramas de casos de uso y de secuencia, arquitectura en la nube y de la API, y mockups móviles de alta fidelidad.' },
+        { en: 'The thesis covers analysis and design only; no code was built as part of it.', es: 'La tesis cubre solo análisis y diseño; no se construyó código como parte de ella.' },
+      ],
     },
+    next: [
+      { en: 'Build the authentication and profiles services first, with the Swagger contract as the spec.', es: 'Construir primero los servicios de autenticación y perfiles, con el contrato de Swagger como especificación.' },
+      { en: 'Add data types and indexes to the warehouse design, then prototype the ETL.', es: 'Agregar tipos de datos e índices al diseño del warehouse y luego prototipar el ETL.' },
+    ],
     shots: [
-      { src: '/work/unapec-screens.webp', w: 1400, h: 1064, alt: { en: 'UNAPEC login and dashboard on web and mobile', es: 'Inicio de sesión y dashboard de UNAPEC en web y móvil' } },
-      { src: '/work/unapec-messaging.webp', w: 1400, h: 949, alt: { en: 'Messaging and administrator view', es: 'Mensajería y vista de administrador' } },
-      { src: '/work/unapec-jobs-events.webp', w: 1400, h: 993, alt: { en: 'Jobs and events screens', es: 'Pantallas de empleos y eventos' } },
+      { src: '/work/unapec-screens.webp', w: 1400, h: 1064, alt: { en: 'NetAPEC login and home mockups', es: 'Mockups de inicio de sesión y home de NetAPEC' } },
+      { src: '/work/unapec-messaging.webp', w: 1400, h: 949, alt: { en: 'Messaging and administrator mockups', es: 'Mockups de mensajería y administrador' } },
+      { src: '/work/unapec-jobs-events.webp', w: 1400, h: 993, alt: { en: 'Jobs and events mockups', es: 'Mockups de empleos y eventos' } },
       { src: '/work/unapec-survey.webp', w: 1057, h: 587, alt: { en: 'Student survey results, 164 responses', es: 'Resultados de la encuesta, 164 respuestas' } },
-      { src: '/work/unapec-bench-zeemee.webp', w: 1067, h: 802, alt: { en: 'Benchmark: ZeeMee', es: 'Benchmark: ZeeMee' } },
-      { src: '/work/unapec-bench-linkedin.webp', w: 1400, h: 869, alt: { en: 'Benchmark: LinkedIn', es: 'Benchmark: LinkedIn' } },
     ],
   },
 
