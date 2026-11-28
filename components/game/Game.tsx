@@ -8,7 +8,7 @@
      #case-<id>                        a case study (e.g. #case-unapec)  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import AudioEngine from '@/lib/audio';
-import { playTheme, type ThemeId } from '@/lib/game/music';
+import { playTheme, unlockAudio, type ThemeId } from '@/lib/game/music';
 import { EGOS, HELP, QUICK, UI, tr, type Item, type Lang, type Proj } from '@/data/game';
 import { caseById, CASE_UI } from '@/data/cases';
 import Select from './Select';
@@ -24,7 +24,7 @@ const SKIP = { en: 'Skip to content', es: 'Saltar al contenido' };
 
 export default function Game() {
   const [lang, setLang] = useState<Lang>('en');
-  const [sound, setSound] = useState(false);
+  const [sound, setSound] = useState(true);
   const [cur, setCur] = useState(0);
   const [screen, setScreen] = useState<Screen>('start');
   const [player, setPlayer] = useState('');
@@ -38,7 +38,7 @@ export default function Game() {
 
   useEffect(() => {
     AudioEngine.setMuted(true);
-    try { const l = localStorage.getItem('em-lang'); if (l === 'es' || l === 'en') setLang(l); setPlayer(cleanName(localStorage.getItem('em-player') || '')); } catch {}
+    try { const l = localStorage.getItem('em-lang'); if (l === 'es' || l === 'en') setLang(l); setPlayer(cleanName(localStorage.getItem('em-player') || '')); if (localStorage.getItem('em-sound') === 'off') setSound(false); } catch {}
     const route = () => {
       const h = location.hash.slice(1), i = EGOS.findIndex(e => e.id === h);
       setOpen(null);
@@ -63,6 +63,12 @@ export default function Game() {
   useEffect(() => { document.documentElement.lang = lang; try { localStorage.setItem('em-lang', lang); } catch {} }, [lang]);
   useEffect(() => { AudioEngine.setMuted(!sound); playTheme(sound && (screen === 'room' || screen === 'select') ? (ego.id as ThemeId) : null); }, [sound, screen, ego.id]);
   useEffect(() => () => playTheme(null), []);
+  // Browsers only allow audio after a user gesture: resume on the first click, tap or key.
+  useEffect(() => {
+    const go = () => { unlockAudio(); window.removeEventListener('pointerdown', go); window.removeEventListener('keydown', go); };
+    window.addEventListener('pointerdown', go); window.addEventListener('keydown', go);
+    return () => { window.removeEventListener('pointerdown', go); window.removeEventListener('keydown', go); };
+  }, []);
 
   const sfx = useCallback((k: 'hover' | 'click') => { if (k === 'hover') AudioEngine.hover(); else AudioEngine.click(); }, []);
   const go = useCallback((hash: string) => {
@@ -136,7 +142,7 @@ export default function Game() {
               <button aria-pressed={lang === 'en'} onClick={() => setLang('en')} lang="en">EN</button>
               <button aria-pressed={lang === 'es'} onClick={() => setLang('es')} lang="es">ES</button>
             </div>
-            {(screen === 'room' || screen === 'select' || screen === 'start') && <button aria-pressed={sound} onClick={() => setSound(s => !s)}>{tr(UI.sound, lang)}: {tr(sound ? UI.on : UI.off, lang)}</button>}
+            {(screen === 'room' || screen === 'select' || screen === 'start') && <button aria-pressed={sound} onClick={() => setSound(s => { try { localStorage.setItem('em-sound', s ? 'off' : 'on'); } catch {} return !s; })}>{tr(UI.sound, lang)}: {tr(sound ? UI.on : UI.off, lang)}</button>}
           </div>
         </header>
 
@@ -148,7 +154,7 @@ export default function Game() {
           {screen === 'case' && <CaseStudy key={caseId} id={caseId} lang={lang} onBack={() => go(back.current || 'select')} onCase={openCase} />}
         </main>
 
-        <footer className="gm-foot">
+        <footer className="gm-foot" hidden={screen === 'room' || screen === 'select'}>
           <span>{tr(UI.footer, lang)}</span>
         </footer>
 

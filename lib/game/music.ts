@@ -231,6 +231,11 @@ const SYNTH = (() => {
 
 const SONGS: Record<ThemeId, Song> = { elpidio: BACHATA, helix: LAB, pixel: LOFI, cipher: SYNTH };
 
+/* Resume audio after the first user gesture (autoplay rules). */
+export function unlockAudio() {
+  try { if (ctx && 'resume' in ctx && (ctx as AudioContext).state === 'suspended') (ctx as AudioContext).resume(); } catch { /* ignore */ }
+}
+
 /* ---------- scheduler ---------- */
 let playing: { id: ThemeId; bus: Bus; gain: GainNode; timer: ReturnType<typeof setInterval> } | null = null;
 
