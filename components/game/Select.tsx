@@ -1,0 +1,154 @@
+'use client';
+/* Arcade player select. The highlighted player stands under a
+   spotlight in front of their own bedroom; the roster sits below
+   with a 1P cursor; the clock counts down like a real cabinet. */
+import React, { useEffect, useRef, useState } from 'react';
+import { EGOS, UI, tr, type Lang } from '@/data/game';
+import { ROOMS, sprite, roomBg, use, r, SK } from '@/lib/game/draw';
+import Bust from './Bust';
+
+const SW = 320, SH = 180, SECS = 30;
+
+export default function Select({ lang, cur, setCur, onEnter, sfx }: {
+  lang: Lang; cur: number; setCur: (i: number) => void; onEnter: (i: number) => void; sfx: (k: 'hover' | 'click') => void;
+}) {
+  const cv = useRef<HTMLCanvasElement>(null);
+  const st = useRef({ cur, swap: 0, start: 0, mx: 0 });
+  const [clock, setClock] = useState(SECS);
+  const [starting, setStarting] = useState(false);
+  st.current.cur = cur;
+
+  // the stage
+  useEffect(() => {
+    const c = cv.current!; const ctx = c.getContext('2d')!; ctx.imageSmoothingEnabled = false;
+    const sprites = EGOS.map(e => sprite(e.id, false));
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf = 0, last = -1, blinkAt = 0;
+    const loop = (now: number) => {
+      const s = st.current, t = reduced ? 0 : now, e = EGOS[s.cur];
+      if (s.cur !== last) { s.swap = now; last = s.cur; }
+      const bg = roomBg(e.id); // may draw into its own cache canvas, so call before use(ctx)
+      use(ctx); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, SW, SH);
+      // their bedroom, behind them
+      ctx.save(); ctx.translate(-80 - s.mx * 10, 0); ctx.drawImage(bg, 0, 0); ROOMS[e.id].anim(t); ctx.restore();
+      r(0, 0, SW, SH, 'rgba(8,4,14,.45)');
+      // spotlight
+      ctx.fillStyle = 'rgba(255,240,210,.10)'; ctx.beginPath(); ctx.moveTo(146, 0); ctx.lineTo(174, 0); ctx.lineTo(222, 172); ctx.lineTo(98, 172); ctx.fill();
+      // pedestal
+      for (let k = 0; k < 5; k++) r(124 + k * 2, 164 + k, 72 - k * 4, 1, k ? 'rgba(0,0,0,.35)' : 'rgba(255,240,210,.35)');
+      r(124, 163, 72, 1, e.color);
+      // the player, 5× and bobbing
+      const since = s.start ? now - s.start : 0;
+      const jump = s.start ? Math.sin(Math.min(1, since / 520) * Math.PI) * 26 : 0;
+      const bob = reduced ? 0 : ((t / 420) | 0) % 2 ? 2 : 0;
+      const top = 166 - 96 - bob - jump;
+      r(130, 164, 60, 3, 'rgba(0,0,0,.4)');
+      ctx.drawImage(sprites[s.cur], 120, top, 80, 104);
+      if (!reduced && e.id !== 'cipher') {
+        if (now > blinkAt + 3200) blinkAt = now + Math.random() * 1500;
+        if (now > blinkAt && now < blinkAt + 130) { r(120 + 8 * 4, top + 7 * 4, 4, 4, SK); r(120 + 11 * 4, top + 7 * 4, 4, 4, SK); }
+      }
+      // channel-switch static
+      const sw = now - s.swap;
+      if (sw < 160 && !reduced) for (let i = 0; i < 26; i++) r(0, Math.random() * SH, SW, 1 + Math.random() * 2, `rgba(255,255,255,${0.25 * (1 - sw / 160)})`);
+      // start flash
+      if (s.start && since > 380) r(0, 0, SW, SH, `rgba(255,255,255,${Math.max(0, 0.9 - (since - 380) / 260)})`);
+      const vg = ctx.createRadialGradient(160, 100, 60, 160, 100, 210); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.55)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, SW, SH);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  // the clock: resets whenever you touch anything, picks for you at 0
+  useEffect(() => {
+    if (starting) return;
+    const id = setInterval(() => setClock(c => c - 1), 1000);
+    return () => clearInterval(id);
+  }, [starting]);
+  useEffect(() => { if (clock <= 0 && !starting) start(st.current.cur); });
+  const poke = () => setClock(SECS);
+
+  const start = (i: number) => {
+    if (starting) return;
+    setCur(i); setStarting(true); sfx('click');
+    st.current.start = performance.now();
+    setTimeout(() => onEnter(i), 820);
+  };
+  const move = (i: number) => { poke(); if (i !== cur) { setCur(i); sfx('hover'); } };
+
+  useEffect(() => {
+    const k = (ev: KeyboardEvent) => {
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') { ev.preventDefault(); move((cur + 1) % 4); }
+      else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') { ev.preventDefault(); move((cur + 3) % 4); }
+      else if (ev.key === 'Enter' && !(ev.target as HTMLElement).closest('button,a')) start(cur);
+      else poke();
+    };
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  });
+
+  const e = EGOS[cur];
+  return (
+    <section
+      className={'gm-arcade' + (starting ? ' starting' : '')}
+      style={{ ['--ego' as string]: e.color }}
+      onPointerMove={ev => { poke(); st.current.mx = ev.clientX / window.innerWidth - 0.5; }}
+    >
+      <div className="gm-hud">
+        <span className="mono">1P <b>ELPIDIO</b></span>
+        <h1>{tr(UI.pick, lang)}</h1>
+        <span className="gm-clock" aria-label={tr(UI.time, lang)}><small className="mono">{tr(UI.time, lang)}</small><b>{String(Math.max(0, clock)).padStart(2, '0')}</b></span>
+      </div>
+      <p className="gm-arc-intro">{tr(UI.intro, lang)}</p>
+
+      <div className="gm-arc-main">
+        <div className="gm-stage">
+          <canvas ref={cv} width={SW} height={SH} role="img" aria-label={`${e.name}, ${tr(e.role, lang)}`} onClick={() => start(cur)} />
+          {starting && <span className="gm-ready">{tr(UI.ready, lang)}</span>}
+        </div>
+
+        <div className="gm-card" aria-live="polite">
+          <span className="mono label">{tr(UI.player, lang)} {e.num} · {tr(e.role, lang)}</span>
+          <h2 key={e.id}>{e.name}</h2>
+          <p className="gm-quote">“{tr(e.hover, lang)}”</p>
+          <div className="gm-bars">
+            {e.stats.map(([k, v], n) => (
+              <div key={n}>
+                <span>{tr(k, lang)}</span>
+                <i aria-hidden>{Array.from({ length: 10 }, (_, j) => <b key={j} className={j < v ? 'on' : ''} style={{ animationDelay: `${j * 25}ms` }} />)}</i>
+                <em className="mono">{v}</em>
+              </div>
+            ))}
+          </div>
+          <div className="gm-move"><small className="mono">{tr(UI.move, lang)}</small><b>{tr(e.special[0], lang)}</b><span>{tr(e.special[1], lang)}</span></div>
+          <button className="gm-start" onClick={() => start(cur)}>
+            <span className="blink">▶</span> {tr(UI.start, lang)}
+            <small>{lang === 'en' ? `${tr(UI.enter, lang)} ${e.name}${tr(UI.room, lang)}` : `${tr(UI.enter, lang)} ${e.name}`}</small>
+          </button>
+        </div>
+      </div>
+
+      <div className="gm-roster" role="radiogroup" aria-label={tr(UI.pick, lang)}>
+        {EGOS.map((g, i) => (
+          <button
+            key={g.id}
+            role="radio"
+            aria-checked={i === cur}
+            className={i === cur ? 'on' : ''}
+            style={{ ['--c' as string]: g.color }}
+            onClick={() => (i === cur ? start(i) : move(i))}
+            onMouseEnter={() => move(i)}
+            onFocus={() => move(i)}
+          >
+            {i === cur && <span className="gm-cursor mono">1P</span>}
+            <Bust id={g.id} />
+            <span className="nm">{g.name}</span>
+            <span className="mono num">{g.num}</span>
+          </button>
+        ))}
+      </div>
+      <p className="mono label gm-keys">{tr(UI.rotate, lang)}</p>
+    </section>
+  );
+}

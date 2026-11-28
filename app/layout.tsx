@@ -3,7 +3,7 @@ import '../styles/tokens.css';
 import '../styles/components.css';
 
 export const metadata: Metadata = {
-  title: 'Elpidio Marquez · UX Engineer',
+  title: 'Elpidio Márquez · Who am I today?',
   description: 'Turning complex problems into meaningful experiences',
 };
 

@@ -1,5 +1,6 @@
-import App from '@/components/App';
+import Game from '@/components/game/Game';
+import '../styles/game.css';
 
-export default function Home() {
-  return <App />;
+export default function Page() {
+  return <Game />;
 }
