@@ -1,26 +1,36 @@
 'use client';
-/* Arcade portfolio — screens, language, sound, routing.
-   #pixel #helix #cipher #elpidio open a room directly,
-   #recruiter opens the one-page recruiter view. */
-import React, { useCallback, useEffect, useState } from 'react';
+/* Portfolio shell — screens, language, sound, routing, focus.
+   Shareable links:
+     #helix #pixel #cipher #elpidio   a character's room
+     #recruiter                        one-page recruiter mode
+     #case-<id>                        a case study (e.g. #case-unapec)  */
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import AudioEngine from '@/lib/audio';
 import { playTrack } from '@/lib/game/music';
 import { ROOMS } from '@/lib/game/draw';
 import { EGOS, HELP, QUICK, UI, tr, type Item, type Lang, type Proj } from '@/data/game';
+import { caseById, CASE_UI } from '@/data/cases';
 import Select from './Select';
 import Room from './Room';
 import CloseUp from './CloseUp';
 import QuickView from './QuickView';
+import CaseStudy from './CaseStudy';
+import { NavCtx } from './nav';
 
-type Screen = 'select' | 'room' | 'quick';
+type Screen = 'select' | 'room' | 'quick' | 'case';
+const SKIP = { en: 'Skip to content', es: 'Saltar al contenido' };
 
 export default function Game() {
   const [lang, setLang] = useState<Lang>('en');
   const [sound, setSound] = useState(false);
   const [cur, setCur] = useState(0);
   const [screen, setScreen] = useState<Screen>('select');
+  const [caseId, setCaseId] = useState('');
   const [open, setOpen] = useState<Item | null>(null);
   const [fade, setFade] = useState(false);
+  const back = useRef(''); // where "Back" goes from a case study
+  const main = useRef<HTMLElement>(null);
+  const first = useRef(true);
   const ego = EGOS[cur];
 
   useEffect(() => {
@@ -30,6 +40,7 @@ export default function Game() {
       const h = location.hash.slice(1), i = EGOS.findIndex(e => e.id === h);
       setOpen(null);
       if (h === 'recruiter') setScreen('quick');
+      else if (h.startsWith('case-') && caseById(h.slice(5))) { setCaseId(h.slice(5)); setScreen('case'); }
       else if (i >= 0) { setCur(i); setScreen('room'); }
       else setScreen('select');
       window.scrollTo(0, 0);
@@ -39,19 +50,33 @@ export default function Game() {
     return () => window.removeEventListener('hashchange', route);
   }, []);
 
+  // move focus to the new screen so keyboard and screen-reader users land in the right place
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    if (screen === 'select' || screen === 'room') main.current?.focus({ preventScroll: true });
+  }, [screen, cur]);
+
   useEffect(() => { document.documentElement.lang = lang; try { localStorage.setItem('em-lang', lang); } catch {} }, [lang]);
   useEffect(() => { AudioEngine.setMuted(!sound); playTrack(sound && screen === 'room' ? ROOMS[ego.id].music : null); }, [sound, screen, ego.id]);
   useEffect(() => () => playTrack(null), []);
 
   const sfx = useCallback((k: 'hover' | 'click') => { if (k === 'hover') AudioEngine.hover(); else AudioEngine.click(); }, []);
-  const go = (hash: string) => {
-    setFade(true);
+  const go = useCallback((hash: string) => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setFade(!reduced);
     setTimeout(() => {
       if (!hash) { history.pushState(null, '', location.pathname + location.search); setScreen('select'); setOpen(null); window.scrollTo(0, 0); }
       else location.hash = hash;
       setFade(false);
-    }, 240);
-  };
+    }, reduced ? 0 : 200);
+  }, []);
+  const openCase = useCallback((id: string) => {
+    const h = location.hash.slice(1);
+    if (!h.startsWith('case-')) back.current = h;
+    setOpen(null);
+    go('case-' + id);
+  }, [go]);
+  const nav = useMemo(() => ({ openCase }), [openCase]);
   const close = useCallback(() => { AudioEngine.close(); setOpen(null); }, []);
   const step = useCallback((d: 1 | -1) => {
     setOpen(o => {
@@ -68,50 +93,57 @@ export default function Game() {
     ego.items.forEach(it => it.projects?.forEach(p => { if (!seen.has(p)) { seen.add(p); all.push(p); } }));
     return { id: 'log', label: { en: 'Everything', es: 'Todo' }, sub: UI.log, cap: UI.log, skin: 'board', x: 0, y: 0, w: 0, h: 0, projects: all };
   };
-  const contact = (): Item => ({ id: 'contact', label: { en: 'Postcard', es: 'Postal' }, sub: UI.contact, cap: UI.contact, skin: 'postcard', x: 0, y: 0, w: 0, h: 0 });
+  const contact = (): Item => ({ id: 'contact', label: { en: 'Contact', es: 'Contacto' }, sub: UI.contact, cap: UI.contact, skin: 'postcard', x: 0, y: 0, w: 0, h: 0 });
   const inRoom = open ? ego.items.some(x => x.id === open.id) : false;
+  const tint = screen === 'room' ? ego.id : screen === 'case' ? caseById(caseId)?.ego || 'case' : screen;
 
   return (
-    <div className={'gm' + (fade ? ' fading' : '')} data-room={screen === 'room' ? ego.id : screen} style={{ ['--ego' as string]: screen === 'quick' ? '#7a5cff' : ego.color }}>
-      <header className="gm-bar">
-        {screen === 'select' ? (
-          <a className="gm-mark" href="#">Elpidio Márquez</a>
-        ) : (
-          <button className="gm-back" onClick={() => go('')}><span aria-hidden>←</span> {screen === 'quick' ? tr(QUICK.play, lang) : tr(UI.back, lang)}</button>
-        )}
-        {screen === 'room' && (
-          <nav className="gm-rooms" aria-label={tr(HELP.rooms, lang)}>
-            <h1 className="sr-only">{tr(ego.room, lang)}</h1>
-            {EGOS.map(g => (
-              <button key={g.id} aria-current={g.id === ego.id ? 'page' : undefined} onClick={() => g.id !== ego.id && go(g.id)} style={{ ['--c' as string]: g.color }}>
-                <i aria-hidden /> {g.name}
-              </button>
-            ))}
-          </nav>
-        )}
-        <div className="gm-tools">
-          {screen === 'room' && <button onClick={() => setOpen(everything())}>{tr(UI.log, lang)}</button>}
-          {screen !== 'quick' && <button className="gm-rec" onClick={() => go('recruiter')}>{tr(QUICK.mode, lang)}</button>}
-          {screen !== 'quick' && <button onClick={() => setOpen(contact())}>{tr(UI.contact, lang)}</button>}
-          <div className="gm-lang" role="group" aria-label="Language">
-            <button aria-pressed={lang === 'en'} onClick={() => setLang('en')}>EN</button>
-            <button aria-pressed={lang === 'es'} onClick={() => setLang('es')}>ES</button>
+    <NavCtx.Provider value={nav}>
+      <div className={'gm' + (fade ? ' fading' : '')} data-room={tint} style={{ ['--ego' as string]: ego.color }}>
+        <a className="gm-skip" href="#main" onClick={e => { e.preventDefault(); main.current?.focus(); }}>{tr(SKIP, lang)}</a>
+        <header className="gm-bar">
+          {screen === 'select' ? (
+            <a className="gm-mark" href="#">Elpidio Márquez</a>
+          ) : (
+            <button className="gm-back" onClick={() => (screen === 'case' ? go(back.current) : go(''))}>
+              <span aria-hidden>←</span> {screen === 'quick' ? tr(QUICK.play, lang) : screen === 'case' ? tr(CASE_UI.back, lang) : tr(UI.back, lang)}
+            </button>
+          )}
+          {screen === 'room' && (
+            <nav className="gm-rooms" aria-label={tr(HELP.rooms, lang)}>
+              <h1 className="sr-only">{tr(ego.room, lang)}</h1>
+              {EGOS.map(g => (
+                <button key={g.id} aria-current={g.id === ego.id ? 'page' : undefined} onClick={() => g.id !== ego.id && go(g.id)} style={{ ['--c' as string]: g.color }}>
+                  <i aria-hidden /> {g.name}
+                </button>
+              ))}
+            </nav>
+          )}
+          <div className="gm-tools">
+            {screen === 'room' && <button onClick={() => setOpen(everything())}>{tr(UI.log, lang)}</button>}
+            {screen !== 'quick' && <button className="gm-rec" onClick={() => go('recruiter')}>{tr(QUICK.mode, lang)}</button>}
+            <button onClick={() => setOpen(contact())}>{tr(UI.contact, lang)}</button>
+            <div className="gm-lang" role="group" aria-label="Language / Idioma">
+              <button aria-pressed={lang === 'en'} onClick={() => setLang('en')} lang="en">EN</button>
+              <button aria-pressed={lang === 'es'} onClick={() => setLang('es')} lang="es">ES</button>
+            </div>
+            {(screen === 'room' || screen === 'select') && <button aria-pressed={sound} onClick={() => setSound(s => !s)}>{tr(UI.sound, lang)}: {tr(sound ? UI.on : UI.off, lang)}</button>}
           </div>
-          {screen !== 'quick' && <button aria-pressed={sound} onClick={() => setSound(s => !s)}>{tr(UI.sound, lang)}: {tr(sound ? UI.on : UI.off, lang)}</button>}
-        </div>
-      </header>
+        </header>
 
-      <main className="gm-main">
-        {screen === 'select' && <Select lang={lang} cur={cur} setCur={setCur} onEnter={i => go(EGOS[i].id)} onQuick={() => go('recruiter')} sfx={sfx} />}
-        {screen === 'room' && <Room key={ego.id} ego={ego} lang={lang} isOpen={!!open} onOpen={it => { AudioEngine.open(); setOpen(it); }} sfx={sfx} />}
-        {screen === 'quick' && <QuickView lang={lang} />}
-      </main>
+        <main className="gm-main" id="main" ref={main} tabIndex={-1}>
+          {screen === 'select' && <Select lang={lang} cur={cur} setCur={setCur} onEnter={i => go(EGOS[i].id)} onQuick={() => go('recruiter')} sfx={sfx} />}
+          {screen === 'room' && <Room key={ego.id} ego={ego} lang={lang} isOpen={!!open} onOpen={it => { AudioEngine.open(); setOpen(it); }} sfx={sfx} />}
+          {screen === 'quick' && <QuickView lang={lang} onCase={openCase} />}
+          {screen === 'case' && <CaseStudy key={caseId} id={caseId} lang={lang} onBack={() => go(back.current)} onCase={openCase} />}
+        </main>
 
-      <footer className="gm-foot">
-        <span>{tr(UI.footer, lang)}</span>
-      </footer>
+        <footer className="gm-foot">
+          <span>{tr(UI.footer, lang)}</span>
+        </footer>
 
-      {open && <CloseUp ego={ego} item={open} lang={lang} onClose={close} onStep={inRoom ? step : undefined} />}
-    </div>
+        {open && <CloseUp ego={ego} item={open} lang={lang} onClose={close} onStep={inRoom ? step : undefined} />}
+      </div>
+    </NavCtx.Provider>
   );
 }

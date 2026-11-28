@@ -5,10 +5,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { BADGE, HELP, RECIPE, SKILL_GROUPS, TICKET, UI, tr, type Ego, type Item, type Lang, type Proj } from '@/data/game';
 import Bust from './Bust';
+import Ending from './Ending';
+import { useNav } from './nav';
+import { CASE_UI } from '@/data/cases';
 
 type P = { ego: Ego; item: Item; lang: Lang };
 
 function Detail({ p, lang, mono }: { p: Proj; lang: Lang; mono?: boolean }) {
+  const { openCase } = useNav();
   return (
     <div className={'gm-detail' + (mono ? ' mono' : '')}>
       <div className="gm-dh">
@@ -19,6 +23,7 @@ function Detail({ p, lang, mono }: { p: Proj; lang: Lang; mono?: boolean }) {
       <p>{tr(p.d, lang)}</p>
       {p.m && <dl className="gm-metrics">{p.m.map(([k, v], i) => <div key={i}><dt>{v}</dt><dd>{tr(k, lang)}</dd></div>)}</dl>}
       <ul className="gm-tags">{p.tags.map(t => <li key={t}>{t}</li>)}</ul>
+      {p.caseId && <button className="gm-case-btn" onClick={() => openCase(p.caseId!)}>{tr(CASE_UI.read, lang)} →</button>}
       {p.links && <p className="gm-links">{p.links.map(([k, u], i) => <a key={i} href={u} target={u.startsWith('/') ? undefined : '_blank'} rel="noopener noreferrer">{tr(k, lang)} ↗</a>)}</p>}
     </div>
   );
@@ -105,7 +110,7 @@ function IdCard({ ego, lang }: P) {
           <div className="gm-id-pic"><Bust id={ego.id} crop="full" /></div>
           <div>
             <h3 className="serif"><em>{ego.name}</em></h3>
-            <p className="mono">{tr(ego.role, lang)}</p>
+            <p className="mono">{tr(ego.dimension, lang)}</p>
             <dl>
               <div><dt>{tr(UI.born, lang)}</dt><dd>República Dominicana</dd></div>
               <div><dt>{tr(UI.lives, lang)}</dt><dd>Florida, USA</dd></div>
@@ -125,29 +130,6 @@ function IdCard({ ego, lang }: P) {
         <h4 className="mono label">{tr(UI.abilities, lang)}</h4>
         <ul className="gm-tags">{ego.skills.map(s => <li key={s}>{s}</li>)}</ul>
         <div className="gm-special"><b className="serif"><em>{tr(ego.special[0], lang)}</em></b><span>{tr(ego.special[1], lang)}</span></div>
-      </div>
-    </div>
-  );
-}
-
-export function Postcard({ lang, ego }: { lang: Lang; ego: Ego }) {
-  return (
-    <div className="gm-post">
-      <div className="gm-post-front">
-        <span className="serif"><em>{tr(UI.postFrom, lang)}</em></span>
-        <i className="sun" /><i className="palm" /><i className="sea" />
-      </div>
-      <div className="gm-post-back">
-        <div className="gm-post-msg">
-          <p>{tr(UI.postHi, lang)}</p>
-          <p className="sig">{tr(UI.postSign, lang)}</p>
-        </div>
-        <div className="gm-post-addr">
-          <div className="stamp" aria-hidden><div className="gm-stamp-pic"><Bust id={ego.id} /></div><span className="mono">FL · RD</span></div>
-          <a href="mailto:elpidiomarquez0417@gmail.com">elpidiomarquez0417@gmail.com</a>
-          <a href="https://www.linkedin.com/in/elpidio-guillermo-marquez-166bb3241/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a href="https://github.com/ElpidioG" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        </div>
       </div>
     </div>
   );
@@ -207,7 +189,7 @@ export default function CloseUp({ ego, item, lang, onClose, onStep }: P & { onCl
   const body = (() => {
     switch (item.skin) {
       case 'id': return <IdCard {...props} />;
-      case 'postcard': return <Postcard lang={lang} ego={ego} />;
+      case 'postcard': return <Ending lang={lang} compact />;
       case 'board': return <Board {...props} />;
       case 'terminal': return <Terminal {...props} />;
       case 'polaroids': return <Polaroids {...props} />;
