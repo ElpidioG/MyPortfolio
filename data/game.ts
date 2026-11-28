@@ -130,12 +130,13 @@ export const CASES: Proj[] = [
     links: [['Repo', GH + 'MyPortfolio']],
   },
   {
-    t: 'NetAPEC · UNAPEC thesis', y: '2026', caseId: 'unapec', tags: ['React Native', 'Node.js', 'Express', 'PostgreSQL', 'Azure', 'UML'],
+    t: 'NetAPEC · UNAPEC thesis', y: '2026', caseId: 'unapec', tags: ['Node.js', 'Express', 'PostgreSQL', 'JWT', 'Jest', 'React Native'],
     d: {
-      en: 'My Software Engineering capstone, co-authored with two classmates: the analysis and design of a networking app for UNAPEC students, alumni and teachers. 14 functional and 17 non-functional requirements, a star-schema data warehouse (6 facts, 9 dimensions), seven REST API services and a three-layer cloud architecture. Design phase only, not implemented.',
-      es: 'Mi tesis de Ingeniería de Software, en coautoría con dos compañeros: el análisis y diseño de una app de networking para estudiantes, egresados y docentes de UNAPEC. 14 requisitos funcionales y 17 no funcionales, un data warehouse en estrella (6 hechos, 9 dimensiones), siete servicios de API REST y una arquitectura en la nube de tres capas. Solo fase de diseño, no implementado.',
+      en: 'My Software Engineering capstone, co-authored with two classmates: the analysis and design of a networking app for UNAPEC students, alumni and teachers (14 + 17 requirements, a star-schema data warehouse, seven REST services, three-layer cloud architecture). After graduating I built the first two services, authentication and profiles, in Node.js and PostgreSQL with 33 tests and CI.',
+      es: 'Mi tesis de Ingeniería de Software, en coautoría con dos compañeros: el análisis y diseño de una app de networking para estudiantes, egresados y docentes de UNAPEC (14 + 17 requisitos, data warehouse en estrella, siete servicios REST, arquitectura de tres capas). Después de graduarme construí los dos primeros servicios, autenticación y perfiles, en Node.js y PostgreSQL con 33 pruebas y CI.',
     },
-    m: [[{ en: 'Requirements', es: 'Requisitos' }, '14 + 17'], [{ en: 'API services', es: 'Servicios API' }, '7'], [{ en: 'Survey responses', es: 'Respuestas' }, '199']],
+    links: [['Repo', GH + 'netapec-api']],
+    m: [[{ en: 'Services built', es: 'Servicios construidos' }, '2 / 7'], [{ en: 'Tests', es: 'Pruebas' }, '33'], [{ en: 'Requirements', es: 'Requisitos' }, '14 + 17']],
   },
   {
     t: 'Bleu', y: '2023', caseId: 'bleu', tags: ['Figma', 'Interviews', 'UML', 'Wireflows'],
@@ -468,7 +469,7 @@ export const QUICK = {
   },
   facts: [
     { k: '3.90', v: { en: 'GPA, B.S. Software Engineering, Universidad APEC, April 2026', es: 'GPA, Ingeniería de Software, Universidad APEC, abril 2026' } },
-    { k: '3', v: { en: 'featured engineering projects: two full-stack apps and a capstone system design', es: 'proyectos de ingeniería destacados: dos apps full-stack y el diseño de sistema de la tesis' } },
+    { k: '63', v: { en: 'automated API tests in CI across CrudCXC (30) and the NetAPEC API (33)', es: 'pruebas automáticas de API en CI entre CrudCXC (30) y la API de NetAPEC (33)' } },
     { k: '67', v: { en: 'REST endpoints documented across Buy&Go (team) and CrudCXC (solo)', es: 'endpoints REST documentados entre Buy&Go (equipo) y CrudCXC (solo)' } },
     { k: '13', v: { en: 'relational tables designed with foreign keys across the same two apps', es: 'tablas relacionales diseñadas con llaves foráneas en esas dos apps' } },
   ],

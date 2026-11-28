@@ -77,16 +77,16 @@ export const CASES_FULL: Case[] = [
      high-level design. It is a design, not a built system. */
   {
     id: 'unapec', ego: 'pixel', title: 'NetAPEC · UNAPEC', year: '2026',
-    kicker: { en: 'Capstone thesis · analysis & system design · mobile + REST API', es: 'Tesis de grado · análisis y diseño de sistemas · móvil + API REST' },
+    kicker: { en: 'Capstone thesis · system design + Node.js / PostgreSQL API', es: 'Tesis de grado · diseño de sistemas + API en Node.js / PostgreSQL' },
     summary: {
       en: 'My Software Engineering capstone: the analysis and design of NetAPEC, a networking app for UNAPEC’s engineering faculty that connects students, alumni and teachers for jobs, mentoring, events and messaging. Requirements, data model, data warehouse, REST API services and a three-layer cloud architecture.',
       es: 'Mi tesis de Ingeniería de Software: el análisis y diseño de NetAPEC, una app de networking para la facultad de ingeniería de UNAPEC que conecta estudiantes, egresados y docentes para empleos, mentorías, eventos y mensajería. Requisitos, modelo de datos, data warehouse, servicios de API REST y una arquitectura en la nube de tres capas.',
     },
     role: { en: 'Co-author · system analysis and design', es: 'Coautor · análisis y diseño del sistema' },
     team: { en: 'Thesis team of three: Christina Santana, Félix Guzmán and me. We worked on every deliverable together.', es: 'Equipo de tesis de tres: Christina Santana, Félix Guzmán y yo. Trabajamos juntos en cada entregable.' },
-    status: { en: 'Analysis and design phases complete. Not implemented.', es: 'Fases de análisis y diseño completas. No implementado.' },
-    stack: ['React Native', 'Node.js', 'Express', 'REST', 'PostgreSQL', 'Firebase Cloud Messaging', 'Azure App Service', 'Azure Database', 'Swagger', 'Postman', 'UML', 'Figma'],
-    links: [],
+    status: { en: 'Designed in full; authentication and profiles services built and tested. The other five services are not built yet.', es: 'Diseñado completo; servicios de autenticación y perfiles construidos y probados. Los otros cinco servicios aún no están construidos.' },
+    stack: ['Node.js', 'Express', 'PostgreSQL', 'JWT', 'bcrypt', 'zod', 'Jest', 'Supertest', 'GitHub Actions', 'OpenAPI / Swagger', 'React Native', 'Firebase Cloud Messaging', 'Azure', 'UML', 'Figma'],
+    links: [['Repo', GH + 'netapec-api']],
     problem: {
       en: 'UNAPEC engineering students had no institutional channel to reach alumni, mentors and job openings, and the university had no structured data on how its graduates find work. The thesis scopes the analysis and design of a mobile networking platform that closes both gaps.',
       es: 'Los estudiantes de ingeniería de UNAPEC no tenían un canal institucional para llegar a egresados, mentores y vacantes, y la universidad no tenía datos estructurados de cómo sus egresados consiguen empleo. La tesis abarca el análisis y diseño de una plataforma móvil de networking que cierra ambas brechas.',
@@ -108,6 +108,7 @@ export const CASES_FULL: Case[] = [
       { en: 'Co-wrote the specification: 14 functional requirements, 17 non-functional requirements (for example, responses under 3 seconds) and 15 use cases across four actors.', es: 'Coescribí la especificación: 14 requisitos funcionales, 17 no funcionales (por ejemplo, respuestas en menos de 3 segundos) y 15 casos de uso con cuatro actores.' },
       { en: 'Co-designed the data layer: ER and class diagrams, the data dictionary and a star-schema data warehouse with 6 fact tables and 9 dimensions, fed by an ETL process.', es: 'Codiseñé la capa de datos: diagramas ER y de clases, el diccionario de datos y un data warehouse en estrella con 6 tablas de hechos y 9 dimensiones, alimentado por un proceso ETL.' },
       { en: 'Co-designed the REST API (seven services) and the three-layer cloud architecture, plus sequence diagrams and high-fidelity mobile mockups in Figma.', es: 'Codiseñé la API REST (siete servicios) y la arquitectura en la nube de tres capas, además de diagramas de secuencia y mockups móviles de alta fidelidad en Figma.' },
+      { en: 'After graduating, built the first two services myself: authentication and profiles in Node.js, Express and PostgreSQL, following the thesis data dictionary, with 33 integration tests and CI.', es: 'Después de graduarme construí yo mismo los dos primeros servicios: autenticación y perfiles en Node.js, Express y PostgreSQL, siguiendo el diccionario de datos de la tesis, con 33 pruebas de integración y CI.' },
     ],
     solution: [
       { en: 'Four roles: students, alumni, teachers and administrators. Administrators enable accounts through the institutional email; teachers and alumni publish jobs and mentoring; students apply.', es: 'Cuatro roles: estudiantes, egresados, docentes y administradores. Los administradores habilitan cuentas con el correo institucional; docentes y egresados publican vacantes y mentorías; los estudiantes aplican.' },
@@ -154,16 +155,19 @@ export const CASES_FULL: Case[] = [
       metrics: [
         { v: '14 / 17', k: { en: 'Functional / non-functional requirements', es: 'Requisitos funcionales / no funcionales' } },
         { v: '15', k: { en: 'Use cases, 4 actors', es: 'Casos de uso, 4 actores' } },
-        { v: '7', k: { en: 'REST API services designed', es: 'Servicios de API REST diseñados' } },
+        { v: '2 / 7', k: { en: 'API services built / designed', es: 'Servicios de API construidos / diseñados' } },
+        { v: '33', k: { en: 'Integration tests in CI', es: 'Pruebas de integración en CI' } },
         { v: '199', k: { en: 'Survey responses', es: 'Respuestas de encuestas' }, note: { en: '164 students, 24 alumni, 8 teachers, 3 staff', es: '164 estudiantes, 24 egresados, 8 docentes, 3 administrativos' } },
       ],
       points: [
         { en: 'Delivered: vision and scope, SRS, data dictionary, ER and class diagrams, data warehouse schema, use-case and sequence diagrams, cloud and API architecture, and high-fidelity mobile mockups.', es: 'Entregado: visión y alcance, SRS, diccionario de datos, diagramas ER y de clases, esquema del data warehouse, diagramas de casos de uso y de secuencia, arquitectura en la nube y de la API, y mockups móviles de alta fidelidad.' },
-        { en: 'The thesis covers analysis and design only; no code was built as part of it.', es: 'La tesis cubre solo análisis y diseño; no se construyó código como parte de ella.' },
+        { en: 'The thesis covered analysis and design only. The built slice (netapec-api) implements RF-01, RF-02, RF-03, RF-06 and use cases CUS-03 and CUS-04: admin-enabled accounts with institutional email, one-time activation, bcrypt passwords, JWT login, role checks, profile editing and member search.', es: 'La tesis cubrió solo análisis y diseño. La parte construida (netapec-api) implementa RF-01, RF-02, RF-03, RF-06 y los casos CUS-03 y CUS-04: cuentas habilitadas por un admin con correo institucional, activación de un solo uso, contraseñas con bcrypt, login con JWT, control de roles, edición de perfil y búsqueda de miembros.' },
+        { en: '33 integration tests (Jest + Supertest) run against a real PostgreSQL database on every push with GitHub Actions. Personal data (national ID, phone, address, birth date) is visible only to the owner and admins.', es: '33 pruebas de integración (Jest + Supertest) corren contra PostgreSQL real en cada push con GitHub Actions. Los datos personales (cédula, teléfono, dirección, fecha de nacimiento) solo los ven el dueño y los admins.' },
       ],
     },
     next: [
-      { en: 'Build the authentication and profiles services first, with the Swagger contract as the spec.', es: 'Construir primero los servicios de autenticación y perfiles, con el contrato de Swagger como especificación.' },
+      { en: 'Build the networking service next (connection requests, accept, contacts) on the same auth and schema.', es: 'Construir después el servicio de networking (solicitudes de conexión, aceptar, contactos) sobre la misma autenticación y esquema.' },
+      { en: 'Send activation links by email and deploy the API to Azure App Service, as the design specifies.', es: 'Enviar los enlaces de activación por correo y desplegar la API en Azure App Service, como indica el diseño.' },
       { en: 'Add data types and indexes to the warehouse design, then prototype the ETL.', es: 'Agregar tipos de datos e índices al diseño del warehouse y luego prototipar el ETL.' },
     ],
     shots: [
@@ -407,7 +411,7 @@ Authorization: Bearer <user token>
     kicker: { en: 'Full-stack accounts receivable · React + Node.js + MySQL', es: 'Cuentas por cobrar full-stack · React + Node.js + MySQL' },
     summary: { en: 'An accounts-receivable system: customers with credit limits, document types tied to ledger accounts, invoices and payments that move customer balances, accounting entries, two user roles, and PDF/Excel exports.', es: 'Un sistema de cuentas por cobrar: clientes con límite de crédito, tipos de documento ligados a cuentas contables, facturas y pagos que mueven el balance del cliente, asientos contables, dos roles de usuario y exportes a PDF/Excel.' },
     role: { en: 'Solo developer: database, API and client', es: 'Desarrollador único: base de datos, API y cliente' },
-    stack: ['React 18', 'React Router 6', 'axios', 'jsPDF', 'SheetJS', 'Node.js', 'Express', 'MySQL (mysql2)', 'bcrypt', 'JWT'],
+    stack: ['React 18', 'React Router 6', 'axios', 'jsPDF', 'SheetJS', 'Node.js', 'Express', 'MySQL (mysql2)', 'bcrypt', 'JWT', 'Jest', 'Supertest', 'GitHub Actions'],
     links: [['Repo', GH + 'CrudCXC']],
     problem: { en: 'A business that sells on credit needs to know, at any moment, what each customer owes: every invoice must raise the balance, every payment lower it, each document must map to a ledger account, and staff need reports they can hand to accounting.', es: 'Un negocio que vende a crédito necesita saber en todo momento cuánto debe cada cliente: cada factura sube el balance, cada pago lo baja, cada documento corresponde a una cuenta contable, y el personal necesita reportes para contabilidad.' },
     objectives: [
@@ -521,6 +525,7 @@ Authorization: Bearer <user token>
       ],
       points: [
         { en: 'A complete accounts-receivable flow, from customer to invoice, payment, balance and report.', es: 'Un flujo completo de cuentas por cobrar: cliente, factura, pago, balance y reporte.' },
+        { en: '30 API tests (Jest + Supertest) with GitHub Actions CI, added later. Writing them surfaced three bugs I fixed: a failed login logged the password, a rejected transaction left an orphan row, and the client redirected to itself in a loop.', es: '30 pruebas de API (Jest + Supertest) con CI en GitHub Actions, agregadas después. Escribirlas sacó tres bugs que corregí: un login fallido registraba la contraseña, una transacción rechazada dejaba una fila huérfana y el cliente se redirigía a sí mismo en bucle.' },
       ],
     },
     next: [
