@@ -109,7 +109,6 @@ export default function Game() {
 
       <footer className="gm-foot">
         <span>{tr(UI.footer, lang)}</span>
-        <a href="/classic" className="mono">{tr(UI.classic, lang)} →</a>
       </footer>
 
       {open && <CloseUp ego={ego} item={open} lang={lang} onClose={close} onStep={inRoom ? step : undefined} />}
