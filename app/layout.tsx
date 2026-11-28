@@ -5,10 +5,10 @@ import '../styles/components.css';
 export const metadata: Metadata = {
   metadataBase: new URL('https://elpidiomarquez.com'),
   title: 'Elpidio Márquez · Software Engineer',
-  description: 'Software engineer with 3+ years building production banking software: full-stack, APIs, databases and UX. Growing specialization in AI and computational biology.',
+  description: 'Software engineer, B.S. 2026 (GPA 3.90), with nearly 3 years of production experience at a bank: full-stack, APIs, databases and UX. Based in Miami, open to entry-level roles and internships; growing specialization in AI and computational biology.',
   openGraph: {
     title: 'Elpidio Márquez · Software Engineer',
-    description: 'Production banking software, full-stack case studies and a growing specialization in AI and computational biology, told through four characters.',
+    description: 'Recent software engineering graduate with production banking experience, full-stack case studies and a growing specialization in AI and computational biology, told through four characters.',
     url: 'https://elpidiomarquez.com',
     siteName: 'Elpidio Márquez',
     type: 'website',

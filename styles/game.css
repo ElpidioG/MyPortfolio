@@ -948,3 +948,5 @@ html[data-motion="reduced"] .rv { opacity: 1; transform: none; }
 .gm[data-room="quick"] .qv > section, .gm[data-room="quick"] .qv-stack > section, .gm[data-room="quick"] .gm-bar { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .gm[data-room="quick"] .qv-list > li { animation: none; }
 .cs-pending { padding: 10px 12px; border: 2px dashed var(--hi); border-radius: 6px; font-size: 14.5px; color: var(--hi); }
+
+.gm-ts-sub, .gm-ts-sub2 { max-width: 64ch; }
