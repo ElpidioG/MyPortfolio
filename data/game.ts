@@ -218,7 +218,7 @@ export const BIO: Proj[][] = [
 ];
 
 export const JOURNEY: Proj[] = [
-  { t: { en: "Master's in Bioinformatics", es: 'Maestría en Bioinformática' }, y: 'Universidad de la Rioja · España', badge: 'soon', tags: ['Genomics', 'Biological data', 'AI for health'],
+  { t: { en: "Master's in Bioinformatics", es: 'Maestría en Bioinformática' }, y: 'UNIR · España', badge: 'soon', tags: ['Genomics', 'Biological data', 'AI for health'],
     d: { en: 'The main quest, starting February 2027: computational biology, genomics and AI for health.', es: 'La misión principal, empieza en febrero de 2027: biología computacional, genómica e IA para la salud.' } },
   { t: 'Bioinformatics Journey', y: 'UCSD', badge: 'wip', caseId: 'biolab', tags: ['Python', 'pytest', 'GitHub Actions'],
     d: { en: 'UCSD Bioinformatics Specialization, Course 1: pattern count, pattern matching, reverse complement and frequent words, with 32 pytest tests running in GitHub Actions.', es: 'Especialización de UCSD, Curso 1: conteo y búsqueda de patrones, complemento reverso y palabras frecuentes, con 32 pruebas de pytest corriendo en GitHub Actions.' },
@@ -262,7 +262,7 @@ export const SAVES: Proj[] = [
     d: { en: 'The foundation: software engineering, algorithms, databases and systems.', es: 'La base: ingeniería de software, algoritmos, bases de datos y sistemas.' } },
   { t: { en: 'Python + bioinformatics', es: 'Python + bioinformática' }, y: 'GitHub', badge: 'wip', tags: ['Python', 'pytest', 'CI'],
     d: { en: 'Genome algorithms with 32 tests in CI, 11 freeCodeCamp Python exercises done, and a 9-project roadmap next.', es: 'Algoritmos de genoma con 32 pruebas en CI, 11 ejercicios de Python en freeCodeCamp, y una ruta de 9 proyectos después.' } },
-  { t: { en: "Master's in Bioinformatics", es: 'Maestría en Bioinformática' }, y: 'Universidad de la Rioja', badge: 'soon', tags: ['Health AI'],
+  { t: { en: "Master's in Bioinformatics", es: 'Maestría en Bioinformática' }, y: 'UNIR', badge: 'soon', tags: ['Health AI'],
     d: { en: 'Next stop: computational biology and AI for health.', es: 'Próxima parada: biología computacional e IA para la salud.' } },
   { t: { en: 'Banco Popular Dominicano', es: 'Banco Popular Dominicano' }, y: { en: 'Dec 2023 – now', es: 'Dic 2023 – hoy' }, badge: 'done', tags: ['Digital banking', 'Web + mobile'],
     d: { en: 'UX Designer, Assistant Manager. Co-launched the DR’s first free instant payment rail, now 100K transactions a month.', es: 'UX Designer, Gerente Asistente. Co-lancé el primer sistema de pagos instantáneos gratuito de RD, hoy 100K transacciones al mes.' } },
@@ -493,7 +493,7 @@ export const QUICK = {
       ] },
   ],
   school: [
-    { t: { en: "Master's degree, Bioinformatics", es: 'Maestría en Bioinformática' }, where: { en: 'Universidad de la Rioja · Spain', es: 'Universidad de la Rioja · España' }, when: { en: 'Feb 2027 – Mar 2028', es: 'Feb 2027 – Mar 2028' } },
+    { t: { en: "Master's degree, Bioinformatics", es: 'Maestría en Bioinformática' }, where: { en: 'Universidad Internacional de La Rioja (UNIR) · Spain', es: 'Universidad Internacional de La Rioja (UNIR) · España' }, when: { en: 'Feb 2027 – Mar 2028', es: 'Feb 2027 – Mar 2028' } },
     { t: { en: 'B.S. Software Engineering · GPA 3.90 / 4.00', es: 'Ingeniería de Software · GPA 3.90 / 4.00' }, where: { en: 'Universidad APEC · Santo Domingo', es: 'Universidad APEC · Santo Domingo' }, when: { en: 'Apr 2026', es: 'Abr 2026' } },
     { t: { en: 'Technical High School Diploma, Development and Administration of Computer Applications · 98.72 / 100', es: 'Bachillerato Técnico en Desarrollo y Administración de Aplicaciones Informáticas · 98.72 / 100' }, where: { en: 'Colegio APEC Fernando Arturo de Meriño', es: 'Colegio APEC Fernando Arturo de Meriño' }, when: { en: 'Jun 2022', es: 'Jun 2022' } },
   ],
