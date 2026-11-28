@@ -950,3 +950,15 @@ html[data-motion="reduced"] .rv { opacity: 1; transform: none; }
 .cs-pending { padding: 10px 12px; border: 2px dashed var(--hi); border-radius: 6px; font-size: 14.5px; color: var(--hi); }
 
 .gm-ts-sub, .gm-ts-sub2 { max-width: 64ch; }
+
+/* v23: recruiter order = summary, skills, projects, education, experience */
+.qv-skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 0 26px; }
+.qv-skills .qv-skill ul { align-content: start; }
+.qv-skills .qv-skill { grid-template-columns: 9.5em minmax(0, 1fr); }
+.qv-also { margin-top: 10px; font-size: 13.5px; opacity: .85; }
+.qv-exp { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 0 26px; }
+@media (max-width: 700px) { .qv-skills .qv-skill { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+/* narrow phones: the cast row wraps instead of widening the title column */
+.gm-ts { grid-template-columns: minmax(0, 1fr); }
+.gm-ts-title { min-width: 0; }
+.gm-ts-cast { flex-wrap: wrap; justify-content: center; max-width: 100%; }
