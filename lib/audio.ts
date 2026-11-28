@@ -44,6 +44,7 @@ const AudioEngine = (() => {
 
   return {
     tick: () => play({ freq: 1800, type: "sine", vol: 0.15, release: 0.04 }),
+    step: () => play({ freq: 150 + Math.random() * 40, type: "triangle", vol: 0.05, release: 0.035 }),
     hover: () => play({ freq: 1200, type: "triangle", vol: 0.08, release: 0.05 }),
     click: () => {
       play({ freq: 220, type: "sine", vol: 0.3, release: 0.08 });
