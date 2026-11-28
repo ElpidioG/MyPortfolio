@@ -5,8 +5,10 @@ import React, { useState } from 'react';
 import { tr, type Lang } from '@/data/game';
 import { CONTACT, END } from '@/data/profile';
 import ContactForm from './ContactForm';
+import { useNav } from './nav';
 
 export default function Ending({ lang, compact }: { lang: Lang; compact?: boolean }) {
+  const { player } = useNav();
   const [copied, setCopied] = useState(false);
   const [open, setOpen] = useState<'form' | 'contact' | null>(null);
   const toggle = (k: 'form' | 'contact') => setOpen(v => (v === k ? null : k));
@@ -15,7 +17,7 @@ export default function Ending({ lang, compact }: { lang: Lang; compact?: boolea
   };
   return (
     <section className={'gm-end' + (compact ? ' compact' : '')} aria-labelledby="gm-end-t">
-      <p className="gm-end-k">{tr(END.kicker, lang)}</p>
+      <p className="gm-end-k">{tr(END.kicker, lang)}{player ? ` · ${player}` : ''}</p>
       <h2 id="gm-end-t">{tr(END.title, lang)}</h2>
       <p className="gm-end-q">{tr(END.question, lang)}</p>
       <ol className="gm-end-menu">

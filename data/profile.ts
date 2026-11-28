@@ -58,3 +58,28 @@ export const FORM = {
   error: { en: 'Couldn’t send it. Try again, or email me directly:', es: 'No se pudo enviar. Intenta de nuevo, o escríbeme directo:' },
   subject: { en: 'Let’s work together ·', es: 'Trabajemos juntos ·' },
 };
+
+export const START = {
+  kicker: { en: 'A portfolio in four characters', es: 'Un portafolio en cuatro personajes' },
+  sub: { en: 'Software engineer · moving into AI health tech & bioinformatics', es: 'Ingeniero de software · rumbo a IA en salud y bioinformática' },
+  newGame: { en: 'New game', es: 'Nueva partida' },
+  cont: { en: 'Continue', es: 'Continuar' },
+  label: { en: 'Enter your player name', es: 'Escribe tu nombre de jugador' },
+  placeholder: { en: 'YOUR NAME', es: 'TU NOMBRE' },
+  hint: { en: 'Letters and numbers, up to 12', es: 'Letras y números, hasta 12' },
+  go: { en: 'Start game', es: 'Empezar' },
+  guest: { en: 'Play as guest', es: 'Jugar como invitado' },
+  recTitle: { en: 'Recruiter mode', es: 'Modo reclutador' },
+  recBody: { en: 'No game, no clicks to hunt for. Everything on one page in about 30 seconds:', es: 'Sin juego y sin buscar nada. Todo en una página, en unos 30 segundos:' },
+  recList: [
+    { en: 'Summary and key numbers', es: 'Resumen y números clave' },
+    { en: 'Experience, education and skills', es: 'Experiencia, educación y habilidades' },
+    { en: 'Case studies and projects', es: 'Casos de estudio y proyectos' },
+    { en: 'Resume and contact', es: 'CV y contacto' },
+  ],
+  recGo: { en: 'Open recruiter mode', es: 'Abrir modo reclutador' },
+  resume: { en: 'Download resume', es: 'Descargar CV' },
+  foot: { en: 'Your name stays in this browser. Nothing is sent anywhere.', es: 'Tu nombre se queda en este navegador. No se envía a ningún lado.' },
+  guestName: { en: 'GUEST', es: 'INVITADO' },
+  hi: { en: 'Welcome', es: 'Bienvenido' },
+};
