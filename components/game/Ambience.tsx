@@ -1,9 +1,9 @@
 'use client';
 /* The living backdrop for the menus (title, select, recruiter, case studies):
-   pixel dust that drifts and twinkles, shies away from the cursor and leaves a
-   short sparkle trail, bursts on click, an occasional shooting star, a slow
+   pixel dust that drifts and twinkles, shies away from the cursor, bursts on click, an occasional shooting star, a slow
    aurora wash and a drifting pixel skyline. Everything is off with reduced motion. */
 import React, { useEffect, useRef } from 'react';
+import { useStill } from '@/lib/game/motion';
 
 type Mote = { x: number; y: number; vx: number; vy: number; s: number; c: string; a: number; ph: number; life?: number; max?: number; g?: number };
 const COLORS = ['#ffffff', '#c9b6ff', '#ffe45c', '#7dff8a', '#ff9ad5'];
@@ -12,16 +12,17 @@ export default function Ambience({ level, sky }: { level: number; sky: boolean }
   const cv = useRef<HTMLCanvasElement>(null);
   const lvl = useRef(level);
   lvl.current = level;
+  const still = useStill();
 
   useEffect(() => {
     const c = cv.current;
-    if (!c || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!c) return;
+    if (still) { c.getContext('2d')?.clearRect(0, 0, c.width, c.height); return; }
     const x = c.getContext('2d')!;
-    const fine = window.matchMedia('(pointer: fine)').matches;
     let W = 0, H = 0, raf = 0, last = performance.now(), nextStar = last + 4000 + Math.random() * 6000;
     const motes: Mote[] = [], sparks: Mote[] = [];
     const star = { on: false, x: 0, y: 0, vx: 0, vy: 0, t: 0 };
-    const mouse = { x: -999, y: -999, t: 0 };
+    const mouse = { x: -999, y: -999 };
 
     const spawn = (anywhere: boolean): Mote => ({
       x: Math.random() * W, y: anywhere ? Math.random() * H : H + 8,
@@ -45,12 +46,6 @@ export default function Ambience({ level, sky }: { level: number; sky: boolean }
     };
     const onMove = (e: PointerEvent) => {
       mouse.x = e.clientX; mouse.y = e.clientY;
-      const now = performance.now();
-      if (fine && now - mouse.t > 40 && lvl.current > 0) {
-        mouse.t = now;
-        sparks.push({ x: e.clientX + (Math.random() - 0.5) * 6, y: e.clientY + (Math.random() - 0.5) * 6, vx: (Math.random() - 0.5) * 0.4,
-          vy: 0.2 + Math.random() * 0.3, s: 2, c: Math.random() < 0.5 ? '#ffe45c' : '#c9b6ff', a: 0.9, ph: 0, life: 0, max: 420, g: 0 });
-      }
     };
     const onDown = (e: PointerEvent) => { if (lvl.current > 0) burst(e.clientX, e.clientY, 14, 2.2); };
     const onLeave = () => { mouse.x = mouse.y = -999; };
@@ -117,7 +112,7 @@ export default function Ambience({ level, sky }: { level: number; sky: boolean }
       document.removeEventListener('pointerleave', onLeave);
       document.removeEventListener('visibilitychange', vis);
     };
-  }, []);
+  }, [still]);
 
   return (
     <div className="gm-amb" aria-hidden>

@@ -19,7 +19,9 @@ import CaseStudy from './CaseStudy';
 import { NavCtx } from './nav';
 import Start, { cleanName } from './Start';
 import Ambience, { PixelWipe } from './Ambience';
+import CursorTrail from './CursorTrail';
 import { useMagnet } from '@/lib/game/alive';
+import { initMotion, isStill, setStill, useStill } from '@/lib/game/motion';
 
 type Screen = 'start' | 'select' | 'room' | 'quick' | 'case';
 const SKIP = { en: 'Skip to content', es: 'Saltar al contenido' };
@@ -27,6 +29,16 @@ const SKIP = { en: 'Skip to content', es: 'Saltar al contenido' };
 export default function Game() {
   const [lang, setLang] = useState<Lang>('en');
   const [sound, setSound] = useState(true);
+  const still = useStill();
+  // the top bar can wrap to two lines; screens size themselves from its real height
+  const bar = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = bar.current;
+    if (!el || !('ResizeObserver' in window)) return;
+    const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--bar-h', `${el.offsetHeight + 16}px`));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const [cur, setCur] = useState(0);
   const [screen, setScreen] = useState<Screen>('start');
   const [player, setPlayer] = useState('');
@@ -40,6 +52,7 @@ export default function Game() {
 
   useEffect(() => {
     AudioEngine.setMuted(true);
+    initMotion();
     try { const l = localStorage.getItem('em-lang'); if (l === 'es' || l === 'en') setLang(l); setPlayer(cleanName(localStorage.getItem('em-player') || '')); if (localStorage.getItem('em-sound') === 'off') setSound(false); } catch {}
     const route = () => {
       const h = location.hash.slice(1), i = EGOS.findIndex(e => e.id === h);
@@ -63,7 +76,7 @@ export default function Game() {
   }, [screen, cur]);
 
   useEffect(() => { document.documentElement.lang = lang; try { localStorage.setItem('em-lang', lang); } catch {} }, [lang]);
-  useEffect(() => { AudioEngine.setMuted(!sound); playTheme(sound && (screen === 'room' || screen === 'select') ? (ego.id as ThemeId) : null); }, [sound, screen, ego.id]);
+  useEffect(() => { AudioEngine.setMuted(!sound); playTheme(!sound ? null : screen === 'start' ? 'home' : screen === 'room' || screen === 'select' ? (ego.id as ThemeId) : null); }, [sound, screen, ego.id]);
   useEffect(() => () => playTheme(null), []);
   // Browsers only allow audio after a user gesture: resume on the first click, tap or key.
   useEffect(() => {
@@ -74,7 +87,7 @@ export default function Game() {
 
   const sfx = useCallback((k: 'hover' | 'click') => { if (k === 'hover') AudioEngine.hover(); else AudioEngine.click(); }, []);
   const go = useCallback((hash: string) => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = isStill();
     setFade(!reduced);
     setTimeout(() => {
       if (!hash) { history.pushState(null, '', location.pathname + location.search); setScreen('start'); setOpen(null); window.scrollTo(0, 0); }
@@ -122,8 +135,9 @@ export default function Game() {
           <Ambience level={screen === 'start' ? 1 : screen === 'select' ? 0.3 : 0.45} sky={screen === 'start'} />
         )}
         <PixelWipe covered={fade} />
+        <CursorTrail />
         <a className="gm-skip" href="#main" onClick={e => { e.preventDefault(); main.current?.focus(); }}>{tr(SKIP, lang)}</a>
-        <header className="gm-bar">
+        <header className="gm-bar" ref={bar}>
           {screen === 'start' || screen === 'select' ? (
             <a className="gm-mark" href="#" onClick={e => { e.preventDefault(); go(''); }}>Elpidio Márquez</a>
           ) : (
@@ -149,6 +163,7 @@ export default function Game() {
               <button aria-pressed={lang === 'en'} onClick={() => setLang('en')} lang="en">EN</button>
               <button aria-pressed={lang === 'es'} onClick={() => setLang('es')} lang="es">ES</button>
             </div>
+            <button className="gm-motion" aria-pressed={still} onClick={() => setStill(!still)}>{tr(UI.motion, lang)}: {tr(still ? UI.on : UI.off, lang)}</button>
             {(screen === 'room' || screen === 'select' || screen === 'start') && <button aria-pressed={sound} onClick={() => setSound(s => { try { localStorage.setItem('em-sound', s ? 'off' : 'on'); } catch {} return !s; })}>{tr(UI.sound, lang)}: {tr(sound ? UI.on : UI.off, lang)}</button>}
           </div>
         </header>

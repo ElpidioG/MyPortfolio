@@ -1,13 +1,14 @@
 'use client';
 /* Recruiter mode: the whole profile on one page, readable in about
    30 seconds. Same content as the game, no game. Printable. */
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ALL_PROJECTS, BADGE, QUICK, TRACKS, tr, type Lang, type Track } from '@/data/game';
 import { CASES_FULL, CASE_UI } from '@/data/cases';
 import { BEYOND, CONTACT, SUMMARY } from '@/data/profile';
 import Ending from './Ending';
 import CountUp from './CountUp';
 import { useReveal, useScrollSpy } from '@/lib/game/alive';
+import { isStill } from '@/lib/game/motion';
 
 const UI = {
   resume: { en: 'Download resume (PDF)', es: 'Descargar CV (PDF)' },
@@ -34,6 +35,18 @@ export default function QuickView({ lang, onCase }: { lang: Lang; onCase: (id: s
     ['qv-all', QUICK.projects], ['qv-beyond', BEYOND.title], ['gm-end-t', { en: 'Contact', es: 'Contacto' }],
   ];
 
+  // filtering: the list grows or shrinks smoothly instead of snapping
+  const listRef = useRef<HTMLUListElement>(null);
+  const prevH = useRef(0);
+  useLayoutEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+    const h = el.offsetHeight;
+    if (prevH.current && prevH.current !== h && !isStill() && el.animate) {
+      el.animate([{ height: `${prevH.current}px`, overflow: 'hidden' }, { height: `${h}px`, overflow: 'hidden' }], { duration: 360, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }
+    prevH.current = h;
+  }, [list]);
   const root = useRef<HTMLElement>(null);
   useReveal(root, ':scope > section, .qv-stack > section, .qv-card, .qv-facts > div, .qv-beyond dl > div, .gm-end', [lang]);
   const spy = useScrollSpy(jumps.map(j => j[0]));
@@ -54,7 +67,7 @@ export default function QuickView({ lang, onCase }: { lang: Lang; onCase: (id: s
       </header>
 
       <nav className="qv-jump" aria-label={tr(UI.jump, lang)}>
-        {jumps.map(([id, l]) => <a key={id} href={`#${id}`} aria-current={spy === id ? 'location' : undefined} onClick={e => { e.preventDefault(); document.getElementById(id)?.scrollIntoView(); }}>{tr(l, lang)}</a>)}
+        {jumps.map(([id, l]) => <a key={id} href={`#${id}`} aria-current={spy === id ? 'location' : undefined} onClick={e => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: isStill() ? 'auto' : 'smooth', block: 'start' }); }}>{tr(l, lang)}</a>)}
       </nav>
 
       <section id="qv-summary" className="qv-box" aria-labelledby="qv-summary-h">
@@ -127,9 +140,9 @@ export default function QuickView({ lang, onCase }: { lang: Lang; onCase: (id: s
         <div className="qv-filter" role="group" aria-label={tr(QUICK.projects, lang)}>
           {TRACKS.map(t => <button key={t.id} aria-pressed={track === t.id} onClick={() => setTrack(t.id)}>{tr(t.label, lang)}</button>)}
         </div>
-        <ul className="qv-list">
+        <ul className="qv-list" ref={listRef}>
           {list.map(({ p, track: t }, i) => (
-            <li key={i}>
+            <li key={`${t}-${tr(p.t, 'en')}`} style={{ ['--n' as string]: Math.min(i, 12) }}>
               <span className={'qv-track t-' + t}>{tr(QUICK.trackOf[t], lang)}</span>
               <div className="qv-li">
                 <div className="qv-rh"><b>{T(p.t)}</b><span>{T(p.y)}{p.badge ? ` · ${tr(BADGE[p.badge], lang)}` : ''}</span></div>

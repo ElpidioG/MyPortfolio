@@ -6,6 +6,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { HELP, tr, UI, type Ego, type Item, type Lang } from '@/data/game';
 import { ROOMS, sprite, use, r, roomTall, OY } from '@/lib/game/draw';
+import { isStill } from '@/lib/game/motion';
 
 const VW = 480, VH = 180 + OY * 2;
 
@@ -30,16 +31,15 @@ export default function Room({ ego, lang, isOpen, onOpen, sfx }: {
     const room = ROOMS[ego.id], bg = roomTall(ego.id);
     const spr = [sprite(ego.id, false), sprite(ego.id, true)];
     const dk = document.createElement('canvas'); dk.width = VW; dk.height = VH; const dctx = dk.getContext('2d')!;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const s = S.current; s.px = 72; s.tgt = null; s.zoom = 0; s.zoomOn = null;
     let raf = 0;
     const loop = (now: number) => {
-      const t = reduced ? 0 : now;
+      const t = isStill() ? 0 : now;
       let v = 0;
       if (s.tgt !== null) { if (Math.abs(s.tgt - s.px) < 2.2) { s.px = s.tgt; s.tgt = null; } else v = Math.sign(s.tgt - s.px); }
       if (v) { s.px += v * 2.2; s.dir = v; s.walk++; } else s.walk = 0;
       const zt = s.zoomOn || s.open ? 1 : 0;
-      s.zoom += (zt - s.zoom) * (reduced ? 1 : 0.22);
+      s.zoom += (zt - s.zoom) * (isStill() ? 1 : 0.22);
       if (s.zoomOn && !s.open && s.zoom > 0.85) { const it = s.zoomOn; s.open = true; onOpen(it); }
       const f = s.zoomOn, sc = 1 + s.zoom * 0.6;
       const fx = f ? f.x + f.w / 2 : VW / 2, fy = f ? f.y + f.h / 2 + OY : VH / 2;

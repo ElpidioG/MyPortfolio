@@ -6,9 +6,10 @@
      helix   · lab ambient: soft pads, a bell that "reads" a DNA sequence, a heartbeat
      pixel   · lo-fi chiptune: swung beat, electric piano, a little square-wave melody
      cipher  · dark synthwave: pulsing bass, 16th arpeggio, four-on-the-floor
-     elpidio · bachata: requinto and segunda guitars, bass, bongó and güira          */
+     elpidio · bachata: requinto and segunda guitars, bass, bongó and güira
+     home    · title screen: slow music box over warm pads, soft bass, vinyl crackle */
 
-export type ThemeId = 'helix' | 'pixel' | 'cipher' | 'elpidio';
+export type ThemeId = 'home' | 'helix' | 'pixel' | 'cipher' | 'elpidio';
 
 let ctx: BaseAudioContext | null = null;
 let out: GainNode | null = null;      // everything ends here
@@ -229,7 +230,33 @@ const SYNTH = (() => {
   } as Song;
 })();
 
-const SONGS: Record<ThemeId, Song> = { elpidio: BACHATA, helix: LAB, pixel: LOFI, cipher: SYNTH };
+// Title screen: relaxing music box in C. Cmaj9 Am9 Fmaj7 G6, two bars each.
+const HOME = (() => {
+  const prog = [
+    { r: 36, t: [55, 59, 62, 64] }, { r: 36, t: [55, 59, 62, 64] },
+    { r: 33, t: [55, 59, 60, 64] }, { r: 33, t: [55, 59, 60, 64] },
+    { r: 41, t: [57, 60, 64, 69] }, { r: 41, t: [57, 60, 64, 69] },
+    { r: 43, t: [55, 59, 62, 64] }, { r: 43, t: [57, 59, 62, 67] },
+  ];
+  // music box: 8th-note pattern over the chord, a little different on odd bars
+  const boxA = [3, -1, 2, -1, 1, -1, 2, -1, 0, -1, 1, -1, 2, -1, -1, -1];
+  const boxB = [-1, -1, 3, -1, 2, -1, 3, -1, 4, -1, 3, -1, 2, -1, 1, -1];
+  const tune: Record<number, [number, number][]> = { 1: [[8, 76], [12, 74]], 3: [[0, 72], [8, 76]], 5: [[0, 77], [6, 76], [12, 72]], 7: [[0, 74], [8, 71]] };
+  return {
+    bpm: 66, bars: 8, vol: 1.5,
+    play(b, bar, s, t) {
+      const ch = prog[bar], tones = [...ch.t, ch.t[1] + 12].map(n => n + 12);
+      if (s === 0 && bar % 2 === 0) pad(b, t, ch.t.map(n => n - 12), 0.016, (60 / 66) * 8, 700);
+      if (s === 0) osc(b, t, ch.r, 0.2, 'sine', 0.08, 2.6, 300, 0.05);
+      const i = (bar % 2 ? boxB : boxA)[s];
+      if (i >= 0) fm(b, t, tones[i], 0.07, 4, 1.4, 1.6, 0.6);
+      for (const [st, m] of tune[bar] || []) if (st === s) fm(b, t, m, 0.05, 1, 0.6, 2.4, 0.6);
+      if (Math.random() < 0.18) hit(b, t + Math.random() * 0.1, 0.012 + Math.random() * 0.02, 'highpass', 3000, 0.01, 0.5, 0);
+    },
+  } as Song;
+})();
+
+const SONGS: Record<ThemeId, Song> = { home: HOME, elpidio: BACHATA, helix: LAB, pixel: LOFI, cipher: SYNTH };
 
 /* Resume audio after the first user gesture (autoplay rules). */
 export function unlockAudio() {
