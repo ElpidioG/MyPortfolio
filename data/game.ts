@@ -75,8 +75,8 @@ export const UI = {
   move: { en: 'Special move', es: 'Movimiento especial' },
   player: { en: 'Character', es: 'Personaje' },
   intro: {
-    en: "Klk! I'm Elpidio, a Dominican software engineer in Miami, on my way into AI health tech and bioinformatics. Pick a character and walk into their room.",
-    es: '¡Klk! Soy Elpidio, un ingeniero de software dominicano en Miami, rumbo a la IA en salud y la bioinformática. Escoge un personaje y entra a su cuarto.',
+    en: "Klk! I'm Elpidio, a Dominican software engineer and new grad, recently moved to Miami and growing into AI health tech and bioinformatics. Pick a character and walk into their room.",
+    es: '¡Klk! Soy Elpidio, un ingeniero de software dominicano recién graduado, recién mudado a Miami y creciendo hacia la IA en salud y la bioinformática. Escoge un personaje y entra a su cuarto.',
   },
   enter: { en: 'Enter', es: 'Entrar al cuarto de' },
   room: { en: "'s room", es: '' },
@@ -459,11 +459,11 @@ export const QUICK = {
   play: { en: 'Game mode', es: 'Modo juego' },
   hurry: { en: 'In a hurry? Recruiter mode', es: '¿Con prisa? Modo reclutador' },
   hurrySub: { en: 'Everything on one page, no game.', es: 'Todo en una página, sin juego.' },
-  role: { en: 'Software Engineer · moving into AI health tech & bioinformatics', es: 'Ingeniero de Software · rumbo a IA en salud y bioinformática' },
-  where: { en: 'Miami, FL · open to roles in the US', es: 'Miami, FL · abierto a roles en EE. UU.' },
+  role: { en: 'Software Engineer · new grad · open to entry-level roles and internships', es: 'Ingeniero de Software · recién graduado · abierto a roles junior y pasantías' },
+  where: { en: 'Recently moved to Miami, FL · open to entry-level roles and internships in the US', es: 'Recién mudado a Miami, FL · abierto a roles junior y pasantías en EE. UU.' },
   lead: {
-    en: "Software engineer with 3+ years shipping user-facing features for a digital banking platform with 1M+ customers. B.S. in Software Engineering (UNAPEC, GPA 3.90), Master's in Bioinformatics starting February 2027. I build React, Next.js and TypeScript front ends and C# / Node.js services on SQL Server, and I'm moving into AI health tech and bioinformatics.",
-    es: 'Ingeniero de software con 3+ años lanzando funcionalidades para una plataforma de banca digital con más de 1M de clientes. Ingeniería de Software (UNAPEC, GPA 3.90) y Maestría en Bioinformática desde febrero de 2027. Construyo frontends en React, Next.js y TypeScript y servicios en C# / Node.js sobre SQL Server, y voy rumbo a la IA en salud y la bioinformática.',
+    en: "Recent Software Engineering graduate (UNAPEC, April 2026, GPA 3.90) with nearly 3 years of production experience at Banco Popular Dominicano, shipping features for a banking platform with 1M+ customers. I build React, Next.js and TypeScript front ends and C# / Node.js services on SQL Server. I recently moved to Miami and I'm looking for entry-level software engineering roles or internships. Master's in Bioinformatics from February 2027.",
+    es: 'Recién graduado de Ingeniería de Software (UNAPEC, abril 2026, GPA 3.90) con casi 3 años de experiencia en producción en Banco Popular Dominicano, lanzando funcionalidades para una plataforma bancaria con más de 1M de clientes. Construyo frontends en React, Next.js y TypeScript y servicios en C# / Node.js sobre SQL Server. Me mudé hace poco a Miami y busco roles junior de ingeniería de software o pasantías. Maestría en Bioinformática desde febrero de 2027.',
   },
   facts: [
     { k: '1M+', v: { en: 'customers on the banking platform I ship web and mobile features for', es: 'clientes en la plataforma bancaria para la que lanzo funcionalidades web y móviles' } },

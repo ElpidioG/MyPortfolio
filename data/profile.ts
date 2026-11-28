@@ -7,14 +7,14 @@ export const CONTACT = {
   linkedin: 'https://www.linkedin.com/in/elpidio-guillermo-marquez-166bb3241/',
   github: 'https://github.com/ElpidioG',
   resume: '/Elpidio-Marquez-Resume.pdf',
-  location: { en: 'Miami, FL · open to roles in the US', es: 'Miami, FL · abierto a roles en EE. UU.' } as L,
+  location: { en: 'Miami, FL · recently moved to the US', es: 'Miami, FL · recién mudado a EE. UU.' } as L,
 };
 
 export const SUMMARY: { title: L; points: L[] } = {
   title: { en: 'The 30-second version', es: 'La versión de 30 segundos' },
   points: [
-    { en: 'Software engineer with 3+ years at Banco Popular Dominicano shipping web and mobile features for a platform with 1M+ customers, including the user-facing flow of the DR’s first free instant payment rail (100K transactions a month).', es: 'Ingeniero de software con 3+ años en Banco Popular Dominicano lanzando funcionalidades web y móviles para una plataforma con más de 1M de clientes, incluido el flujo de usuario del primer sistema de pagos instantáneos gratuito de RD (100K transacciones al mes).' },
-    { en: 'B.S. in Software Engineering (GPA 3.90). Moving into AI health tech and bioinformatics: Master’s in Bioinformatics from February 2027, already writing tested Python for genome analysis.', es: 'Ingeniero de Software (GPA 3.90). Rumbo a la IA en salud y la bioinformática: Maestría en Bioinformática desde febrero de 2027, y ya escribo Python con pruebas para análisis de genomas.' },
+    { en: 'New grad (B.S. 2026) with nearly 3 years at Banco Popular Dominicano, shipping web and mobile features for a platform with 1M+ customers, including the user-facing flow of the DR’s first free instant payment rail (100K transactions a month).', es: 'Recién graduado (2026) con casi 3 años en Banco Popular Dominicano, lanzando funcionalidades web y móviles para una plataforma con más de 1M de clientes, incluido el flujo de usuario del primer sistema de pagos instantáneos gratuito de RD (100K transacciones al mes).' },
+    { en: 'B.S. in Software Engineering (GPA 3.90). Recently moved to Miami; looking for entry-level roles or internships. Growing into AI health tech and bioinformatics: Master’s in Bioinformatics from February 2027, already writing tested Python for genome analysis.', es: 'Ingeniería de Software (GPA 3.90). Me mudé hace poco a Miami y busco roles junior o pasantías. Creciendo hacia la IA en salud y la bioinformática: Maestría en Bioinformática desde febrero de 2027, y ya escribo Python con pruebas para análisis de genomas.' },
     { en: 'Builds end to end: React, Next.js and TypeScript front ends, C# and Node.js services on SQL Server and REST APIs, plus production ops (90%+ uptime, 100+ incidents resolved). Google Cybersecurity certified.', es: 'Construyo de punta a punta: frontends en React, Next.js y TypeScript, servicios en C# y Node.js sobre SQL Server y APIs REST, y operación en producción (90%+ uptime, más de 100 incidentes resueltos). Certificado en Ciberseguridad de Google.' },
   ],
 };
@@ -61,8 +61,8 @@ export const FORM = {
 
 export const START = {
   kicker: { en: 'A portfolio in four characters', es: 'Un portafolio en cuatro personajes' },
-  sub: { en: 'Software engineer · 3+ years building production banking software', es: 'Ingeniero de software · 3+ años construyendo software bancario en producción' },
-  sub2: { en: 'Growing specialization in AI and computational biology', es: 'Especialización en crecimiento: IA y biología computacional' },
+  sub: { en: 'Software engineer · new grad · nearly 3 years at a bank', es: 'Ingeniero de software · recién graduado · casi 3 años en un banco' },
+  sub2: { en: 'New to Miami · open to entry-level roles and internships · growing into AI and computational biology', es: 'Recién llegado a Miami · abierto a roles junior y pasantías · creciendo hacia IA y biología computacional' },
   howto: { en: 'Pick a character to explore one side of my work, or open recruiter mode for the 30-second version.', es: 'Escoge un personaje para explorar una parte de mi trabajo, o abre el modo reclutador para la versión de 30 segundos.' },
   newGame: { en: 'New game', es: 'Nueva partida' },
   cont: { en: 'Continue', es: 'Continuar' },
