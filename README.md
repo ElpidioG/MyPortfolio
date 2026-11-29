@@ -4,9 +4,12 @@
 
 My portfolio, built as a small game. You pick a character, walk through four rooms, and every project, case study and job lives inside. All content is in English and Spanish.
 
+![Portfolio start screen](docs/home.png)
+
 ## Features
 
-- Game-style navigation with rooms, close-ups and quick views, plus a simple linear view
+- Game-style navigation with rooms, close-ups and quick views
+- Recruiter mode: the whole portfolio on one page, readable in about 30 seconds
 - Full case studies with problem, role, architecture diagram and results
 - English/Spanish toggle; every string has a Spanish twin
 - Contact form that sends email through Web3Forms
