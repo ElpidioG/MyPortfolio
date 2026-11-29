@@ -567,7 +567,7 @@ Authorization: Bearer <user token>
       { en: 'Implemented the Course 1, Module 1 algorithms: pattern count, pattern matching, reverse complement and frequent words.', es: 'Implementé los algoritmos del Curso 1, Módulo 1: conteo de patrones, búsqueda de patrones, complemento reverso y palabras frecuentes.' },
       { en: 'Wrote a GC-content readiness exercise with edge cases: lowercase, N bases, empty and invalid input.', es: 'Escribí un ejercicio de contenido GC con casos borde: minúsculas, bases N, vacío y entrada inválida.' },
       { en: 'Set up pytest (32 tests) and a GitHub Actions workflow that runs them on every push.', es: 'Configuré pytest (32 pruebas) y un workflow de GitHub Actions que las corre en cada push.' },
-      { en: 'Completed 11 freeCodeCamp Python labs and workshops; 31 more are in progress.', es: 'Completé 11 labs y workshops de Python en freeCodeCamp; 31 más están en progreso.' },
+      { en: 'Completed 14 freeCodeCamp Python labs and workshops; 28 more are in progress.', es: 'Completé 14 labs y workshops de Python en freeCodeCamp; 28 más están en progreso.' },
     ],
     solution: [
       { en: 'A learning log organized like a codebase: modules per course week, shared tests, CI.', es: 'Una bitácora organizada como un codebase: módulos por semana del curso, pruebas compartidas, CI.' },
@@ -598,7 +598,7 @@ Authorization: Bearer <user token>
       metrics: [
         { v: '4', k: { en: 'Genome algorithms implemented', es: 'Algoritmos de genoma implementados' } },
         { v: '32', k: { en: 'Automated tests in CI', es: 'Pruebas automatizadas en CI' } },
-        { v: '11', k: { en: 'freeCodeCamp Python exercises completed', es: 'Ejercicios de Python completados en freeCodeCamp' } },
+        { v: '14', k: { en: 'freeCodeCamp Python exercises completed', es: 'Ejercicios de Python completados en freeCodeCamp' } },
       ],
       points: [{ en: 'The 9-project roadmap is scaffolded with specs; the projects themselves are next.', es: 'La ruta de 9 proyectos está creada con especificaciones; los proyectos vienen después.' }],
     },

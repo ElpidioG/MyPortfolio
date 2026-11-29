@@ -229,8 +229,8 @@ export const JOURNEY: Proj[] = [
   { t: 'Bioinformatics Journey', y: 'UCSD', badge: 'wip', caseId: 'biolab', tags: ['Python', 'pytest', 'GitHub Actions'],
     d: { en: 'UCSD Bioinformatics Specialization, Course 1: pattern count, pattern matching, reverse complement and frequent words, with 32 pytest tests running in GitHub Actions.', es: 'Especialización de UCSD, Curso 1: conteo y búsqueda de patrones, complemento reverso y palabras frecuentes, con 32 pruebas de pytest corriendo en GitHub Actions.' },
     links: [['Repo', GH + 'bioinformatics-journey']] },
-  { t: 'freeCodeCamp Python', y: { en: '11 done · 31 in progress', es: '11 listos · 31 en progreso' }, badge: 'wip', tags: ['Python', 'Functions', 'Strings', 'Validation'],
-    d: { en: 'Python certification: 11 labs and workshops completed (functions, strings, validation). 31 more in progress, from OOP to algorithms and graphs.', es: 'Certificación de Python: 11 labs y workshops completados (funciones, strings, validación). 31 más en progreso, de POO a algoritmos y grafos.' },
+  { t: 'freeCodeCamp Python', y: { en: '14 done · 28 in progress', es: '14 listos · 28 en progreso' }, badge: 'wip', tags: ['Python', 'Functions', 'Strings', 'Validation'],
+    d: { en: 'Python certification: 14 labs and workshops completed (functions, strings, validation, dictionaries and sets). 28 more in progress, from OOP to algorithms and graphs.', es: 'Certificación de Python: 14 labs y workshops completados (funciones, strings, validación, diccionarios y sets). 28 más en progreso, de POO a algoritmos y grafos.' },
     links: [['Repo', GH + 'freecodecamp-python']] },
 ];
 
@@ -267,7 +267,7 @@ export const SAVES: Proj[] = [
   { t: { en: 'B.S. Software Engineering', es: 'Ingeniería de Software' }, y: 'UNAPEC · RD', badge: 'done', tags: ['Algorithms', 'Databases', 'Systems'],
     d: { en: 'The foundation: software engineering, algorithms, databases and systems.', es: 'La base: ingeniería de software, algoritmos, bases de datos y sistemas.' } },
   { t: { en: 'Python + bioinformatics', es: 'Python + bioinformática' }, y: 'GitHub', badge: 'wip', tags: ['Python', 'pytest', 'CI'],
-    d: { en: 'Genome algorithms with 32 tests in CI, 11 freeCodeCamp Python exercises done, and a 9-project roadmap next.', es: 'Algoritmos de genoma con 32 pruebas en CI, 11 ejercicios de Python en freeCodeCamp, y una ruta de 9 proyectos después.' } },
+    d: { en: 'Genome algorithms with 32 tests in CI, 14 freeCodeCamp Python exercises done, and a 9-project roadmap next.', es: 'Algoritmos de genoma con 32 pruebas en CI, 14 ejercicios de Python en freeCodeCamp, y una ruta de 9 proyectos después.' } },
   { t: { en: "Master's in Bioinformatics", es: 'Maestría en Bioinformática' }, y: 'UNIR', badge: 'soon', tags: ['Health AI'],
     d: { en: 'Next stop: computational biology and AI for health.', es: 'Próxima parada: biología computacional e IA para la salud.' } },
   { t: { en: 'Banco Popular Dominicano', es: 'Banco Popular Dominicano' }, y: { en: 'Dec 2023 – now', es: 'Dic 2023 – hoy' }, badge: 'done', tags: ['Digital banking', 'Web + mobile'],
@@ -319,7 +319,7 @@ const EGOS_RAW: Ego[] = [
     hover: { en: 'Where I’m headed: Python, biological data and AI for health. Same engineer, but now the data is alive.', es: 'Hacia donde voy: Python, datos biológicos e IA para la salud. El mismo ingeniero, pero ahora los datos están vivos.' },
     enter: { en: 'Careful, something is bubbling. My tested genome algorithms are on the poster; the 9-project roadmap is on the bench, the screen and the freezer.', es: 'Cuidado, algo está burbujeando. Mis algoritmos de genoma con pruebas están en el póster; la ruta de 9 proyectos está en la mesa, la pantalla y el congelador.' },
     stats: [[{ en: 'Biology', es: 'Biología' }, 7], [{ en: 'Data', es: 'Datos' }, 8], [{ en: 'ML', es: 'ML' }, 7], [{ en: 'Curiosity', es: 'Curiosidad' }, 10]],
-    lore: { en: "Software engineer heading into AI health tech and bioinformatics. My Master's in Bioinformatics starts in February 2027. Meanwhile I learn the way I ship code: UCSD's genome algorithms in Python with 32 tests running in CI, freeCodeCamp's Python certification (11 exercises done), and a 9-project roadmap that comes next.", es: 'Ingeniero de software rumbo a la IA en salud y la bioinformática. Mi Maestría en Bioinformática empieza en febrero de 2027. Mientras, aprendo como escribo código: los algoritmos de genoma de UCSD en Python con 32 pruebas en CI, la certificación de Python de freeCodeCamp (11 ejercicios listos), y una ruta de 9 proyectos que viene después.' },
+    lore: { en: "Software engineer heading into AI health tech and bioinformatics. My Master's in Bioinformatics starts in February 2027. Meanwhile I learn the way I ship code: UCSD's genome algorithms in Python with 32 tests running in CI, freeCodeCamp's Python certification (14 exercises done), and a 9-project roadmap that comes next.", es: 'Ingeniero de software rumbo a la IA en salud y la bioinformática. Mi Maestría en Bioinformática empieza en febrero de 2027. Mientras, aprendo como escribo código: los algoritmos de genoma de UCSD en Python con 32 pruebas en CI, la certificación de Python de freeCodeCamp (14 ejercicios listos), y una ruta de 9 proyectos que viene después.' },
     skills: ['Python', 'pytest', 'GitHub Actions', 'Sequence algorithms', 'Next: Biopython', 'Next: pandas', 'Next: NCBI / UniProt / Ensembl'],
     special: [{ en: 'Sequence sight', es: 'Vista de secuencia' }, { en: 'Looks at raw ACGT and finds the story.', es: 'Mira ACGT crudo y encuentra la historia.' }],
     dimension: { en: 'Bioinformatics & health AI · where I\u2019m headed', es: 'Bioinformática e IA en salud · hacia donde voy' },
