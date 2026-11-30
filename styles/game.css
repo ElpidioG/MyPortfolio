@@ -365,7 +365,7 @@
 .qv-list { list-style: none; }
 .qv-list > li { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 14px; padding: 12px 0; border-bottom: 2px dotted rgba(255, 255, 255, 0.3); }
 .qv-track { align-self: start; justify-self: start; font-family: var(--px); font-size: 10px; text-transform: uppercase; padding: 2px 6px; color: #fff; border: 2px solid #000; text-shadow: 1px 1px 0 #000; }
-.t-ux { background: #1f6b64; } .t-build { background: #3f5a8a; } .t-bio { background: #1f7a45; } .t-sec { background: #b3363f; } .t-early { background: #8a6a4a; }
+.t-ux { background: #1f6b64; } .t-build { background: #3f5a8a; } .t-bio { background: #1f7a45; } .t-data { background: #2f6b8a; } .t-sec { background: #b3363f; } .t-early { background: #8a6a4a; }
 .qv-li { display: grid; gap: 6px; }
 .qv-li p { font-size: 15px; line-height: 1.45; }
 .qv-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: center; }

@@ -546,14 +546,14 @@ Authorization: Bearer <user token>
     id: 'biolab', ego: 'helix', title: { en: 'Bioinformatics lab', es: 'Laboratorio de bioinformática' }, year: '2026',
     kicker: { en: 'Python · algorithms · testing · CI', es: 'Python · algoritmos · pruebas · CI' },
     summary: {
-      en: 'My path into bioinformatics, in code: genome algorithms from UCSD’s Bioinformatics Specialization with tests and CI, plus a planned 9-project roadmap.',
-      es: 'Mi camino a la bioinformática, en código: algoritmos de genoma de la especialización de UCSD con pruebas y CI, más una ruta planificada de 9 proyectos.',
+      en: 'My path into bioinformatics, in code: genome algorithms from UCSD’s Bioinformatics Specialization with tests and CI, plus two planned roadmaps: 9 bioinformatics projects and 10 health data analysis projects.',
+      es: 'Mi camino a la bioinformática, en código: algoritmos de genoma de la especialización de UCSD con pruebas y CI, más dos rutas planificadas: 9 proyectos de bioinformática y 10 de análisis de datos de salud.',
     },
     role: { en: 'Solo · learning project', es: 'Solo · proyecto de aprendizaje' },
     team: { en: 'Just me', es: 'Solo yo' },
     status: { en: 'In progress', es: 'En progreso' },
     stack: ['Python 3.12', 'pytest', 'GitHub Actions'],
-    links: [['Repo', GH + 'bioinformatics-journey'], ['freeCodeCamp Python', GH + 'freecodecamp-python']],
+    links: [['Repo', GH + 'bioinformatics-journey'], ['freeCodeCamp Python', GH + 'freecodecamp-python'], ['Health data series', GH + 'DataAnalysis']],
     problem: {
       en: 'I’m a software engineer moving into AI health tech and bioinformatics. I want to learn the biology and the algorithms the same way I’d ship production code: small pieces, each one tested.',
       es: 'Soy ingeniero de software rumbo a la IA en salud y la bioinformática. Quiero aprender la biología y los algoritmos como escribiría código de producción: piezas pequeñas, cada una con pruebas.',
@@ -572,6 +572,7 @@ Authorization: Bearer <user token>
     solution: [
       { en: 'A learning log organized like a codebase: modules per course week, shared tests, CI.', es: 'Una bitácora organizada como un codebase: módulos por semana del curso, pruebas compartidas, CI.' },
       { en: 'A 9-project roadmap in three levels, each with its own repository and spec: pure Python tools, Streamlit apps, and tools on real data and public APIs (NCBI, UniProt, Ensembl).', es: 'Una ruta de 9 proyectos en tres niveles, cada uno con su repositorio y especificación: herramientas en Python puro, apps en Streamlit, y herramientas con datos reales y APIs públicas (NCBI, UniProt, Ensembl).' },
+      { en: 'A 10-project health and bio data analysis series, also with a repository and spec each: pandas and charts on CDC, NCBI and ClinicalTrials.gov data, then cleaning and first scikit-learn models, then machine learning on TCGA gene expression, hospital records and clinical trials (Streamlit and SQL).', es: 'Una serie de 10 proyectos de análisis de datos de salud y biología, también con repositorio y especificación cada uno: pandas y gráficos con datos del CDC, NCBI y ClinicalTrials.gov, luego limpieza y primeros modelos con scikit-learn, y luego machine learning con expresión génica de TCGA, registros hospitalarios y ensayos clínicos (Streamlit y SQL).' },
     ],
     architecture: {
       intro: { en: 'Every push runs the full test suite before anything counts as done.', es: 'Cada push corre toda la suite de pruebas antes de que algo cuente como terminado.' },
@@ -597,10 +598,10 @@ Authorization: Bearer <user token>
     results: {
       metrics: [
         { v: '4', k: { en: 'Genome algorithms implemented', es: 'Algoritmos de genoma implementados' } },
-        { v: '32', k: { en: 'Automated tests in CI', es: 'Pruebas automatizadas en CI' } },
+        { v: '35', k: { en: 'Automated tests in CI', es: 'Pruebas automatizadas en CI' } },
         { v: '14', k: { en: 'freeCodeCamp Python exercises completed', es: 'Ejercicios de Python completados en freeCodeCamp' } },
       ],
-      points: [{ en: 'The 9-project roadmap is scaffolded with specs; the projects themselves are next.', es: 'La ruta de 9 proyectos está creada con especificaciones; los proyectos vienen después.' }],
+      points: [{ en: 'The 9-project bioinformatics roadmap and the 10-project health data series are scaffolded with specs; the projects themselves are next.', es: 'La ruta de 9 proyectos de bioinformática y la serie de 10 proyectos de datos de salud están creadas con especificaciones; los proyectos vienen después.' }],
     },
     note: { en: 'Honest status: this is a work in progress, and the page says so.', es: 'Estado honesto: esto está en progreso, y la página lo dice.' },
   },

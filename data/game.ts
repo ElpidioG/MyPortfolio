@@ -92,8 +92,8 @@ export const UI = {
   contact: { en: 'Say hi', es: 'Escríbeme' },
   close: { en: 'Close', es: 'Cerrar' },
   hint: {
-    en: 'Walk with WASD or the arrows, or click the floor. Walk up to an object and press E, or click it. 1–6 jump to an object.',
-    es: 'Camina con WASD o las flechas, o haz clic en el piso. Acércate a un objeto y presiona E, o haz clic en él. 1–6 van directo a un objeto.',
+    en: 'Walk with WASD or the arrows, or click the floor. Walk up to an object and press E, or click it. 1–7 jump to an object.',
+    es: 'Camina con WASD o las flechas, o haz clic en el piso. Acércate a un objeto y presiona E, o haz clic en él. 1–7 van directo a un objeto.',
   },
   hintTouch: {
     en: 'Tap the floor to walk there, tap a numbered object to open it, or pick from the list below.',
@@ -223,6 +223,43 @@ export const BIO: Proj[][] = [
   ],
 ];
 
+/* Health & bio data analysis series: 10 entry-level projects, each with its own repo and spec. */
+const dat = (n: number, repo: string, t: string, tags: string[], en: string, es: string): Proj => ({
+  t, y: { en: `Data project ${n} of 10`, es: `Proyecto de datos ${n} de 10` }, badge: 'planned', tags, d: { en, es }, links: [[{ en: 'Spec', es: 'Especificación' }, GH + repo]],
+});
+export const DATA: Proj[] = [
+  dat(1, 'florida-health-indicators', 'Florida Health Indicators', ['pandas', 'Plotly', 'CDC PLACES'],
+    "Level 1. How chronic disease and risk factors differ across Florida's 67 counties, from CDC PLACES data: cleaning, group-bys and a county map.",
+    'Nivel 1. Cómo cambian las enfermedades crónicas y los factores de riesgo entre los 67 condados de Florida, con datos de CDC PLACES: limpieza, agrupaciones y un mapa por condado.'),
+  dat(2, 'genome-assembly-stats', 'Genome Assembly Stats', ['pandas', 'seaborn', 'NCBI'],
+    "Level 1. How genome size, GC content and gene count vary across bacteria, fungi, plants and animals, from NCBI's RefSeq assembly catalog.",
+    'Nivel 1. Cómo varían el tamaño del genoma, el contenido GC y el número de genes entre bacterias, hongos, plantas y animales, con el catálogo de ensamblajes RefSeq de NCBI.'),
+  dat(3, 'clinical-trials-landscape', 'Clinical Trials Landscape', ['pandas', 'matplotlib', 'ClinicalTrials.gov'],
+    'Level 1. What diseases are being studied, by whom, and how that changed over 20 years of ClinicalTrials.gov registrations.',
+    'Nivel 1. Qué enfermedades se estudian, quién las estudia y cómo cambió eso en 20 años de registros en ClinicalTrials.gov.'),
+  dat(4, 'breast-cancer-diagnosis', 'Breast Cancer Diagnosis', ['pandas', 'scikit-learn', 'Classification'],
+    'Level 2. Can measurements of cell nuclei from a biopsy image tell a benign tumor from a malignant one? EDA, then a first classifier judged on recall.',
+    'Nivel 2. ¿Pueden las medidas de los núcleos celulares de una biopsia distinguir un tumor benigno de uno maligno? EDA y luego un primer clasificador evaluado por recall.'),
+  dat(5, 'heart-disease-risk', 'Heart Disease Risk', ['pandas', 'scikit-learn', 'Logistic regression'],
+    'Level 2. Which patient measurements are linked to heart disease, and can a simple, explainable model flag high-risk patients?',
+    'Nivel 2. Qué medidas de los pacientes se asocian con enfermedades del corazón, y si un modelo simple y explicable puede señalar a los pacientes de alto riesgo.'),
+  dat(6, 'diabetes-risk-analysis', 'Diabetes Risk Factors', ['pandas', 'seaborn', 'CDC BRFSS'],
+    'Level 2. What lifestyle and health factors go with diabetes in 250,000 Americans surveyed by the CDC, with an imbalanced-class model at the end.',
+    'Nivel 2. Qué factores de estilo de vida y salud acompañan a la diabetes en 250,000 estadounidenses encuestados por el CDC, con un modelo para clases desbalanceadas al final.'),
+  dat(7, 'drug-reviews-analysis', 'Drug Reviews Analysis', ['pandas', 'scikit-learn', 'Text data'],
+    'Level 2. What 160,000 patient reviews say about drugs for depression, diabetes, birth control and more, from ratings to a first text model.',
+    'Nivel 2. Qué dicen 160,000 reseñas de pacientes sobre medicamentos para la depresión, la diabetes, los anticonceptivos y más, desde las calificaciones hasta un primer modelo de texto.'),
+  dat(8, 'cancer-type-classifier', 'Cancer Type Classifier', ['scikit-learn', 'PCA', 'Streamlit', 'TCGA'],
+    'Level 3. Can gene expression (RNA-seq from TCGA) tell five types of cancer apart? Dimensionality reduction, a classifier and a Streamlit app.',
+    'Nivel 3. ¿Puede la expresión génica (RNA-seq de TCGA) distinguir cinco tipos de cáncer? Reducción de dimensionalidad, un clasificador y una app en Streamlit.'),
+  dat(9, 'hospital-readmissions-analysis', 'Hospital Readmissions', ['pandas', 'scikit-learn', 'Streamlit'],
+    'Level 3. Which diabetic patients return to the hospital within 30 days, and can we predict it from 100,000 real encounters?',
+    'Nivel 3. Qué pacientes diabéticos regresan al hospital antes de 30 días, y si se puede predecir con 100,000 visitas reales.'),
+  dat(10, 'clinical-trial-outcomes', 'Clinical Trial Outcomes', ['SQL', 'PostgreSQL', 'scikit-learn', 'AACT'],
+    'Level 3. Why do clinical trials stop early? SQL on the AACT database, then a model that predicts which trials get terminated from how they are designed.',
+    'Nivel 3. ¿Por qué se detienen antes de tiempo los ensayos clínicos? SQL sobre la base de datos AACT y luego un modelo que predice qué ensayos se terminan según su diseño.'),
+];
+
 export const JOURNEY: Proj[] = [
   { t: { en: "Master's in Bioinformatics", es: 'Maestría en Bioinformática' }, y: 'UNIR · España', badge: 'soon', tags: ['Genomics', 'Biological data', 'AI for health'],
     d: { en: 'The main quest, starting February 2027: computational biology, genomics and AI for health.', es: 'La misión principal, empieza en febrero de 2027: biología computacional, genómica e IA para la salud.' } },
@@ -263,11 +300,21 @@ export const PORTFOLIO9: Proj = {
   links: [['GitHub', GH]],
 };
 
+export const DATA10: Proj = {
+  t: { en: 'Health & bio data analysis', es: 'Análisis de datos de salud y biología' }, y: { en: '10 projects · 3 levels', es: '10 proyectos · 3 niveles' }, badge: 'planned',
+  tags: ['Python', 'pandas', 'seaborn', 'Plotly', 'scikit-learn', 'SQL', 'Streamlit'],
+  d: {
+    en: 'Ten entry-level data projects on real public health and biology data (CDC, NCBI, ClinicalTrials.gov, TCGA, UCI), each with its own repository and spec. Level 1: pandas and charts. Level 2: cleaning and first ML models. Level 3: machine learning on biomedical data, with Streamlit apps and SQL.',
+    es: 'Diez proyectos de datos de nivel inicial con datos públicos reales de salud y biología (CDC, NCBI, ClinicalTrials.gov, TCGA, UCI), cada uno con su repositorio y especificación. Nivel 1: pandas y gráficos. Nivel 2: limpieza y primeros modelos de ML. Nivel 3: machine learning con datos biomédicos, con apps en Streamlit y SQL.',
+  },
+  links: [['GitHub', GH + 'DataAnalysis']],
+};
+
 export const SAVES: Proj[] = [
   { t: { en: 'B.S. Software Engineering', es: 'Ingeniería de Software' }, y: 'UNAPEC · RD', badge: 'done', tags: ['Algorithms', 'Databases', 'Systems'],
     d: { en: 'The foundation: software engineering, algorithms, databases and systems.', es: 'La base: ingeniería de software, algoritmos, bases de datos y sistemas.' } },
-  { t: { en: 'Python + bioinformatics', es: 'Python + bioinformática' }, y: 'GitHub', badge: 'wip', tags: ['Python', 'pytest', 'CI'],
-    d: { en: 'Genome algorithms with 35 tests in CI, 14 freeCodeCamp Python exercises done, and a 9-project roadmap next.', es: 'Algoritmos de genoma con 35 pruebas en CI, 14 ejercicios de Python en freeCodeCamp, y una ruta de 9 proyectos después.' } },
+  { t: { en: 'Python + bioinformatics', es: 'Python + bioinformática' }, y: 'GitHub', badge: 'wip', tags: ['Python', 'pytest', 'CI', 'pandas'],
+    d: { en: 'Genome algorithms with 35 tests in CI, 14 freeCodeCamp Python exercises done, and two roadmaps next: 9 bioinformatics projects and 10 health data projects.', es: 'Algoritmos de genoma con 35 pruebas en CI, 14 ejercicios de Python en freeCodeCamp, y dos rutas después: 9 proyectos de bioinformática y 10 de datos de salud.' } },
   { t: { en: "Master's in Bioinformatics", es: 'Maestría en Bioinformática' }, y: 'UNIR', badge: 'soon', tags: ['Health AI'],
     d: { en: 'Next stop: computational biology and AI for health.', es: 'Próxima parada: biología computacional e IA para la salud.' } },
   { t: { en: 'Banco Popular Dominicano', es: 'Banco Popular Dominicano' }, y: { en: 'Dec 2023 – now', es: 'Dic 2023 – hoy' }, badge: 'done', tags: ['Digital banking', 'Web + mobile'],
@@ -317,10 +364,10 @@ const EGOS_RAW: Ego[] = [
     role: { en: 'Python · bioinformatics · health AI', es: 'Python · bioinformática · IA en salud' },
     room: { en: "Helix's lab", es: 'El laboratorio de Helix' },
     hover: { en: 'Where I’m headed: Python, biological data and AI for health. Same engineer, but now the data is alive.', es: 'Hacia donde voy: Python, datos biológicos e IA para la salud. El mismo ingeniero, pero ahora los datos están vivos.' },
-    enter: { en: 'Careful, something is bubbling. My tested genome algorithms are on the poster; the 9-project roadmap is on the bench, the screen and the freezer.', es: 'Cuidado, algo está burbujeando. Mis algoritmos de genoma con pruebas están en el póster; la ruta de 9 proyectos está en la mesa, la pantalla y el congelador.' },
+    enter: { en: 'Careful, something is bubbling. My tested genome algorithms are on the poster; the 9-project bioinformatics roadmap is on the bench, the screen and the freezer, and 10 health data notebooks sit on the shelf.', es: 'Cuidado, algo está burbujeando. Mis algoritmos de genoma con pruebas están en el póster; la ruta de 9 proyectos de bioinformática está en la mesa, la pantalla y el congelador, y 10 libretas de datos de salud están en la repisa.' },
     stats: [[{ en: 'Biology', es: 'Biología' }, 7], [{ en: 'Data', es: 'Datos' }, 8], [{ en: 'ML', es: 'ML' }, 7], [{ en: 'Curiosity', es: 'Curiosidad' }, 10]],
-    lore: { en: "Software engineer heading into AI health tech and bioinformatics. My Master's in Bioinformatics starts in February 2027. Meanwhile I learn the way I ship code: UCSD's genome algorithms in Python with 35 tests running in CI, freeCodeCamp's Python certification (14 exercises done), and a 9-project roadmap that comes next.", es: 'Ingeniero de software rumbo a la IA en salud y la bioinformática. Mi Maestría en Bioinformática empieza en febrero de 2027. Mientras, aprendo como escribo código: los algoritmos de genoma de UCSD en Python con 35 pruebas en CI, la certificación de Python de freeCodeCamp (14 ejercicios listos), y una ruta de 9 proyectos que viene después.' },
-    skills: ['Python', 'pytest', 'GitHub Actions', 'Sequence algorithms', 'Next: Biopython', 'Next: pandas', 'Next: NCBI / UniProt / Ensembl'],
+    lore: { en: "Software engineer heading into AI health tech and bioinformatics. My Master's in Bioinformatics starts in February 2027. Meanwhile I learn the way I ship code: UCSD's genome algorithms in Python with 35 tests running in CI, freeCodeCamp's Python certification (14 exercises done), and two roadmaps that come next: 9 bioinformatics projects and 10 health and bio data analysis projects with pandas and machine learning.", es: 'Ingeniero de software rumbo a la IA en salud y la bioinformática. Mi Maestría en Bioinformática empieza en febrero de 2027. Mientras, aprendo como escribo código: los algoritmos de genoma de UCSD en Python con 35 pruebas en CI, la certificación de Python de freeCodeCamp (14 ejercicios listos), y dos rutas que vienen después: 9 proyectos de bioinformática y 10 proyectos de análisis de datos de salud y biología con pandas y machine learning.' },
+    skills: ['Python', 'pytest', 'GitHub Actions', 'Sequence algorithms', 'Next: Biopython', 'Next: pandas', 'Next: scikit-learn', 'Next: SQL', 'Next: NCBI / UniProt / Ensembl'],
     special: [{ en: 'Sequence sight', es: 'Vista de secuencia' }, { en: 'Looks at raw ACGT and finds the story.', es: 'Mira ACGT crudo y encuentra la historia.' }],
     dimension: { en: 'Bioinformatics & health AI · where I\u2019m headed', es: 'Bioinformática e IA en salud · hacia donde voy' },
     tag: { en: 'Bioinformatics · learning', es: 'Bioinformática · aprendiendo' },
@@ -340,6 +387,9 @@ const EGOS_RAW: Ego[] = [
       { id: 'freezer', label: { en: '−80° freezer', es: 'Congelador −80°' }, sub: { en: 'Level 3 · Real data', es: 'Nivel 3 · Datos reales' }, skin: 'rack', x: 378, y: 84, w: 38, h: 82, projects: BIO[2], tag: { en: 'Level 3', es: 'Nivel 3' },
         cap: { en: 'The real samples live here. Level 3: real data and public APIs.', es: 'Aquí viven las muestras reales. Nivel 3: datos reales y APIs públicas.' },
         intro: { en: 'Level 3 · Real data and public APIs', es: 'Nivel 3 · Datos reales y APIs públicas' } },
+      { id: 'notebooks', label: { en: 'Data shelf', es: 'Repisa de datos' }, sub: { en: 'Health data · 10 projects', es: 'Datos de salud · 10 proyectos' }, skin: 'files', x: 196, y: 34, w: 92, h: 24, projects: DATA, tag: { en: 'Data', es: 'Datos' },
+        cap: { en: 'Ten notebooks of real health and biology data: CDC, NCBI, clinical trials, TCGA. pandas and charts first, then machine learning.', es: 'Diez libretas con datos reales de salud y biología: CDC, NCBI, ensayos clínicos, TCGA. Primero pandas y gráficos, después machine learning.' },
+        intro: { en: '~/health-data', es: '~/datos-de-salud' } },
     ],
   },
   {
@@ -433,11 +483,12 @@ export const TICKET = {
 };
 
 /* ---------------- RECRUITER MODE ---------------- */
-export type Track = 'ux' | 'build' | 'bio' | 'sec' | 'early';
+export type Track = 'ux' | 'build' | 'bio' | 'data' | 'sec' | 'early';
 export const TRACKS: { id: Track | 'all'; label: L }[] = [
   { id: 'all', label: { en: 'All', es: 'Todo' } },
   { id: 'build', label: { en: 'Software engineering', es: 'Ingeniería de software' } },
   { id: 'bio', label: { en: 'Python & bioinformatics', es: 'Python y bioinformática' } },
+  { id: 'data', label: { en: 'Health data & ML', es: 'Datos de salud y ML' } },
   { id: 'ux', label: { en: 'UX case studies', es: 'Casos UX' } },
   { id: 'sec', label: { en: 'Security', es: 'Seguridad' } },
   { id: 'early', label: { en: 'Early work', es: 'Primeros trabajos' } },
@@ -447,6 +498,7 @@ export const ALL_PROJECTS: { p: Proj; track: Track }[] = [
   ...CASES.filter(p => p.caseId === 'unapec' || p.caseId === 'portfolio').map(p => ({ p, track: 'build' as Track })),
   ...BIO.flat().map(p => ({ p, track: 'bio' as Track })),
   ...JOURNEY.slice(1).map(p => ({ p, track: 'bio' as Track })),
+  ...DATA.map(p => ({ p, track: 'data' as Track })),
   ...CYBER.map(p => ({ p, track: 'sec' as Track })),
   ...TRAINING.map(p => ({ p, track: 'sec' as Track })),
   ...CASES.filter(p => p.caseId !== 'unapec' && p.caseId !== 'portfolio').map(p => ({ p, track: 'ux' as Track })),
@@ -454,7 +506,7 @@ export const ALL_PROJECTS: { p: Proj; track: Track }[] = [
   ...ARCHIVE.map(p => ({ p, track: 'early' as Track })),
 ];
 
-export const FEATURED: Proj[] = [PORTFOLIO9, JOURNEY[1], JOURNEY[2]];
+export const FEATURED: Proj[] = [PORTFOLIO9, DATA10, JOURNEY[1]];
 
 export const QUICK = {
   mode: { en: 'Recruiter mode', es: 'Modo reclutador' },
@@ -522,12 +574,12 @@ export const QUICK = {
     { k: { en: 'Databases', es: 'Bases de datos' }, v: ['SQL Server', 'MySQL', 'Relational data modeling', 'Firebase'] },
     { k: { en: 'Development tools', es: 'Herramientas de desarrollo' }, v: ['Git / GitHub', 'GitHub Actions', 'pytest', 'Swagger', 'Azure', 'Vercel', 'Linux', 'Agile / Scrum'] },
   ],
-  also: { en: 'Also exploring: bioinformatics (Python sequence analysis) and cybersecurity (Google Cybersecurity certificate). Languages: English, Spanish, Portuguese.', es: 'También explorando: bioinformática (análisis de secuencias en Python) y ciberseguridad (certificado de Ciberseguridad de Google). Idiomas: inglés, español, portugués.' },
-  trackOf: { ux: { en: 'UX', es: 'UX' }, build: { en: 'Software', es: 'Software' }, bio: { en: 'Bio', es: 'Bio' }, sec: { en: 'Security', es: 'Seguridad' }, early: { en: 'Early', es: 'Inicios' } } as Record<Track, L>,
+  also: { en: 'Also exploring: bioinformatics (Python sequence analysis), health data analysis (pandas, scikit-learn) and cybersecurity (Google Cybersecurity certificate). Languages: English, Spanish, Portuguese.', es: 'También explorando: bioinformática (análisis de secuencias en Python), análisis de datos de salud (pandas, scikit-learn) y ciberseguridad (certificado de Ciberseguridad de Google). Idiomas: inglés, español, portugués.' },
+  trackOf: { ux: { en: 'UX', es: 'UX' }, build: { en: 'Software', es: 'Software' }, bio: { en: 'Bio', es: 'Bio' }, data: { en: 'Data', es: 'Datos' }, sec: { en: 'Security', es: 'Seguridad' }, early: { en: 'Early', es: 'Inicios' } } as Record<Track, L>,
 };
 
 export const HELP = {
-  keys: { en: '← → pick · Enter open · 1–6 jump · Esc close', es: '← → elegir · Enter abrir · 1–6 saltar · Esc cerrar' },
+  keys: { en: '← → pick · Enter open · 1–7 jump · Esc close', es: '← → elegir · Enter abrir · 1–7 saltar · Esc cerrar' },
   labels: { en: 'Labels', es: 'Etiquetas' },
   rooms: { en: 'Rooms', es: 'Cuartos' },
   prev: { en: 'Previous', es: 'Anterior' },
