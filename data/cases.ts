@@ -566,7 +566,7 @@ Authorization: Bearer <user token>
     contributions: [
       { en: 'Implemented the Course 1, Module 1 algorithms: pattern count, pattern matching, reverse complement and frequent words.', es: 'Implementé los algoritmos del Curso 1, Módulo 1: conteo de patrones, búsqueda de patrones, complemento reverso y palabras frecuentes.' },
       { en: 'Wrote a GC-content readiness exercise with edge cases: lowercase, N bases, empty and invalid input.', es: 'Escribí un ejercicio de contenido GC con casos borde: minúsculas, bases N, vacío y entrada inválida.' },
-      { en: 'Set up pytest (32 tests) and a GitHub Actions workflow that runs them on every push.', es: 'Configuré pytest (32 pruebas) y un workflow de GitHub Actions que las corre en cada push.' },
+      { en: 'Set up pytest (35 tests) and a GitHub Actions workflow that runs them on every push.', es: 'Configuré pytest (35 pruebas) y un workflow de GitHub Actions que las corre en cada push.' },
       { en: 'Completed 14 freeCodeCamp Python labs and workshops; 28 more are in progress.', es: 'Completé 14 labs y workshops de Python en freeCodeCamp; 28 más están en progreso.' },
     ],
     solution: [
@@ -580,7 +580,7 @@ Authorization: Bearer <user token>
         nodes: [
           { id: 'p', label: 'git push', x: 120, y: 160, kind: 'person' },
           { id: 'ci', label: 'GitHub Actions', sub: 'Python 3.12', x: 380, y: 160, kind: 'ci' },
-          { id: 't', label: 'pytest', sub: { en: '32 tests', es: '32 pruebas' }, x: 630, y: 160, kind: 'server' },
+          { id: 't', label: 'pytest', sub: { en: '35 tests', es: '35 pruebas' }, x: 630, y: 160, kind: 'server' },
           { id: 'm1', label: 'ucsd_c1/module1', sub: { en: '4 genome algorithms', es: '4 algoritmos de genoma' }, x: 880, y: 80, kind: 'data' },
           { id: 'g', label: 'fase0/gc_content', sub: { en: 'GC content + edge cases', es: 'GC + casos borde' }, x: 865, y: 240, kind: 'data' },
         ],
